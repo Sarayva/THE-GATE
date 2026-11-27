@@ -1,0 +1,149 @@
+# Espécies (E|id = visão geral; T|id|Traço = traço)
+E|aasimar :: Mortais com uma centelha celestial. Resistem a dano Necrótico e Radiante, enxergam no escuro, curam com o toque e, a partir do nível 3, revelam uma forma celestial em combate.
+T|aasimar|Resistência Celestial :: Você tem Resistência a dano Necrótico e Radiante.
+T|aasimar|Visão no Escuro :: Você enxerga na penumbra a até 18 m como se fosse luz plena, e no escuro como se fosse penumbra (em tons de cinza).
+T|aasimar|Mãos Curativas :: Como ação Usar Magia, você toca uma criatura e ela recupera PV rolando um número de d4 igual ao seu bônus de proficiência. Uma vez por descanso longo.
+T|aasimar|Portador da Luz :: Você conhece o truque Luz, usando Carisma como atributo de conjuração.
+T|aasimar|Revelação Celestial :: A partir do nível 3, como Ação Bônus, você se transforma por 1 minuto (uma vez por descanso longo). Escolha a forma: Asas Celestiais (voo igual ao deslocamento), Mortalha Necrótica (criaturas a 3 m fazem salvaguarda de Carisma ou ficam Amedrontadas) ou Radiância Interior (emite luz e causa dano Radiante às criaturas próximas no fim de cada turno). Em qualquer forma, uma vez por turno causa dano extra igual ao seu bônus de proficiência.
+E|anao :: Resistentes como a pedra. Enxergam longe no escuro, resistem a venenos, têm mais PV e sentem vibrações através da rocha.
+T|anao|Visão no Escuro :: Você enxerga na penumbra a até 36 m como se fosse luz plena, e no escuro como se fosse penumbra.
+T|anao|Resistência a Toxinas :: Você tem Resistência a dano Venenoso e Vantagem em salvaguardas para evitar ou encerrar a condição Envenenado.
+T|anao|Tenacidade Anã :: Seus PV máximos aumentam em 1, e mais 1 a cada nível que você ganhar (a ficha já soma isso).
+T|anao|Conhecimento de Pedras :: Como Ação Bônus, tocando uma superfície de pedra, você ganha Sentido Sísmico de 18 m por 10 minutos (percebe criaturas e objetos em contato com o chão). Usos iguais ao bônus de proficiência por descanso longo.
+E|draconato :: Descendentes de dragões. Escolhem uma ancestralidade dracônica que define o tipo do seu sopro e da sua resistência; no nível 5 ganham asas temporárias.
+T|draconato|Herança Dracônica :: Escolha o tipo de dragão da sua linhagem (por exemplo Vermelho = Fogo, Azul = Elétrico, Branco = Frio, Preto = Ácido, Verde = Veneno). Ele define o dano do Ataque de Sopro e da sua Resistência.
+T|draconato|Ataque de Sopro :: No lugar de um dos ataques da ação Atacar, você exala energia em um Cone de 4,5 m ou uma Linha de 9 m. Cada criatura na área faz salvaguarda de Destreza (CD 8 + Constituição + proficiência): sofre 1d10 do seu tipo de dano (2d10 no nível 5, 3d10 no 11, 4d10 no 17), ou metade se passar. Usos iguais ao bônus de proficiência por descanso longo.
+T|draconato|Resistência a Dano :: Você tem Resistência ao tipo de dano da sua Herança Dracônica.
+T|draconato|Visão no Escuro :: Você enxerga na penumbra a até 18 m como se fosse luz plena, e no escuro como se fosse penumbra.
+T|draconato|Voo Dracônico :: A partir do nível 5, como Ação Bônus, você cria asas espectrais por 10 minutos e ganha deslocamento de voo igual ao seu deslocamento. Uma vez por descanso longo.
+E|elfo :: Povo feérico de vida longa. Enxergam no escuro, resistem a encantamentos, meditam em vez de dormir e escolhem uma linhagem (Drow, Alto Elfo ou Silvestre) que dá magias.
+T|elfo|Visão no Escuro :: Você enxerga na penumbra a até 18 m (36 m se for Drow) como se fosse luz plena, e no escuro como se fosse penumbra.
+T|elfo|Linhagem Élfica :: Escolha sua linhagem. Drow: Visão no Escuro de 36 m e o truque Luzes Dançantes; Fogo das Fadas no nível 3 e Escuridão no 5. Alto Elfo: truque Prestidigitação Arcana (pode trocar por outro truque de Mago a cada descanso longo); Detectar Magia no 3 e Passo Nebuloso no 5. Elfo Silvestre: deslocamento de 10,5 m e o truque Arte Druídica; Passos Largos no 3 e Passo sem Rastro no 5. As magias de nível 3 e 5 podem ser conjuradas uma vez por descanso longo sem espaço.
+T|elfo|Ancestralidade Feérica :: Você tem Vantagem nas salvaguardas para evitar ou encerrar a condição Enfeitiçado.
+T|elfo|Sentidos Aguçados :: Você ganha proficiência em uma perícia: Intuição, Percepção ou Sobrevivência.
+T|elfo|Transe :: Você não precisa dormir e magia não pode te fazer dormir. Completa um descanso longo em 4 horas de meditação, ficando consciente.
+E|gnomo :: Pequenos, curiosos e engenhosos. Enxergam no escuro, resistem a magias mentais e têm uma linhagem que dá truques (da Floresta ou das Rochas).
+T|gnomo|Visão no Escuro :: Você enxerga na penumbra a até 18 m como se fosse luz plena, e no escuro como se fosse penumbra.
+T|gnomo|Astúcia de Gnomo :: Você tem Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma.
+T|gnomo|Linhagem Gnômica :: Gnomo da Floresta: truque Ilusão Menor e a magia Falar com Animais sempre preparada (conjurável sem espaço algumas vezes por descanso longo). Gnomo das Rochas: truques Prestidigitação Arcana e Reparar, e pode montar pequenos dispositivos mecânicos (brinquedos, isqueiros, caixinhas de música).
+E|golias :: Descendentes distantes de gigantes. Muito fortes, com um poder herdado do tipo de gigante da linhagem, e no nível 5 podem crescer até o tamanho Grande.
+T|golias|Ancestralidade Gigante :: Escolha um poder de gigante, usável um número de vezes igual ao bônus de proficiência por descanso longo: Nuvem (teletransporte de 9 m como Ação Bônus), Fogo (+1d10 de dano de Fogo ao acertar), Gelo (+1d6 de Frio e reduz o deslocamento do alvo), Colina (derruba o alvo ao acertar), Pedra (Reação que reduz o dano recebido em 1d12 + Constituição) ou Tempestade (Reação que causa 1d8 Trovejante em quem te atingiu).
+T|golias|Forma Grande :: A partir do nível 5, como Ação Bônus, você fica Grande por 10 minutos: Vantagem em testes de Força e +3 m de deslocamento. Uma vez por descanso longo.
+T|golias|Porte Poderoso :: Você tem Vantagem em testes para se livrar da condição Agarrado e conta como um tamanho maior para carregar, empurrar e erguer peso.
+E|humano :: Versáteis e ambiciosos. Ganham uma perícia extra, um talento de origem a mais e Inspiração Heroica a cada descanso longo.
+T|humano|Eficiente :: Você ganha Inspiração Heroica sempre que termina um descanso longo (com ela, pode rolar de novo um dado de d20).
+T|humano|Hábil :: Você ganha proficiência em uma perícia à sua escolha.
+T|humano|Versátil :: Você ganha um talento de Origem à sua escolha, além do talento do antecedente (por exemplo Habilidoso, Alerta ou Iniciado em Magia).
+E|orc :: Resistentes e incansáveis. Enxergam longe no escuro, explodem em velocidade com adrenalina e se recusam a cair em combate.
+T|orc|Pico de Adrenalina :: Como Ação Bônus, você usa Disparada e ganha PV temporários iguais ao seu bônus de proficiência. Usos iguais ao bônus de proficiência, recuperados no descanso curto ou longo.
+T|orc|Visão no Escuro :: Você enxerga na penumbra a até 36 m como se fosse luz plena, e no escuro como se fosse penumbra.
+T|orc|Vigor Implacável :: Quando cai a 0 PV sem morrer na hora, você fica com 1 PV. Uma vez por descanso longo.
+E|pequenino :: Pequenos, corajosos e sortudos (os halflings). Passam por entre criaturas maiores, se escondem com facilidade e rolam de novo os 1 no d20.
+T|pequenino|Corajoso :: Você tem Vantagem em salvaguardas para evitar ou encerrar a condição Amedrontado.
+T|pequenino|Agilidade Pequenina :: Você pode passar pelo espaço de qualquer criatura que seja de um tamanho maior que o seu.
+T|pequenino|Sorte :: Quando tira 1 no d20 de um teste de d20, você pode rolar de novo e deve usar o novo resultado.
+T|pequenino|Furtividade Natural :: Você pode tentar se Esconder mesmo estando só atrás de uma criatura pelo menos um tamanho maior que você.
+E|tiferino :: Mortais com herança ínfera. Enxergam no escuro, têm uma resistência e magias definidas pelo seu legado (Abissal, Ctônico ou Infernal).
+T|tiferino|Visão no Escuro :: Você enxerga na penumbra a até 18 m como se fosse luz plena, e no escuro como se fosse penumbra.
+T|tiferino|Legado Ínfero :: Escolha seu legado. Abissal: Resistência a Veneno e o truque Rajada de Veneno; Raio Nauseante no nível 3 e Paralisar Pessoa no 5. Ctônico: Resistência a Necrótico e o truque Toque Necrótico; Vitalidade Vazia no 3 e Raio do Enfraquecimento no 5. Infernal: Resistência a Fogo e o truque Raio de Fogo; Repreensão Diabólica no 3 e Escuridão no 5. As magias de nível 3 e 5 podem ser conjuradas uma vez por descanso longo sem espaço.
+T|tiferino|Presença Sobrenatural :: Você conhece o truque Taumaturgia (pequenos efeitos sobrenaturais, como fazer a voz trovejar ou tremer chamas).
+
+# Antecedentes (o que dão aparece na janela; aqui vai a ideia geral)
+B|acolito :: Você serviu num templo e aprendeu a canalizar um pouco de poder divino. Bom para clérigos e paladinos: dá Iniciado em Magia com magias de Clérigo, Intuição e Religião.
+B|andarilho :: Você cresceu nas ruas, sobrevivendo de bicos e pequenos furtos, sem perder a esperança. Dá o talento Sortudo, Furtividade e Intuição, e ferramentas de ladrão.
+B|artesao :: Você foi aprendiz numa oficina e sabe fabricar e negociar. Dá o talento de artesão (desconto e fabricação rápida), Investigação e Persuasão.
+B|artista :: Você viveu se apresentando em feiras e tavernas. Dá o talento Músico (inspira aliados após descansar), Acrobacia e Atuação.
+B|charlatao :: Você ganhava a vida enganando, com identidades falsas e golpes. Dá o talento Habilidoso, Enganação e Prestidigitação, e kit de falsificação.
+B|criminoso :: Você viveu do crime, com contatos no submundo. Dá o talento Alerta (bônus na iniciativa), Furtividade e Prestidigitação.
+B|eremita :: Você viveu isolado, estudando ervas e buscando respostas. Dá o talento Curandeiro, Medicina e Religião, e kit de herbalismo.
+B|escriba :: Você copiava e organizava textos num arquivo ou escritório. Dá o talento Habilidoso, Investigação e Percepção.
+B|fazendeiro :: Você cresceu trabalhando a terra e cuidando de animais. Dá o talento Vigoroso (mais PV), Lidar com Animais e Natureza.
+B|guarda :: Você vigiava muralhas e portões, sempre atento. Dá o talento Alerta, Atletismo e Percepção.
+B|guia :: Você guiava viajantes por regiões selvagens. Dá Iniciado em Magia com magias de Druida, Furtividade e Sobrevivência.
+B|marinheiro :: Você viveu no mar, entre tempestades e brigas de porto. Dá o talento Valentão de Taverna, Acrobacia e Percepção.
+B|mercador :: Você comprava e vendia mercadorias entre cidades. Dá o talento Sortudo, Lidar com Animais e Persuasão.
+B|nobre :: Você cresceu entre a nobreza, com estudo e etiqueta. Dá o talento Habilidoso, História e Persuasão.
+B|sabio :: Você passou anos estudando em bibliotecas e academias. Dá Iniciado em Magia com magias de Mago, Arcanismo e História.
+B|soldado :: Você treinou e serviu num exército. Dá o talento Atacante Selvagem, Atletismo e Intimidação.
+
+# Talentos de Origem
+F|alerta :: Você soma seu bônus de proficiência às jogadas de Iniciativa. Depois de rolar Iniciativa, pode trocar seu resultado com o de um aliado voluntário.
+F|artifista :: Proficiência com três ferramentas de artesão, 20% de desconto ao comprar itens não mágicos e, ao terminar um descanso longo, pode fabricar um item simples com suas ferramentas que dura até o próximo descanso longo.
+F|atacante-selvagem :: Uma vez por turno, ao acertar com uma arma, você rola os dados de dano duas vezes e usa o maior resultado.
+F|curandeiro :: Com um Kit de Médico, como ação, você deixa uma criatura gastar um Dado de Vida para se curar, somando seu bônus de proficiência. Além disso, ao rolar dados para curar, você rola de novo qualquer 1.
+F|habilidoso :: Você ganha proficiência em três perícias ou ferramentas à sua escolha. Pode ser escolhido mais de uma vez.
+F|iniciado-em-magia :: Escolha a lista de Clérigo, Druida ou Mago: você aprende 2 truques dela e uma magia de 1º círculo, que pode conjurar uma vez por descanso longo sem gastar espaço (ou com seus espaços). Usa Inteligência, Sabedoria ou Carisma. Pode ser escolhido de novo com outra lista.
+F|musico :: Proficiência com três instrumentos musicais. Ao terminar um descanso curto ou longo, você toca e concede Inspiração Heroica a um número de aliados igual ao seu bônus de proficiência.
+F|sortudo :: Você tem Pontos de Sorte iguais ao bônus de proficiência (voltam no descanso longo). Gaste um para ter Vantagem num teste de d20 seu ou para impor Desvantagem numa jogada de ataque contra você.
+F|valentao-de-taverna :: Seu Ataque Desarmado causa 1d4 + Força. Você rola de novo os 1 no dano desarmado, tem proficiência com armas improvisadas e, uma vez por turno, ao acertar um soco, pode empurrar o alvo 1,5 m.
+F|vigoroso :: Seus PV máximos aumentam em 2 por nível de personagem (inclusive os níveis futuros).
+
+# Talentos Gerais (nível 4+)
+F|aumento-no-valor-de-atributo :: Aumente um atributo em 2, ou dois atributos em 1 cada (máximo 20). Pode ser escolhido várias vezes.
+F|adepto-elemental :: Escolha um tipo: Ácido, Frio, Fogo, Elétrico ou Trovejante. Suas magias ignoram Resistência a esse tipo e, ao rolar dano dele, cada 1 conta como 2. +1 em Inteligência, Sabedoria ou Carisma.
+F|agressor :: Ao usar Disparada, seu deslocamento aumenta 3 m. Se você se mover ao menos 3 m em linha reta antes de acertar um ataque corpo a corpo, causa +1d8 de dano ou empurra o alvo 3 m (uma vez por turno). +1 em Força ou Destreza.
+F|analitico :: Proficiência (ou Especialização, se já tiver) em Intuição, Investigação ou Percepção, e você pode usar a ação Procurar como Ação Bônus. +1 em Inteligência ou Sabedoria.
+F|atirador-arcano :: Suas magias de ataque ignoram meia cobertura e três quartos de cobertura, não sofrem Desvantagem por inimigo adjacente e têm o alcance aumentado em 18 m. +1 em Inteligência, Sabedoria ou Carisma.
+F|atleta :: Você ganha deslocamento de Escalada igual ao seu deslocamento, levanta de Caído gastando só 1,5 m e precisa de apenas 1,5 m de corrida para saltos. +1 em Força ou Destreza.
+F|ator :: Vantagem em testes de Enganação e Atuação para se passar por outra pessoa, e pode imitar vozes de forma convincente. +1 em Carisma.
+F|chef :: Proficiência com utensílios de cozinheiro. No descanso curto, sua comida cura 1d8 extra de quem gastar Dados de Vida; no descanso longo, prepara petiscos que dão PV temporários iguais ao seu bônus de proficiência. +1 em Constituição ou Sabedoria.
+F|combatente-montado :: Vantagem em ataques corpo a corpo contra criaturas não montadas menores que sua montaria, e você protege a montaria (ela ganha evasão e você pode receber ataques dirigidos a ela). +1 em Força, Destreza ou Sabedoria.
+F|conjurador-belico :: Vantagem nas salvaguardas de Constituição para manter Concentração, pode conjurar uma magia no lugar de um ataque de oportunidade e faz gestos de magia mesmo com as mãos ocupadas. +1 em Inteligência, Sabedoria ou Carisma.
+F|conjurador-ritualista :: Você aprende magias com o marcador Ritual (quantidade igual ao bônus de proficiência) e pode conjurar uma delas como ritual no tempo normal uma vez por descanso longo. +1 em Inteligência, Sabedoria ou Carisma.
+F|duelista-defensivo :: Segurando uma arma de Acuidade, use sua Reação quando for atingido corpo a corpo para somar seu bônus de proficiência à CA contra aquele ataque, podendo fazê-lo errar. +1 em Destreza.
+F|envenenador :: Seu dano Venenoso ignora Resistência e você ganha proficiência com o Kit de Envenenador. Com ele, prepara doses que fazem o alvo atingido sofrer 2d8 de dano Venenoso e ficar Envenenado se falhar na salvaguarda de Constituição. +1 em Destreza ou Inteligência.
+F|esmagador :: Uma vez por turno, ao causar dano Contundente, você pode empurrar o alvo 1,5 m. Em acerto crítico com dano Contundente, os ataques contra o alvo têm Vantagem até o seu próximo turno. +1 em Força ou Constituição.
+F|especialista-ambidestro :: Ao atacar com uma arma Leve, pode fazer um ataque extra como Ação Bônus com outra arma, mesmo que ela não seja Leve (desde que não seja de Duas Mãos). Também saca ou guarda duas armas de uma vez. +1 em Força ou Destreza.
+F|especialista-em-armaduras-leves :: Você ganha treinamento com armaduras leves (sem penalidades ao usá-las). +1 em Força ou Destreza.
+F|especialista-em-armaduras-medias :: Você ganha treinamento com armaduras médias e escudos. Pré-requisito: treinamento com armadura leve. +1 em Força ou Destreza.
+F|especialista-em-armaduras-pesadas :: Você ganha treinamento com armaduras pesadas. Pré-requisito: treinamento com armadura média. +1 em Força ou Constituição.
+F|especialista-em-besta :: Você ignora a propriedade Recarga das bestas, não sofre Desvantagem ao atirar com um inimigo adjacente e soma o modificador no dano do ataque extra com besta Leve. +1 em Destreza.
+F|especialista-em-pericia :: +1 em qualquer atributo, proficiência em uma perícia à sua escolha e Especialização em uma perícia em que já seja proficiente.
+F|exterminador-de-conjuradores :: Quando você causa dano a uma criatura concentrada, ela tem Desvantagem na salvaguarda para manter a Concentração. Uma vez por descanso curto ou longo, se falhar numa salvaguarda de Inteligência, Sabedoria ou Carisma, pode passar automaticamente. +1 em Força ou Destreza.
+F|imobilizador :: Ao acertar um Ataque Desarmado, pode causar dano e agarrar o alvo ao mesmo tempo; tem Vantagem nos ataques contra quem está agarrando e o arrasta sem custo extra de movimento. +1 em Força ou Destreza.
+F|lider-inspirador :: Ao terminar um descanso curto ou longo, você faz um discurso: até seis aliados (incluindo você) ganham PV temporários iguais ao seu nível + modificador de Sabedoria ou Carisma. +1 em Sabedoria ou Carisma.
+F|mente-agucada :: Você lembra com precisão de tudo do último mês, ganha proficiência (ou Especialização) em Arcanismo, História, Investigação, Natureza ou Religião e pode usar a ação Estudar como Ação Bônus. +1 em Inteligência.
+F|mestre-das-armas :: Você passa a dominar a propriedade de maestria de mais um tipo de arma, podendo trocá-lo a cada descanso longo. +1 em Força ou Destreza.
+F|mestre-em-armaduras-medias :: Com armadura média, você soma até +3 de Destreza na CA (em vez de +2). +1 em Força ou Destreza.
+F|mestre-em-armaduras-pesadas :: Usando armadura pesada, o dano Contundente, Cortante e Perfurante que você sofre é reduzido em um valor igual ao seu bônus de proficiência. +1 em Força ou Constituição.
+F|mestre-em-armas-de-haste :: Com bordão, glaive, alabarda, lança ou lança longa, você pode atacar com a outra ponta como Ação Bônus (1d4 Contundente) e faz ataque de oportunidade quando uma criatura entra no seu alcance. +1 em Força ou Destreza.
+F|mestre-em-armas-grandes :: Com arma Pesada, ao fazer um crítico ou derrubar uma criatura a 0 PV, você ganha um ataque extra como Ação Bônus; além disso, causa dano extra igual ao seu bônus de proficiência nos ataques com essa arma. +1 em Força.
+F|mestre-em-escudos :: Ao atacar corpo a corpo, pode golpear com o escudo para empurrar o alvo 1,5 m ou derrubá-lo (salvaguarda de Força). Numa salvaguarda de Destreza para sofrer metade do dano, pode usar a Reação para não sofrer dano nenhum se passar. +1 em Força.
+F|mestre-atirador :: Seus ataques à distância com arma ignoram meia cobertura e três quartos de cobertura, não sofrem Desvantagem no alcance longo nem com inimigo adjacente. +1 em Destreza.
+F|perfurador :: Uma vez por turno, ao causar dano Perfurante, pode rolar de novo um dos dados. Em acerto crítico com dano Perfurante, rola mais um dado de dano. +1 em Força ou Destreza.
+F|resistente :: Escolha um atributo: ganha +1 nele e proficiência nas salvaguardas desse atributo (a ficha soma automaticamente).
+F|sentinela :: Você faz ataque de oportunidade quando uma criatura perto de você usa Desengajar ou ataca um aliado; se acertar um ataque de oportunidade, o deslocamento do alvo vira 0. +1 em Força ou Destreza.
+F|sorrateiro :: Você ganha Percepção às Cegas de 3 m, tem Vantagem em Furtividade ao se esconder e, se errar um ataque estando escondido, não revela sua posição. +1 em Destreza.
+F|talhador :: Uma vez por turno, ao causar dano Cortante, reduz o deslocamento do alvo em 3 m. Em acerto crítico com dano Cortante, o alvo tem Desvantagem nas jogadas de ataque até o seu próximo turno. +1 em Força ou Destreza.
+F|telecinetico :: Você conhece Mãos Mágicas (invisível e com mais alcance) e, como Ação Bônus, pode empurrar mentalmente uma criatura 1,5 m (salvaguarda de Força). +1 em Inteligência, Sabedoria ou Carisma.
+F|telepatico :: Você fala telepaticamente com criaturas a até 18 m e pode conjurar Detectar Pensamentos uma vez por descanso longo sem espaço. +1 em Inteligência, Sabedoria ou Carisma.
+F|tocado-pelas-sombras :: Você aprende Invisibilidade e uma magia de 1º círculo de Ilusão ou Necromancia; cada uma pode ser conjurada uma vez por descanso longo sem espaço. +1 em Inteligência, Sabedoria ou Carisma.
+F|tocado-por-fadas :: Você aprende Passo Nebuloso e uma magia de 1º círculo de Adivinhação ou Encantamento; cada uma pode ser conjurada uma vez por descanso longo sem espaço. +1 em Inteligência, Sabedoria ou Carisma.
+F|treinamento-com-armas-marciais :: Você ganha proficiência com armas marciais. +1 em Força ou Destreza.
+F|velocista :: Seu deslocamento aumenta 3 m, usar Disparada em terreno difícil não custa movimento extra e ataques de oportunidade contra você têm Desvantagem. +1 em Destreza ou Constituição.
+
+# Estilos de Luta
+F|arquearia :: Você recebe +2 nas jogadas de ataque com armas à distância.
+F|combate-com-armas-de-arremesso :: Você saca armas de Arremesso como parte do ataque e recebe +2 no dano ao atacá-las à distância.
+F|combate-com-armas-grandes :: Com armas de Duas Mãos ou Versáteis usadas com as duas mãos, todo 1 ou 2 nos dados de dano conta como 3.
+F|combate-com-duas-armas :: Ao fazer o ataque extra com uma arma Leve, você soma o modificador de atributo ao dano desse ataque.
+F|combate-desarmado :: Seu Ataque Desarmado causa 1d6 + Força (1d8 se não estiver segurando nada). No início de cada turno, causa 1d4 de dano a uma criatura que esteja agarrando.
+F|defensivo :: Enquanto usa armadura leve, média ou pesada, você recebe +1 na CA (a ficha soma automaticamente).
+F|duelismo :: Empunhando uma arma corpo a corpo em uma mão e nenhuma outra arma, você recebe +2 no dano.
+F|interceptacao :: Com escudo ou arma em mãos, use a Reação quando um aliado a 1,5 m for atingido para reduzir o dano em 1d10 + seu bônus de proficiência.
+F|luta-as-cegas :: Você ganha Percepção às Cegas de 3 m: percebe o que está perto mesmo sem enxergar (no escuro, contra invisíveis).
+F|protetivo :: Com escudo ou arma em mãos, use a Reação para impor Desvantagem num ataque contra um aliado a até 1,5 m de você.
+
+# Dádivas Épicas (nível 19)
+F|dadiva-da-fortitude :: Seus PV máximos aumentam em 40, e uma vez por turno, ao recuperar PV, recupera um extra igual ao seu modificador de Constituição. +1 em qualquer atributo (até 30).
+F|dadiva-da-proeza-em-combate :: Quando você erra uma jogada de ataque, pode transformá-la em acerto. Uma vez por turno. +1 em qualquer atributo (até 30).
+F|dadiva-da-proficiencia-em-pericia :: Você ganha proficiência em todas as perícias e Especialização em uma delas. +1 em qualquer atributo (até 30).
+F|dadiva-da-recordacao-de-magia :: Uma vez por descanso longo, conjura uma magia de 1º a 4º círculo que tenha preparada sem gastar espaço. +1 em Inteligência, Sabedoria ou Carisma (até 30).
+F|dadiva-da-recuperacao :: Uma vez por descanso longo, ao cair a 0 PV, você fica com metade dos PV máximos. Também tem uma reserva de dados de cura para usar como Ação Bônus. +1 em qualquer atributo (até 30).
+F|dadiva-da-resistencia-a-energia :: Você ganha Resistência a dois tipos de dano à sua escolha e pode usar a Reação para devolver parte do dano desses tipos a outra criatura. +1 em qualquer atributo (até 30).
+F|dadiva-da-velocidade :: Seu deslocamento aumenta 9 m e você pode usar Desengajar como Ação Bônus. +1 em qualquer atributo (até 30).
+F|dadiva-da-viagem-dimensional :: Depois de usar a ação Atacar ou Usar Magia, você pode se teletransportar até 9 m. +1 em qualquer atributo (até 30).
+F|dadiva-da-visao-verdadeira :: Você ganha Visão Verdadeira de 18 m: vê no escuro mágico, enxerga invisíveis, percebe ilusões e formas verdadeiras. +1 em qualquer atributo (até 30).
+F|dadiva-do-ataque-irresistivel :: Seu dano ignora Resistência e, num 20 natural, você causa dano extra igual ao valor do atributo usado no ataque. +1 em Força ou Destreza (até 30).
+F|dadiva-do-destino :: Quando uma criatura que você vê a até 18 m faz um teste de d20, você pode rolar 2d4 e somar ou subtrair do resultado. Volta ao rolar Iniciativa ou descansar. +1 em qualquer atributo (até 30).
+F|dadiva-do-espirito-da-noite :: Na penumbra ou escuridão, como Ação Bônus, você fica Invisível até agir, e tem Resistência a quase todos os tipos de dano enquanto estiver nessas áreas. +1 em qualquer atributo (até 30).

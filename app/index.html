@@ -1,0 +1,1584 @@
+<title>THE GATE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: mesa escura de grimório — faixa de identidade no topo, três colunas (atributos · combate · magias/inventário), bandeja de dados fixa */
+:root{
+  --bg:#13151b; --panel:#1b1e26; --panel2:#232733; --line:#343947; --fg:#ebe7dd; --muted:#a3a2ad;
+  --accent:#d6a24a; --accent-ink:#1b1405; --good:#73c48f; --bad:#e46d64; --info:#79abd9;
+  --f-display:"Alegreya SC", Georgia, "Times New Roman", serif;
+  --f-body:"Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:10px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#eceef2; --panel:#ffffff; --panel2:#f4f5f8; --line:#d3d7e0; --fg:#1b1d24; --muted:#5b5f6d;
+  --accent:#8f6212; --accent-ink:#ffffff; --good:#2c7a48; --bad:#b3372f; --info:#2f6aa3; color-scheme:light }}
+:root[data-theme="light"]{
+  --bg:#eceef2; --panel:#ffffff; --panel2:#f4f5f8; --line:#d3d7e0; --fg:#1b1d24; --muted:#5b5f6d;
+  --accent:#8f6212; --accent-ink:#ffffff; --good:#2c7a48; --bad:#b3372f; --info:#2f6aa3; color-scheme:light }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.4;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:16px 120px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.02em}
+h2{font-size:1.05rem;color:var(--accent)}
+.wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:0}
+textarea{width:100%;resize:vertical;min-height:90px;line-height:1.45}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[type=number]{font-variant-numeric:tabular-nums}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:5px 10px}
+button:hover{border-color:var(--accent)}
+.btn-pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn-ghost{background:transparent}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.num{font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+
+/* topo */
+.topbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-size:1.35rem;color:var(--accent);letter-spacing:.04em}
+.status{font-size:.8rem;color:var(--muted)}
+.status.err{color:var(--bad)}
+.pill{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem}
+
+/* escolha de papel */
+.gate{max-width:760px;margin:6vh auto 0;display:flex;flex-direction:column;gap:20px}
+.gate h1{font-size:2.6rem;color:var(--accent);letter-spacing:.12em}
+.slogan{margin:2px 0 6px;font-family:var(--f-display);font-size:1.1rem;letter-spacing:.06em;color:var(--fg)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.role{text-align:left;padding:20px;border-radius:var(--r);background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.role strong{font-family:var(--f-display);font-size:1.4rem}
+.role.on{border-color:var(--accent)}
+.pw{display:flex;flex-direction:column;gap:8px;max-width:420px}
+
+/* identidade */
+.ident{display:grid;grid-template-columns:2fr repeat(6,minmax(110px,1fr));gap:10px;align-items:end}
+.ident .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ident .f input,.ident .f select{width:100%}
+.ident .name input{font-family:var(--f-display);font-size:1.5rem;padding:4px 10px}
+.hint{font-size:.82rem;color:var(--muted)}
+.hint b{color:var(--fg);font-weight:500}
+
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.35fr);gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* atributos */
+.abil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ab{border:1px solid var(--line);border-radius:8px;background:var(--panel2);display:flex;flex-direction:column;align-items:center;padding:6px 4px 8px;gap:2px}
+.ab .k{font-size:.72rem;letter-spacing:.1em;color:var(--muted)}
+.ab .m{font-family:var(--f-display);font-size:1.7rem;line-height:1.1;background:none;border:0;padding:0 6px;font-variant-numeric:tabular-nums}
+.ab .m:hover{color:var(--accent)}
+.ab input{width:56px;text-align:center}
+
+.list{display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.li:last-child{border-bottom:0}
+.li .n{min-width:0}
+.li .ab3{color:var(--muted);font-size:.75rem;margin-left:4px}
+.li.cls .n::after{content:"•";color:var(--accent);margin-left:5px}
+.dot{width:20px;height:20px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:.7rem;line-height:1}
+.dot[data-v="1"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dot[data-v="2"]{background:var(--accent);border-color:var(--fg);color:var(--accent-ink);box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--accent)}
+.rb{min-width:46px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;padding:2px 8px}
+
+/* combate */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.stat .v{font-family:var(--f-display);font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat input{width:60px;text-align:center;font-family:var(--f-display);font-size:1.3rem;padding:0 4px}
+.stat button.v{background:none;border:0;padding:0 4px}
+.stat button.v:hover{color:var(--accent)}
+
+.hp{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.hpbar{height:10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;display:flex}
+.hpbar i{display:block;height:100%;background:var(--good)}
+.hpbar i.t{background:var(--info)}
+.hpbar.low i:not(.t){background:var(--bad)}
+.hpnums{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.hpnums .f{display:flex;flex-direction:column;gap:2px}
+.hpnums input{width:70px;text-align:center;font-size:1.2rem}
+.hpcur{font-family:var(--f-display);font-size:2rem;line-height:1}
+.dmg{display:flex;gap:6px;flex-wrap:wrap}
+.dmg input{width:70px}
+
+.pips{display:flex;gap:5px;flex-wrap:wrap}
+.pip{width:20px;height:20px;border-radius:5px;padding:0;background:var(--panel2)}
+.pip.on{background:var(--accent);border-color:var(--accent)}
+.pip.bad.on{background:var(--bad);border-color:var(--bad)}
+.pip.good.on{background:var(--good);border-color:var(--good)}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:2px 10px;font-size:.82rem}
+.chip.on{background:color-mix(in srgb,var(--bad) 22%,var(--panel2));border-color:var(--bad)}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-weight:500;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px 4px}
+.tbl td{padding:3px 4px;vertical-align:middle}
+.tbl input,.tbl select{width:100%}
+.scroll-x{overflow-x:auto}
+.x{padding:2px 8px;color:var(--muted)}
+.x:hover{color:var(--bad);border-color:var(--bad)}
+
+.res{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.res .note{grid-column:1/-1;margin-top:-2px}
+
+/* abas */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tab{background:transparent;border-color:transparent;font-family:var(--f-display);font-size:1rem}
+.tab.on{border-color:var(--accent);color:var(--accent)}
+.slots{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.spl-lv{font-family:var(--f-display);color:var(--accent);margin-top:4px}
+
+/* mestre */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{text-align:left;padding:12px 14px;border-radius:var(--r);background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.card strong{font-family:var(--f-display);font-size:1.25rem}
+.kv{display:flex;gap:14px;flex-wrap:wrap}
+.kv span b{font-family:var(--f-display);font-size:1.1rem;margin-left:4px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);overflow:auto;z-index:30;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) 40px max(16px, env(safe-area-inset-left,0px))}
+
+/* dados */
+.tray{position:fixed;right:max(16px, calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tray-btn{font-family:var(--f-display);font-size:1.05rem;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tray-p{width:min(360px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dice{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dice button{font-weight:700;padding:8px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1;background:transparent;font-size:.85rem}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.log{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.lg{display:grid;grid-template-columns:1fr auto;gap:0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.lg .t{font-family:var(--f-display);font-size:1.4rem;line-height:1;align-self:center;font-variant-numeric:tabular-nums}
+.lg .t.crit{color:var(--good)} .lg .t.fumble{color:var(--bad)}
+.lg .d{grid-column:1;font-size:.78rem;color:var(--muted);word-break:break-word}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:10px 22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);min-width:200px;max-width:calc(100vw - 32px)}
+.toast .t{font-family:var(--f-display);font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.toast .t.crit{color:var(--good)} .toast .t.fumble{color:var(--bad)}
+.empty{max-width:560px;margin:8vh auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.empty h1{font-size:1.8rem;color:var(--accent)}
+
+.abbuild > summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:5px 12px;font-weight:500;list-style:none}
+.abbuild > summary::-webkit-details-marker{display:none}
+.abbuild[open] > summary{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.abcount{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;border:1px solid var(--bad);color:var(--fg);background:color-mix(in srgb,var(--bad) 10%,transparent);margin-top:4px}
+.abcount.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,transparent)}
+.abcount.bad{border-color:var(--bad);color:var(--bad)}
+.chipv{display:inline-grid;place-items:center;min-width:30px;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums}
+/* compêndio */
+.ib{width:24px;height:24px;padding:0;border-radius:50%;font-size:.8rem;line-height:1;display:inline-grid;place-items:center;flex:none;color:var(--accent)}
+.lnk{background:none;border:0;padding:0;text-align:left;color:var(--fg);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent);text-underline-offset:3px}
+.lnk:hover{color:var(--accent)}
+.results{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;max-height:320px;overflow:auto}
+.res-i{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line)}
+.res-i:last-child{border-bottom:0}
+.res-i .s{font-size:.8rem;color:var(--muted)}
+.res-empty{padding:8px;font-size:.85rem;color:var(--muted)}
+.feat-l{display:flex;flex-direction:column;gap:2px}
+.feat-l .fi{display:flex;gap:8px;align-items:center;padding:2px 0}
+.feat-l .lv{font-size:.75rem;color:var(--muted);min-width:38px;font-variant-numeric:tabular-nums}
+.sub-h{font-family:var(--f-display);color:var(--accent);font-size:.95rem;margin-top:4px}
+.info{z-index:40}
+.info-card{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.info-card h1{font-size:1.6rem;color:var(--accent)}
+.info-card .meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.9rem}
+.info-card .meta b{font-weight:500;color:var(--muted)}
+.info-card .txt p{margin:0 0 .7em;max-width:68ch}
+.info-card .txt h3{font-size:1.05rem;color:var(--accent);margin:.6em 0 .3em}
+.resumo{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.resumo p{margin:0;font-size:1.02rem;line-height:1.5;max-width:68ch}
+.full > summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.full[open] > summary{margin-bottom:8px}
+.notice{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+
+@media (max-width:1180px){ .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .sheet .col:last-child{grid-column:1/-1} .ident{grid-template-columns:repeat(4,minmax(0,1fr))} .ident .name{grid-column:1/-1} .mgrid{grid-template-columns:1fr} }
+@media (max-width:720px){ .sheet{grid-template-columns:1fr} .ident{grid-template-columns:repeat(2,minmax(0,1fr))} .stats{grid-template-columns:repeat(3,minmax(0,1fr))} .abil{grid-template-columns:repeat(3,1fr)} }
+@media (prefers-reduced-motion: no-preference){ .toast{animation:pop .18s ease-out} @keyframes pop{from{transform:translateX(-50%) scale(.9);opacity:.4}} }
+</style>
+
+<div id="app" class="wrap"></div>
+<div id="tray" class="tray"></div>
+<div id="toast" class="toast" hidden></div>
+<div id="ov" class="overlay" hidden></div>
+<div id="info" class="overlay info" hidden role="dialog" aria-modal="true" aria-label="Detalhes"></div>
+
+<script>
+"use strict";
+/* ============================== DADOS DE REGRAS (D&D 5.5 / 2024 — apenas mecânica) ============================== */
+const AB = [["for","Força","FOR"],["des","Destreza","DES"],["con","Constituição","CON"],["int","Inteligência","INT"],["sab","Sabedoria","SAB"],["car","Carisma","CAR"]];
+const ABN = Object.fromEntries(AB.map(a=>[a[0],a[2]]));
+const SK = [
+ ["acrobacia","Acrobacia","des"],["adestrar","Lidar com Animais","sab"],["arcanismo","Arcanismo","int"],["atletismo","Atletismo","for"],
+ ["atuacao","Atuação","car"],["enganacao","Enganação","car"],["furtividade","Furtividade","des"],["historia","História","int"],
+ ["intimidacao","Intimidação","car"],["intuicao","Intuição","sab"],["investigacao","Investigação","int"],["medicina","Medicina","sab"],
+ ["natureza","Natureza","int"],["percepcao","Percepção","sab"],["persuasao","Persuasão","car"],["prestidigitacao","Prestidigitação","des"],
+ ["religiao","Religião","int"],["sobrevivencia","Sobrevivência","sab"]];
+const SKN = Object.fromEntries(SK.map(s=>[s[0],s[1]]));
+const ALL_SK = SK.map(s=>s[0]);
+const CLASSES = {
+ barbaro:{n:"Bárbaro",hd:12,saves:["for","con"],pick:2,sk:["adestrar","atletismo","intimidacao","natureza","percepcao","sobrevivencia"],cast:null},
+ bardo:{n:"Bardo",hd:8,saves:["des","car"],pick:3,sk:ALL_SK,cast:"full",cab:"car"},
+ bruxo:{n:"Bruxo",hd:8,saves:["sab","car"],pick:2,sk:["arcanismo","enganacao","historia","intimidacao","investigacao","natureza","religiao"],cast:"pact",cab:"car"},
+ clerigo:{n:"Clérigo",hd:8,saves:["sab","car"],pick:2,sk:["historia","intuicao","medicina","persuasao","religiao"],cast:"full",cab:"sab"},
+ druida:{n:"Druida",hd:8,saves:["int","sab"],pick:2,sk:["arcanismo","adestrar","intuicao","medicina","natureza","percepcao","religiao","sobrevivencia"],cast:"full",cab:"sab"},
+ feiticeiro:{n:"Feiticeiro",hd:6,saves:["con","car"],pick:2,sk:["arcanismo","enganacao","intuicao","intimidacao","persuasao","religiao"],cast:"full",cab:"car"},
+ guerreiro:{n:"Guerreiro",hd:10,saves:["for","con"],pick:2,sk:["acrobacia","adestrar","atletismo","historia","intuicao","intimidacao","persuasao","percepcao","sobrevivencia"],cast:null},
+ ladino:{n:"Ladino",hd:8,saves:["des","int"],pick:4,sk:["acrobacia","atletismo","enganacao","intuicao","intimidacao","investigacao","percepcao","persuasao","prestidigitacao","furtividade"],cast:null},
+ mago:{n:"Mago",hd:6,saves:["int","sab"],pick:2,sk:["arcanismo","historia","intuicao","investigacao","medicina","natureza","religiao"],cast:"full",cab:"int"},
+ monge:{n:"Monge",hd:8,saves:["for","des"],pick:2,sk:["acrobacia","atletismo","historia","intuicao","religiao","furtividade"],cast:null},
+ paladino:{n:"Paladino",hd:10,saves:["sab","car"],pick:2,sk:["atletismo","intuicao","intimidacao","medicina","persuasao","religiao"],cast:"half",cab:"car"},
+ patrulheiro:{n:"Guardião",hd:10,saves:["for","des"],pick:3,sk:["adestrar","atletismo","intuicao","investigacao","natureza","percepcao","furtividade","sobrevivencia"],cast:"half",cab:"sab"},
+ custom:{n:"Outra (homebrew)",hd:8,saves:[],pick:0,sk:[],cast:null}
+};
+const SPECIES = {
+ aasimar:{n:"Aasimar",sp:9,t:"Resistência Celestial · Visão no Escuro 18 m · Mãos Curativas · Portador da Luz · Revelação Celestial (nv 3)"},
+ anao:{n:"Anão",sp:9,t:"Visão no Escuro 36 m · Resiliência Anã · Robustez Anã (+1 PV/nível, já somado) · Conhecimento de Pedra"},
+ draconato:{n:"Draconato",sp:9,t:"Ancestralidade Dracônica · Arma de Sopro · Resistência a Dano · Visão no Escuro 18 m · Voo Dracônico (nv 5)"},
+ elfo:{n:"Elfo",sp:9,t:"Visão no Escuro 18 m · Linhagem Élfica · Ancestralidade Feérica · Sentidos Aguçados · Transe"},
+ gnomo:{n:"Gnomo",sp:9,t:"Pequeno · Visão no Escuro 18 m · Astúcia Gnômica · Linhagem Gnômica"},
+ golias:{n:"Golias",sp:10.5,t:"Ancestralidade Gigante · Forma Grande (nv 5) · Físico Poderoso"},
+ halfling:{n:"Pequenino",sp:9,t:"Pequeno · Bravura · Agilidade Halfling · Sortudo · Furtividade Natural"},
+ humano:{n:"Humano",sp:9,t:"Engenhoso (Inspiração Heroica após descanso longo) · Hábil (1 perícia) · Versátil (talento de origem)"},
+ orc:{n:"Orc",sp:9,t:"Explosão de Adrenalina · Visão no Escuro 36 m · Resistência Implacável"},
+ tiferino:{n:"Tiferino",sp:9,t:"Visão no Escuro 18 m · Legado Ínfero · Presença Sobrenatural"},
+ custom:{n:"Outra (homebrew)",sp:9,t:""}
+};
+const BACKGROUNDS = {
+ acolito:{n:"Acólito",ab:["int","sab","car"],feat:"Iniciado em Magia (Clérigo)",sk:["intuicao","religiao"],tool:"Suprimentos de caligrafia"},
+ artesao:{n:"Artesão",ab:["for","des","int"],feat:"Artifista",sk:["investigacao","persuasao"],tool:"Ferramentas de artesão"},
+ charlatao:{n:"Charlatão",ab:["des","con","car"],feat:"Habilidoso",sk:["enganacao","prestidigitacao"],tool:"Kit de falsificação"},
+ criminoso:{n:"Criminoso",ab:["des","con","int"],feat:"Alerta",sk:["furtividade","prestidigitacao"],tool:"Ferramentas de ladrão"},
+ animador:{n:"Artista",ab:["for","des","car"],feat:"Músico",sk:["acrobacia","atuacao"],tool:"Instrumento musical"},
+ fazendeiro:{n:"Fazendeiro",ab:["for","con","sab"],feat:"Vigoroso",sk:["adestrar","natureza"],tool:"Ferramentas de carpinteiro"},
+ guarda:{n:"Guarda",ab:["for","int","sab"],feat:"Alerta",sk:["atletismo","percepcao"],tool:"Kit de jogo"},
+ guia:{n:"Guia",ab:["des","con","sab"],feat:"Iniciado em Magia (Druida)",sk:["furtividade","sobrevivencia"],tool:"Ferramentas de cartógrafo"},
+ eremita:{n:"Eremita",ab:["con","sab","car"],feat:"Curandeiro",sk:["medicina","religiao"],tool:"Kit de herbalismo"},
+ mercador:{n:"Mercador",ab:["con","int","car"],feat:"Sortudo",sk:["adestrar","persuasao"],tool:"Ferramentas de navegador"},
+ nobre:{n:"Nobre",ab:["for","int","car"],feat:"Habilidoso",sk:["historia","persuasao"],tool:"Kit de jogo"},
+ sabio:{n:"Sábio",ab:["con","int","sab"],feat:"Iniciado em Magia (Mago)",sk:["arcanismo","historia"],tool:"Suprimentos de caligrafia"},
+ marinheiro:{n:"Marinheiro",ab:["for","des","sab"],feat:"Valentão de Taverna",sk:["acrobacia","percepcao"],tool:"Ferramentas de navegador"},
+ escriba:{n:"Escriba",ab:["des","int","sab"],feat:"Habilidoso",sk:["investigacao","percepcao"],tool:"Suprimentos de caligrafia"},
+ soldado:{n:"Soldado",ab:["for","des","con"],feat:"Atacante Selvagem",sk:["atletismo","intimidacao"],tool:"Kit de jogo"},
+ viajante:{n:"Andarilho",ab:["des","sab","car"],feat:"Sortudo",sk:["intuicao","furtividade"],tool:"Ferramentas de ladrão"},
+ custom:{n:"Outro (homebrew)",ab:[],feat:"",sk:[],tool:""}
+};
+const ALIGN = ["","Leal e Bom","Neutro e Bom","Caótico e Bom","Leal e Neutro","Neutro","Caótico e Neutro","Leal e Mau","Neutro e Mau","Caótico e Mau"];
+const CONDITIONS = ["Agarrado","Amedrontado","Atordoado","Caído","Cego","Contido","Enfeitiçado","Envenenado","Incapacitado","Inconsciente","Invisível","Paralisado","Petrificado","Surdo"];
+const DMG_TYPES = ["cortante","perfurante","concussão","ácido","elétrico","fogo","frio","força","necrótico","psíquico","radiante","trovejante","veneno"];
+const FULL = [[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
+const PACT_N = [1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4];
+const PACT_L = [1,1,2,2,3,3,4,4,5,5,5,5,5,5,5,5,5,5,5,5];
+const RAGE = [2,2,3,3,3,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6];
+const FAVORED = [2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6];
+
+/* ============================== UTILITÁRIOS ============================== */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rid = () => Math.random().toString(36).slice(2,10);
+const clamp = (n,a,b)=>Math.min(b,Math.max(a,n));
+const num = (v,d=0)=>{ const n=Number(v); return Number.isFinite(n)?n:d; };
+const mod = s => Math.floor((num(s,10)-10)/2);
+const sg = n => (n>=0?"+":"")+n;
+const ls = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+const ss = { get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }, del(k){ try{ sessionStorage.removeItem(k); }catch(e){} } };
+const fmtM = m => (Math.round(m*10)/10).toString().replace(".",",")+" m";
+const fold = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+/* ============================== COMPÊNDIO ==============================
+   BASE  = lista publicada com a ficha (base.json): nomes, números e páginas do Livro do Jogador 2024.
+   LOCAL = compendio.json que o jogador carrega do próprio computador: texto completo.
+           Fica só no navegador de quem carregou (IndexedDB) e nunca é enviado para a mesa. */
+const BOOKS = { LdJ24:"Livro do Jogador (2024)" };
+const BOOK_CLASS = { barbaro:"Bárbaro",bardo:"Bardo",bruxo:"Bruxo",clerigo:"Clérigo",druida:"Druida",feiticeiro:"Feiticeiro",guerreiro:"Guerreiro",ladino:"Ladino",mago:"Mago",monge:"Monge",paladino:"Paladino",patrulheiro:"Guardião" };
+const bookClassId = id => id==="patrulheiro" ? "guardiao" : id;
+const bookSpeciesId = id => id==="halfling" ? "pequenino" : id;
+const BG_ALIAS = { viajante:"andarilho", animador:"artista" };
+const bookBgId = id => BG_ALIAS[id] || id;
+const BASE = { loaded:false, failed:false, byId:{}, spell:[], class:[], subclass:[], feat:[], background:[], species:[], weapon:[], armor:[] };
+const LOCAL = { loaded:false, source:"", byId:{} };
+const pageRef = x => x && x.page ? `${BOOKS[x.book]||x.book}, p. ${x.page}` : "";
+
+async function loadBase(){
+  try{
+    const r = await fetch("base.json"); if (!r.ok) throw new Error(r.status);
+    const arr = await r.json();
+    for (const x of arr){ (BASE[x.t] ||= []).push(x); BASE.byId[x.t+":"+x.id] = x; }
+    BASE.spell.sort((a,b)=>a.name.localeCompare(b.name,"pt"));
+    BASE.loaded = true;
+    for (const c of Object.values(S.chars)) if (c.armorId && c.armorId!=="manual") c.ac = acOf(c);
+  }catch(e){ BASE.failed = true; }
+  render(); if (S.masterView) openMasterView(S.masterView.uid, S.masterView.id);
+}
+function indexLocal(d){
+  const idx = {};
+  for (const s of d.spells||[]) idx["spell:"+s.id] = s;
+  for (const s of d.subclasses||[]) idx["subclass:"+s.id] = s;
+  for (const s of d.classes||[]) idx["class:"+s.id] = s;
+  for (const s of d.feats||[]) idx["feat:"+s.id] = s;
+  for (const s of d.species||[]) idx["species:"+s.id] = s;
+  for (const s of d.backgrounds||[]) idx["background:"+s.id] = s;
+  LOCAL.byId = idx; LOCAL.loaded = true; LOCAL.source = d.source || "compendio.json";
+}
+function idbOpen(){ return new Promise((res,rej)=>{ const r=indexedDB.open("grimorio",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbGet(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
+async function idbSet(k,v){ const db=await idbOpen(); return new Promise((res,rej)=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,k); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function idbDel(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").delete(k); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function loadLocalCompendium(){
+  try{ const raw = await idbGet("compendio"); if (raw){ indexLocal(JSON.parse(raw)); render(); } }catch(e){}
+}
+async function importCompendium(file){
+  try{
+    const txt = await file.text(); const d = JSON.parse(txt);
+    if (!Array.isArray(d.spells)) throw new Error("formato");
+    indexLocal(d);
+    try{ await idbSet("compendio", txt); setStatus("Compêndio local carregado e guardado neste navegador."); }
+    catch(e){ setStatus("Compêndio carregado só nesta visita (o navegador não deixou guardar)."); }
+    render(); refreshInfo();
+  }catch(e){ setStatus("Esse arquivo não é um compendio.json válido. Gere de novo com o extract.py.", true); }
+}
+function pickCompendium(){
+  const inp = document.createElement("input"); inp.type="file"; inp.accept=".json,application/json";
+  inp.onchange = () => { if (inp.files && inp.files[0]) importCompendium(inp.files[0]); };
+  inp.click();
+}
+const subclassesOf = classId => BASE.subclass.filter(s=>s.class===bookClassId(classId));
+const maxSpellLv = c => { const t=castTypeOf(c); if (t==="pact") return PACT_L[lvl(c)-1]; return slotsOf(c).length; };
+
+/* ============================== MODELO ============================== */
+function blankChar(){
+  return { id:rid(), name:"Novo personagem", classId:"guerreiro", className:"", customHd:8, subclass:"", level:1,
+    speciesId:"humano", speciesName:"", speciesSpeed:9, bgId:"soldado", bgName:"", align:"", xp:0, insp:false,
+    ab:{for:10,des:10,con:10,int:10,sab:10,car:10}, saves:{for:true,con:true}, skills:{},
+    ac:10, armorId:"none", shield:false, acBonus:0, subclassId:"", feats:[],
+    initBonus:0, speedOverride:"", hpMax:"", hpCur:10, hpTemp:0, hdUsed:0, death:{s:0,f:0},
+    cond:[], exh:0, attacks:[], resUsed:{}, custRes:[],
+    castType:"auto", castAb:"auto", slotsUsed:[0,0,0,0,0,0,0,0,0], pactUsed:0, spells:[],
+    abMethod:"padrao", abBase:{for:0,des:0,con:0,int:0,sab:0,car:0}, abRolls:null, abRollsDetail:"", abAdj:{},
+    bgBonus:{mode:"21",p2:"",p1:""}, featPick:{}, skillSrc:{}, exp:{}, lineage:"", free:false,
+    inv:[], coins:{pc:0,pp:0,pe:0,po:0,pl:0}, features:"", notes:"", persona:"", updatedAt:Date.now() };
+}
+function exampleChar(){
+  const c = blankChar();
+  Object.assign(c,{ name:"Brunna Martelo-de-Ferro (exemplo)", classId:"guerreiro", subclass:"Campeão", subclassId:"campeao", level:3, speciesId:"anao", bgId:"soldado", align:"Leal e Bom",
+    abMethod:"padrao", abBase:{for:15,des:12,con:14,int:10,sab:13,car:8}, bgBonus:{mode:"21",p2:"for",p1:"con"},
+    saves:{for:true,con:true}, skills:{percepcao:1,sobrevivencia:1}, skillSrc:{percepcao:"classe",sobrevivencia:"classe"},
+    featPick:{estilo:{id:"defensivo"}},
+    ac:19, armorId:"cota-de-malha", shield:true, acBonus:0,
+    attacks:[{id:rid(),name:"Machado de Batalha",weaponId:"machado-de-batalha",ab:"for",prof:true,dmg:"1d8",bonus:0,type:"Cortante"},{id:rid(),name:"Azagaia",weaponId:"azagaia",ab:"for",prof:true,dmg:"1d6",bonus:0,type:"Perfurante"}],
+    inv:[{id:rid(),name:"Cota de malha",qty:1,wt:25},{id:rid(),name:"Escudo",qty:1,wt:3},{id:rid(),name:"Machado de batalha",qty:1,wt:2},{id:rid(),name:"Azagaia",qty:4,wt:1},{id:rid(),name:"Ração (1 dia)",qty:5,wt:1}],
+    coins:{pc:0,pp:12,pe:0,po:24,pl:0}, features:"",
+    persona:"Teimosa, leal ao grupo, odeia goblins." });
+  c.ab = abTotals(c);
+  c.hpCur = hpMaxOf(c);
+  return c;
+}
+function normalize(c){
+  if (c.armorId === undefined) c.armorId = "manual";   // fichas antigas: mantém a CA digitada
+  if (c.abMethod === undefined){                          // fichas antigas: valores digitados viram a base
+    c.abMethod = "legado"; c.abBase = { ...(c.ab||{}) };
+  }
+  if (c.abMethod === "legado" && AB.every(a => num((c.abBase||{})[a[0]],10) === 10)){   // nunca preenchida: começa do zero
+    c.abMethod = "padrao"; c.abBase = {for:0,des:0,con:0,int:0,sab:0,car:0};
+  }
+  if (c.skillSrc === undefined){                          // fichas antigas: separa perícias por origem
+    c.skillSrc = {}; c.exp = {};
+    const C = CLASSES[c.classId] || CLASSES.custom, bg = new Set((BACKGROUNDS[c.bgId]||{sk:[]}).sk||[]);
+    let classLeft = C.pick || 0;
+    for (const k of Object.keys(c.skills||{})){
+      const v = num(c.skills[k],0); if (!v){ delete c.skills[k]; continue; }
+      if (v===2) c.exp[k] = true;
+      if (bg.has(k)){ delete c.skills[k]; continue; }
+      c.skills[k] = 1;
+      if ((C.sk||[]).includes(k) && classLeft>0){ c.skillSrc[k]="classe"; classLeft--; } else c.skillSrc[k]="livre";
+    }
+  }
+  const b = blankChar();
+  for (const k in b) if (c[k] === undefined) c[k] = b[k];
+  for (const a of AB) if (c.ab[a[0]] === undefined) c.ab[a[0]] = 10;
+  if (!Array.isArray(c.slotsUsed) || c.slotsUsed.length < 9) c.slotsUsed = [0,0,0,0,0,0,0,0,0];
+  return c;
+}
+
+/* ============================== CÁLCULOS ============================== */
+const cls = c => CLASSES[c.classId] || CLASSES.custom;
+const lvl = c => clamp(Math.round(num(c.level,1)),1,20);
+const prof = c => 2 + Math.floor((lvl(c)-1)/4);
+const hitDie = c => c.classId==="custom" ? clamp(num(c.customHd,8),4,12) : cls(c).hd;
+function hpAuto(c){
+  const hd=hitDie(c), con=mod(c.ab.con), L=lvl(c);
+  let hp = hd + con + (L-1)*(hd/2+1+con);
+  if (c.speciesId==="anao") hp += L;
+  return Math.max(1, hp);
+}
+const hpMaxOf = c => (c.hpMax!=="" && c.hpMax!=null && num(c.hpMax,0)>0) ? num(c.hpMax) : hpAuto(c);
+const skillB = (c,k) => { const s=SK.find(x=>x[0]===k); return mod(c.ab[s[2]]) + prof(c)*skillLevel(c,k); };
+function saveProf(c,a){
+  if (!rulesOn(c) || c.classId==="custom") return !!c.saves[a];
+  if (cls(c).saves.includes(a)) return true;
+  for (const s of featSlots(c)){ const p=(c.featPick||{})[s.key]; if (p && p.id==="resistente" && p.a===a) return true; }
+  return false;
+}
+const saveB = (c,a) => mod(c.ab[a]) + (saveProf(c,a)?prof(c):0);
+const initB = c => mod(c.ab.des) + num(c.initBonus,0);
+const speedOf = c => { if (c.speedOverride!=="" && c.speedOverride!=null) return num(c.speedOverride,9); const s = c.speciesId==="custom"? num(c.speciesSpeed,9) : (SPECIES[c.speciesId]||SPECIES.humano).sp; return Math.max(0, s - 1.5*num(c.exh,0)); };
+const castTypeOf = c => (c.castType==="auto" || rulesOn(c)) ? (cls(c).cast || (THIRD_SUBS[c.subclassId] && lvl(c)>=3 ? "third" : "none")) : c.castType;
+const castAbOf = c => c.castAb==="auto" ? (cls(c).cab || "int") : c.castAb;
+function slotsOf(c){
+  const t=castTypeOf(c), L=lvl(c);
+  if (t==="full") return FULL[L-1];
+  if (t==="half") return FULL[Math.ceil(L/2)-1];
+  if (t==="third") return L<3 ? [] : FULL[Math.ceil(L/3)-1];
+  return [];
+}
+function acOf(c){
+  if (c.armorId==="manual") return num(c.ac,10);
+  const a = c.armorId && c.armorId!=="none" ? BASE.byId["armor:"+c.armorId] : null;
+  if (c.armorId && c.armorId!=="none" && !a) return num(c.ac,10);   // lista ainda não carregou
+  const dx = mod(c.ab.des); let ac;
+  if (!a){ ac = c.classId==="barbaro" ? 10+dx+mod(c.ab.con) : (c.classId==="monge" && !c.shield) ? 10+dx+mod(c.ab.sab) : 10+dx; }
+  else ac = a.base + (a.dex ? (a.dexMax!=null ? Math.min(a.dexMax,dx) : dx) : 0);
+  const defensive = a && chosenFeatIds(c).includes("defensivo") ? 1 : 0;   // Estilo de Luta Defensivo: +1 usando armadura
+  return ac + (c.shield && (!rulesOn(c) || armorTrained(c,"escudo")) ? 2 : 0) + defensive + num(c.acBonus,0);
+}
+/* ============================== REGRAS (Livro do Jogador 2024) ==============================
+   Tudo o que limita escolhas fica aqui. Com c.free = true (liberado pelo mestre) os limites são ignorados. */
+const STD_ARRAY = [15,14,13,12,10,8];
+const PB_COST = {8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
+const CLASS_RULES = {
+  barbaro:{weap:"martial",armor:["leve","media","escudo"]},
+  bardo:{weap:"simple",armor:["leve"],exp:{2:2,9:2}},
+  bruxo:{weap:"simple",armor:["leve"]},
+  clerigo:{weap:"simple",armor:["leve","media","escudo"]},
+  druida:{weap:"simple",armor:["leve","escudo"]},
+  feiticeiro:{weap:"simple",armor:[]},
+  guerreiro:{weap:"martial",armor:["leve","media","pesada","escudo"],style:1,asi:[6,14]},
+  ladino:{weap:"rogue",armor:["leve"],exp:{1:2,6:2},asi:[10]},
+  mago:{weap:"simple",armor:[],exp:{2:1},expList:["arcanismo","historia","investigacao","medicina","natureza","religiao"]},
+  monge:{weap:"monk",armor:[]},
+  paladino:{weap:"martial",armor:["leve","media","pesada","escudo"],style:2},
+  patrulheiro:{weap:"martial",armor:["leve","media","escudo"],style:2,exp:{2:1,9:2}},
+  custom:{weap:"martial",armor:["leve","media","pesada","escudo"]}
+};
+const ARMOR_KIND_N = {leve:"leve",media:"média",pesada:"pesada",escudo:"escudo"};
+const THIRD_SUBS = { "cavaleiro-mistico":{cantrips:L=>L>=10?3:2}, "trapaceiro-arcano":{cantrips:L=>L>=10?4:3} };
+const THIRD_PREP = [0,0,3,4,4,4,5,6,6,7,8,8,9,10,10,11,11,11,12,13];
+const LINEAGES = {
+  elfo:{label:"Linhagem Élfica", opts:{
+    drow:{n:"Drow",sp:[["luzes-dancantes",1],["fogo-das-fadas",3],["escuridao",5]]},
+    alto:{n:"Alto Elfo",sp:[["prestidigitacao-arcana",1],["detectar-magia",3],["passo-nebuloso",5]]},
+    silvestre:{n:"Elfo Silvestre",sp:[["arte-druidica",1],["passos-largos",3],["passo-sem-rastro",5]]}}},
+  gnomo:{label:"Linhagem Gnômica", opts:{
+    floresta:{n:"Gnomo da Floresta",sp:[["ilusao-menor",1],["falar-com-animais",1]]},
+    rochas:{n:"Gnomo das Rochas",sp:[["prestidigitacao-arcana",1],["reparar",1]]}}},
+  tiferino:{label:"Legado Ínfero", opts:{
+    abissal:{n:"Abissal",sp:[["rajada-de-veneno",1],["raio-nauseante",3],["paralisar-pessoa",5]]},
+    ctonico:{n:"Ctônico",sp:[["toque-necrotico",1],["vitalidade-vazia",3],["raio-do-enfraquecimento",5]]},
+    infernal:{n:"Infernal",sp:[["raio-de-fogo",1],["repreensao-diabolica",3],["escuridao",5]]}}, always:[["taumaturgia",1]]},
+  aasimar:{always:[["luz",1]]}
+};
+const ASI_FEAT = "aumento-no-valor-de-atributo";
+const rulesOn = c => !c.free;
+const bgSkills = c => new Set((BACKGROUNDS[c.bgId]||{sk:[]}).sk||[]);
+const bgFeatId = c => { const bgb=BASE.byId["background:"+bookBgId(c.bgId)]; if(!bgb) return ""; const f=BASE.feat.find(f=>fold(bgb.feat).startsWith(fold(f.name))); return f?f.id:""; };
+const bgFeatList = c => { const bgb=BASE.byId["background:"+bookBgId(c.bgId)]; const m=bgb&&bgb.feat.match(/\((.+)\)/); return m?m[1]:""; };
+
+/* ---- atributos ---- */
+function baseValid(c){
+  const v = AB.map(a=>num(c.abBase[a[0]],0));
+  if (c.abMethod==="padrao") return [...v].sort((a,b)=>b-a).join()===STD_ARRAY.join();
+  if (c.abMethod==="compra") return v.every(x=>x>=8&&x<=15) && pbSpent(c)<=27;
+  if (c.abMethod==="rolagem") return Array.isArray(c.abRolls) && c.abRolls.length===6 && [...v].sort((a,b)=>b-a).join()===[...c.abRolls].sort((a,b)=>b-a).join();
+  return true;
+}
+const pbSpent = c => AB.reduce((s,a)=>s+(PB_COST[num(c.abBase[a[0]],8)] ?? 99),0);
+function bgBonus(c){
+  const out={}; const B=BACKGROUNDS[c.bgId]; if(!B||!B.ab.length||c.abMethod==="legado") return out;
+  const g=c.bgBonus||{};
+  if (g.mode==="111"){ for(const a of B.ab) out[a]=1; }
+  else { if (B.ab.includes(g.p2)) out[g.p2]=(out[g.p2]||0)+2; if (B.ab.includes(g.p1) && g.p1!==g.p2) out[g.p1]=(out[g.p1]||0)+1; }
+  return out;
+}
+function featSlots(c){
+  const L=lvl(c), R=CLASS_RULES[c.classId]||CLASS_RULES.custom, slots=[];
+  const bf=bgFeatId(c); if (bf) slots.push({key:"bg",label:"Talento do antecedente",fixed:bf});
+  if (c.speciesId==="humano") slots.push({key:"humano",label:"Humano — Versátil",kinds:["origem"]});
+  if (R.style && L>=R.style) slots.push({key:"estilo",label:"Estilo de Luta",kinds:["estilo"]});
+  const lv=[4,8,12,16,...(R.asi||[])].sort((a,b)=>a-b);
+  for (const n of lv) if (L>=n) slots.push({key:"n"+n,label:`Nível ${n}`,kinds:["geral"],level:n});
+  if (L>=19) slots.push({key:"n19",label:"Nível 19 — Dádiva Épica",kinds:["epico","geral"],level:19});
+  return slots;
+}
+function featBonus(c){   // bônus de atributo vindos de talentos escolhidos: {normal:{}, epic:{}}
+  const normal={}, epic={};
+  for (const s of featSlots(c)){
+    const p=(c.featPick||{})[s.key]; if(!p||!p.id) continue;
+    if (p.id===ASI_FEAT){ if(p.a) normal[p.a]=(normal[p.a]||0)+(p.b&&p.b!==p.a?1:2); if(p.b&&p.b!==p.a) normal[p.b]=(normal[p.b]||0)+1; continue; }
+    const f=BASE.byId["feat:"+p.id]; if(!f||!f.asi||!f.asi.length||!p.a) continue;
+    const tgt = f.asiMax===30 ? epic : normal; tgt[p.a]=(tgt[p.a]||0)+1;
+  }
+  return {normal,epic};
+}
+function abTotals(c){
+  const bg=bgBonus(c), fb=featBonus(c), out={};
+  for (const [k] of AB){
+    let v = (num(c.abBase[k],0)||10) + (bg[k]||0) + (fb.normal[k]||0);
+    if (rulesOn(c)) v=Math.min(20,v);
+    v += (fb.epic[k]||0); if (rulesOn(c)) v=Math.min(30,v);
+    v += num((c.abAdj||{})[k],0);
+    out[k]=v;
+  }
+  return out;
+}
+
+/* ---- perícias ---- */
+function skillSlots(c){
+  const C=cls(c), L=lvl(c), out=[];
+  if (C.pick) out.push({src:"classe",label:C.n,n:C.pick,list:C.sk});
+  if (c.speciesId==="humano") out.push({src:"especie",label:"Humano (Hábil)",n:1,list:null});
+  if (c.speciesId==="elfo") out.push({src:"especie",label:"Elfo (Sentidos Aguçados)",n:1,list:["intuicao","percepcao","sobrevivencia"]});
+  if (c.subclassId==="colegio-do-conhecimento" && L>=3) out.push({src:"subclasse",label:"Colégio do Conhecimento",n:3,list:null});
+  const feats = chosenFeatIds(c);
+  const hab = feats.filter(id=>id==="habilidoso").length; if (hab) out.push({src:"talento",label:"Habilidoso",n:3*hab,list:null});
+  const esp = feats.filter(id=>id==="especialista-em-pericia").length; if (esp) out.push({src:"talento-esp",label:"Especialista em Perícia",n:esp,list:null});
+  return out;
+}
+function expertiseSlots(c){
+  const R=CLASS_RULES[c.classId]||{}, L=lvl(c); let n=0;
+  for (const [lv,k] of Object.entries(R.exp||{})) if (L>=num(lv)) n+=k;
+  n += chosenFeatIds(c).filter(id=>id==="especialista-em-pericia").length;
+  return { n, list: (R.expList && !chosenFeatIds(c).includes("especialista-em-pericia")) ? R.expList : null };
+}
+const isProf = (c,k) => bgSkills(c).has(k) || !!num(c.skills[k],0);
+const skillLevel = (c,k) => (isProf(c,k)?1:0) + ((c.exp||{})[k]?1:0);
+function skillUse(c){ const u={}; for (const k in (c.skillSrc||{})) if (num(c.skills[k],0) && !bgSkills(c).has(k)) u[c.skillSrc[k]]=(u[c.skillSrc[k]]||0)+1; return u; }
+function pickSkill(c,k){   // retorna mensagem de erro ou ""
+  if (!rulesOn(c)){ const v=skillLevel(c,k); if(v===0){ c.skills[k]=1; c.skillSrc[k]="livre"; } else if(v===1 && !(c.exp||{})[k]){ c.exp[k]=true; } else { delete c.exp[k]; if(!bgSkills(c).has(k)){ delete c.skills[k]; delete c.skillSrc[k]; } } return ""; }
+  if (!isProf(c,k)){
+    const used=skillUse(c);
+    for (const s of skillSlots(c)){ if (s.src==="talento-esp") continue; if ((used[s.src]||0) < s.n && (!s.list || s.list.includes(k))){ c.skills[k]=1; c.skillSrc[k]=s.src; return ""; } }
+    const esp=skillSlots(c).find(s=>s.src==="talento-esp"); if (esp && (used["talento-esp"]||0)<esp.n){ c.skills[k]=1; c.skillSrc[k]="talento-esp"; return ""; }
+    return `Sem perícias disponíveis para ${SKN[k]}. Veja o contador acima.`;
+  }
+  if (!(c.exp||{})[k]){
+    const E=expertiseSlots(c), usedE=Object.keys(c.exp||{}).filter(x=>c.exp[x]).length;
+    if (E.n>usedE && (!E.list || E.list.includes(k))){ c.exp[k]=true; return ""; }
+  } else { delete c.exp[k]; return ""; }
+  if (bgSkills(c).has(k)) return `${SKN[k]} vem do antecedente e não pode ser removida.`;
+  delete c.skills[k]; delete c.skillSrc[k]; return "";
+}
+
+/* ---- talentos ---- */
+function chosenFeatIds(c){ const ids=[]; for (const s of featSlots(c)){ const id = s.fixed || ((c.featPick||{})[s.key]||{}).id; if(id) ids.push(id); } for (const f of c.feats||[]) ids.push(f.id); return ids; }
+function featPrereqOk(c,f,slotLevel){
+  if (!rulesOn(c)) return true;
+  const p=f.prereq||""; const m=p.match(/Nível (\d+)/); if (m && lvl(c)<num(m[1])) return false;
+  const req = p.match(/((?:Força|Destreza|Constituição|Inteligência|Sabedoria|Carisma)(?:,? (?:ou )?(?:Força|Destreza|Constituição|Inteligência|Sabedoria|Carisma))*) (\d+)/);
+  if (req){ const names=req[1].split(/,? ou |, /); const keys=names.map(n=>AB.find(a=>a[1]===n.trim())?.[0]).filter(Boolean); if (keys.length && !keys.some(k=>num(c.ab[k],0)>=num(req[2]))) return false; }
+  if (/Conjuração|Magia de Pacto/.test(p) && castTypeOf(c)==="none" && !/Estilo/.test(p)) return false;
+  return true;
+}
+
+/* ---- magias ---- */
+function spellSources(c){
+  const L=lvl(c), out=[]; const ct=castTypeOf(c); const cb=BASE.byId["class:"+bookClassId(c.classId)];
+  if (ct==="third"){ const T=THIRD_SUBS[c.subclassId]; out.push({key:"classe",label:`${(BASE.byId["subclass:"+c.subclassId]||{}).name||"Subclasse"} (lista de Mago)`,list:["Mago"],cantrips:T?T.cantrips(L):2,leveled:THIRD_PREP[L-1],maxLv:slotsOf(c).length}); }
+  else if (ct!=="none" && cb && cb.prepared){ out.push({key:"classe",label:`${BOOK_CLASS[c.classId]}`,list:[BOOK_CLASS[c.classId]],cantrips:(cb.cantrips||[])[L-1]||0,leveled:cb.prepared[L-1],maxLv:maxSpellLv(c)}); }
+  const mi = [];
+  for (const s of featSlots(c)){ const id=s.fixed || ((c.featPick||{})[s.key]||{}).id; if (id==="iniciado-em-magia") mi.push({key:"mi:"+s.key, list: s.fixed ? bgFeatList(c) : (((c.featPick||{})[s.key]||{}).list||"")}); }
+  for (const m of mi){ out.push({key:m.key,label:`Iniciado em Magia${m.list?" ("+m.list+")":""}`,list:m.list?[m.list]:[],cantrips:2,leveled:1,maxLv:1,needList:!m.list,slotKey:m.key.slice(3)}); }
+  const sb=c.subclassId && BASE.byId["subclass:"+c.subclassId];
+  if (sb && sb.features.some(f=>f.level<=L && /^Magias d/.test(f.name))) out.push({key:"subclasse",label:`${sb.name} (sempre preparadas)`,list:null,cantrips:0,leveled:99,maxLv:Math.max(maxSpellLv(c),1),always:true});
+  return out;
+}
+function speciesSpells(c){
+  const R=LINEAGES[c.speciesId]; if(!R) return [];
+  const L=lvl(c), arr=[...(R.always||[])];
+  const o=R.opts && R.opts[c.lineage]; if (o) arr.push(...o.sp);
+  return arr.filter(([,lv])=>L>=lv).map(([id])=>id);
+}
+const spellCount = (c,key,lv0) => c.spells.filter(s=>(s.src||"classe")===key && (lv0 ? num(s.lvl)===0 : num(s.lvl)>0)).length;
+
+/* ---- armas e armaduras ---- */
+function weaponProf(c,w){
+  if (!w) return true;
+  if (w.simple) return true;
+  const R=(CLASS_RULES[c.classId]||CLASS_RULES.custom).weap;
+  if (R==="martial") return true;
+  if (R==="rogue") return /Acuidade|Leve/.test(w.props);
+  if (R==="monk") return /Leve/.test(w.props);
+  if (chosenFeatIds(c).includes("treinamento-com-armas-marciais")) return true;
+  return false;
+}
+function armorTrained(c,kind){
+  const R=(CLASS_RULES[c.classId]||CLASS_RULES.custom).armor;
+  const feats=chosenFeatIds(c);
+  if (kind==="leve" && feats.includes("especialista-em-armaduras-leves")) return true;
+  if (kind==="media" && feats.includes("especialista-em-armaduras-medias")) return true;
+  if (kind==="pesada" && feats.includes("especialista-em-armaduras-pesadas")) return true;
+  return R.includes(kind);
+}
+const atkIsProf = (c,a) => a.weaponId && BASE.byId["weapon:"+a.weaponId] ? (rulesOn(c) ? weaponProf(c,BASE.byId["weapon:"+a.weaponId]) : !!a.prof) : !!a.prof;
+
+/* ---- pendências ---- */
+function pendings(c){
+  if (!rulesOn(c)) return [];
+  const out=[]; const L=lvl(c);
+  if (c.abMethod==="legado") out.push("Atributos importados de uma ficha antiga. Peça ao mestre para revisar ou refaça escolhendo um método.");
+  else if (!baseValid(c)) out.push(c.abMethod==="compra" ? `Compra de pontos: ${pbSpent(c)}/27 pontos usados (valores de 8 a 15).` : c.abMethod==="rolagem" && !c.abRolls ? "Role os atributos (4d6, descarta o menor)." : "Distribua todos os valores de atributo, um em cada.");
+  const B=BACESAFE(c); if (B && B.ab.length && c.abMethod!=="legado"){ const g=c.bgBonus||{}; if (g.mode!=="111" && !(B.ab.includes(g.p2) && B.ab.includes(g.p1) && g.p1!==g.p2)) out.push("Escolha os bônus de atributo do antecedente (+2/+1 ou +1/+1/+1)."); }
+  const used=skillUse(c);
+  for (const s of skillSlots(c)){ const left=s.n-(used[s.src]||0); if (left>0) out.push(`Perícias — ${s.label}: falta escolher ${left}.`); }
+  const E=expertiseSlots(c), usedE=Object.keys(c.exp||{}).filter(x=>c.exp[x]).length; if (E.n>usedE) out.push(`Especialização: falta escolher ${E.n-usedE} perícia(s) (clique de novo numa perícia proficiente).`);
+  if (L>=3 && c.classId!=="custom" && !c.subclassId) out.push("Nível 3: escolha a subclasse.");
+  for (const s of featSlots(c)){ if (s.fixed) continue; const p=(c.featPick||{})[s.key]; if (!p||!p.id) out.push(`Talento — ${s.label}: escolha um talento.`);
+    else { const f=BASE.byId["feat:"+p.id]; if (p.id===ASI_FEAT && !p.a) out.push(`${s.label}: escolha os atributos do aumento.`); else if (f && f.asi && f.asi.length && !p.a) out.push(`${s.label}: escolha o atributo (+1) do talento ${f.name}.`); } }
+  for (const src of spellSources(c)){
+    if (src.needList){ out.push(`${src.label}: escolha a lista de magias (Clérigo, Druida ou Mago).`); continue; }
+    if (src.always) continue;
+    const t=spellCount(c,src.key,true), p=spellCount(c,src.key,false);
+    if (t<src.cantrips) out.push(`Magias — ${src.label}: ${t}/${src.cantrips} truques.`);
+    if (p<src.leveled) out.push(`Magias — ${src.label}: ${p}/${src.leveled} magias preparadas.`);
+  }
+  if (LINEAGES[c.speciesId] && LINEAGES[c.speciesId].opts && !c.lineage) out.push(`${LINEAGES[c.speciesId].label}: escolha a sua.`);
+  return out;
+}
+const BACESAFE = c => BACKGROUNDS[c.bgId];
+
+const atkHit = (c,a) => mod(c.ab[a.ab]||10) + (atkIsProf(c,a)?prof(c):0) + num(a.bonus,0);
+function atkDmg(c,a){ const m = mod(c.ab[a.ab]||10) + num(a.bonus,0); const d=(atkDice(c,a)||"").trim()||"1"; return m ? `${d}${sg(m)}` : d; }
+function resources(c){
+  const L=lvl(c), C=c.classId, P=prof(c), out=[];
+  const R=(key,name,max,rech,note)=>{ if(max>0) out.push({key,name,max,rech,note}); };
+  if (C==="barbaro"){ R("furia","Fúria",RAGE[L-1],"long",`Dano de Fúria +${L>=16?4:L>=9?3:2} · recupera 1 uso no descanso curto`); }
+  if (C==="bardo") R("insp","Inspiração de Bardo",Math.max(1,mod(c.ab.car)),L>=5?"short":"long",`Dado d${L>=15?12:L>=10?10:L>=5?8:6}`);
+  if (C==="clerigo") R("canal","Canalizar Divindade",L>=18?4:L>=6?3:L>=2?2:0,"long","Recupera 1 uso no descanso curto");
+  if (C==="druida") R("forma","Forma Selvagem",L>=17?4:L>=6?3:L>=2?2:0,"long","Recupera 1 uso no descanso curto");
+  if (C==="feiticeiro") R("feit","Pontos de Feitiçaria",L>=2?L:0,"long","");
+  if (C==="guerreiro"){ R("folego","Retomar o Fôlego",L>=10?4:L>=4?3:2,"long",`Cura 1d10+${L} · recupera 1 uso no descanso curto`); R("surto","Surto de Ação",L>=17?2:L>=2?1:0,"short",""); R("indom","Indomável",L>=17?3:L>=13?2:L>=9?1:0,"long",""); }
+  if (C==="ladino") out.push({key:"_sa",name:"Ataque Furtivo",max:0,note:`${Math.ceil(L/2)}d6 de dano extra`,roll:`${Math.ceil(L/2)}d6`});
+  if (C==="mago") R("recup","Recuperação Arcana",1,"long",`Recupera espaços somando até ${Math.ceil(L/2)} níveis`);
+  if (C==="monge"){ R("foco","Pontos de Foco",L>=2?L:0,"short",""); out.push({key:"_ma",name:"Artes Marciais",max:0,note:`Dado d${L>=17?12:L>=11?10:L>=5?8:6}`,roll:`1d${L>=17?12:L>=11?10:L>=5?8:6}`}); }
+  if (C==="paladino"){ R("maos","Cura pelas Mãos (PV)",5*L,"long",""); R("canal","Canalizar Divindade",L>=11?3:L>=3?2:0,"long","Recupera 1 uso no descanso curto"); }
+  if (C==="patrulheiro") R("marca","Marca do Predador (grátis)",FAVORED[L-1],"long","");
+  if (C==="bruxo"){}
+  return out;
+}
+function derive(c){
+  const D={}; const P=prof(c);
+  for (const a of AB){ D["mod."+a[0]] = sg(mod(c.ab[a[0]])); D["save."+a[0]] = sg(saveB(c,a[0])); D["abv."+a[0]] = String(num(c.ab[a[0]],10)); }
+  for (const s of SK) D["sk."+s[0]] = sg(skillB(c,s[0]));
+  D.prof = sg(P); D.init = sg(initB(c)); D.ac = String(acOf(c)); D.speed = fmtM(speedOf(c));
+  D.pp = String(10 + skillB(c,"percepcao"));
+  const mx=hpMaxOf(c); D.hpmax=String(mx); D.hpauto=String(hpAuto(c));
+  D.hd = `${Math.max(0,lvl(c)-num(c.hdUsed,0))}/${lvl(c)} × d${hitDie(c)}`;
+  const ca = castAbOf(c); D.dc = String(8+P+mod(c.ab[ca])); D.satk = sg(P+mod(c.ab[ca]));
+  for (const a of c.attacks){ D["atk."+a.id] = sg(atkHit(c,a)); D["dmg."+a.id] = atkDmg(c,a); }
+  const wt = c.inv.reduce((s,i)=>s+num(i.qty,0)*num(i.wt,0),0);
+  D.load = `${(Math.round(wt*10)/10).toString().replace(".",",")} / ${(num(c.ab.for,10)*7.5).toString().replace(".",",")} kg`;
+  return D;
+}
+
+/* ============================== ESTADO / ARMAZENAMENTO ============================== */
+const S = {
+  db:null, user:null, room:null, uid:null, canEdit:false, isOwner:false,
+  role: ss.get("grimorio.role") || null, mestreOk: ss.get("grimorio.mestre")==="1",
+  mode:"loading", // loading | cloud | local | readonly
+  chars:{}, order:[], curId: ls.get("grimorio.cur"), loaded:false,
+  dirty:false, saving:false, again:false, saveTimer:null, status:"", statusErr:false,
+  spQ:"", spSrc:"", info:null, abOpen:false, unlockFor:null,
+  tab:"magias", tray:false, adv:"n", log:[], pwCfg:undefined, players:[], masterView:null, profiles:{}
+};
+const cur = () => S.chars[S.curId] || null;
+
+function setStatus(t,err){ S.status=t; S.statusErr=!!err; const el=$("#status"); if(el){ el.textContent=t; el.className="status"+(err?" err":""); } }
+
+function touch(){
+  const c=cur(); if(c){ c.updatedAt=Date.now(); c.ab = abTotals(c); if (c.armorId!=="manual" && (c.armorId==="none" || BASE.loaded)) c.ac = acOf(c); }
+  S.dirty=true; clearTimeout(S.saveTimer); S.saveTimer=setTimeout(save,800);
+  setStatus("Salvando…");
+}
+async function save(){
+  if (S.saving){ S.again=true; return; }
+  S.saving=true; S.again=false;
+  const body = { chars:S.chars, order:S.order, v:1 };
+  try{
+    if (S.mode==="cloud"){ await S.db.doc("players/"+S.uid).set(JSON.parse(JSON.stringify(body))); setStatus("Salvo na mesa"); }
+    else { ls.set("grimorio.local", JSON.stringify(body)); setStatus("Salvo neste navegador"); }
+    S.dirty=false;
+  }catch(e){
+    const code=e&&e.code;
+    if (code==="invalid_argument" && S.mode==="cloud"){ S.mode="readonly"; setStatus("Você só tem acesso de leitura. Peça ao dono da mesa para te dar acesso de Colaborador.",true); }
+    else if (code==="quota_exceeded") setStatus("Ficha grande demais para salvar. Apague itens ou notas antigas.",true);
+    else setStatus("Não consegui salvar agora. Vou tentar de novo na próxima alteração.",true);
+  }
+  S.saving=false;
+  if (S.again) save();
+}
+function loadLocal(){
+  try{ const raw=ls.get("grimorio.local"); if(raw){ const b=JSON.parse(raw); S.chars=b.chars||{}; S.order=b.order||Object.keys(S.chars); } }catch(e){}
+  for (const id in S.chars) normalize(S.chars[id]);
+}
+function applyRemote(b){
+  S.chars = JSON.parse(JSON.stringify(b.chars||{}));
+  S.order = Array.isArray(b.order)? b.order.filter(id=>S.chars[id]) : Object.keys(S.chars);
+  for (const id in S.chars){ normalize(S.chars[id]); if(!S.order.includes(id)) S.order.push(id); }
+  if (!S.chars[S.curId]) S.curId = S.order[0] || null;
+}
+
+/* ============================== DADOS (ROLAGEM) ============================== */
+function d(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return 1 + (a[0] % n); }
+function rollExpr(expr, isD20){
+  const s = String(expr||"").replace(/\s+/g,"").toLowerCase().replace(/^\+/,"");
+  const terms = s.match(/[+-]?[^+-]+/g); if(!terms) return null;
+  let total=0, parts=[], nat=null;
+  for (const t of terms){
+    const neg=t[0]==="-", body=t.replace(/^[+-]/,"");
+    const m = body.match(/^(\d*)d(\d+)$/);
+    if (m){
+      const n=clamp(num(m[1]||1,1),1,100), f=clamp(num(m[2],6),2,1000);
+      if (isD20 && f===20 && n===1 && S.adv!=="n"){
+        const r1=d(20), r2=d(20), k = S.adv==="v"?Math.max(r1,r2):Math.min(r1,r2);
+        nat=k; total += neg?-k:k; parts.push(`${neg?"-":""}[${r1}, ${r2}] ${S.adv==="v"?"vantagem":"desvantagem"}`);
+      } else {
+        const rs=[]; for(let i=0;i<n;i++) rs.push(d(f));
+        const sum=rs.reduce((a,b)=>a+b,0); if (f===20&&n===1) nat=rs[0];
+        total += neg?-sum:sum; parts.push(`${neg?"-":""}${n}d${f}[${rs.join(", ")}]`);
+      }
+    } else if (/^\d+$/.test(body)){ const v=num(body); total += neg?-v:v; parts.push(`${neg?"-":"+"}${v}`); }
+    else return null;
+  }
+  return { total, detail: parts.join(" ").replace(/^\+/,""), nat };
+}
+let toastTimer=null;
+function roll(label, expr, opt={}){
+  const c = opt.char===undefined ? cur() : opt.char;
+  let e = expr;
+  if (opt.d20 && c && num(c.exh,0)>0) e += `-${2*num(c.exh,0)}`;
+  const r = rollExpr(e, !!opt.d20);
+  if (!r){ setStatus("Expressão de dados inválida. Use algo como 2d6+3.",true); return; }
+  const crit = opt.d20 && r.nat===20, fumble = opt.d20 && r.nat===1;
+  const entry = { who: c ? c.name : "Mestre", label, total:r.total, detail:r.detail, crit, fumble, mine:true, t:Date.now() };
+  pushLog(entry);
+  showToast(entry);
+  if (S.room && !opt.secret){ S.room.emit("roll",{who:entry.who.slice(0,80),label:String(label).slice(0,80),total:r.total,detail:r.detail.slice(0,300),crit,fumble}).catch(()=>{}); }
+}
+function pushLog(e){ S.log.unshift(e); if(S.log.length>40) S.log.length=40; renderLog(); }
+function showToast(e){
+  const el=$("#toast"); el.replaceChildren();
+  const l=document.createElement("div"); l.className="small muted"; l.textContent = e.label + (e.crit?" · CRÍTICO!":e.fumble?" · falha crítica":"");
+  const t=document.createElement("div"); t.className="t"+(e.crit?" crit":e.fumble?" fumble":""); t.textContent=e.total;
+  const dd=document.createElement("div"); dd.className="small muted"; dd.textContent=e.detail;
+  el.append(l,t,dd); el.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.hidden=true;},3200);
+}
+
+/* ============================== RENDER: BANDEJA DE DADOS ============================== */
+function renderTray(){
+  const tr=$("#tray");
+  if (S.role===null){ tr.replaceChildren(); return; }
+  tr.innerHTML = `
+   ${S.tray?`<div class="tray-p" role="dialog" aria-label="Bandeja de dados">
+     <div class="row"><h2>Dados</h2><span class="spacer"></span><span class="small muted">${S.room?"Rolagens visíveis para a mesa":"Rolagens só nesta tela"}</span></div>
+     <div class="dice">${[4,6,8,10,12,20,100].map(f=>`<button data-act="die" data-f="${f}">d${f}</button>`).join("")}<button data-act="die" data-f="2">moeda</button></div>
+     <div class="seg" role="group" aria-label="Modo do d20">
+       <button data-act="adv" data-v="d" class="${S.adv==="d"?"on":""}">Desvantagem</button>
+       <button data-act="adv" data-v="n" class="${S.adv==="n"?"on":""}">Normal</button>
+       <button data-act="adv" data-v="v" class="${S.adv==="v"?"on":""}">Vantagem</button></div>
+     <form class="row" id="exprForm"><input id="expr" placeholder="ex.: 2d6+3" style="flex:1" autocomplete="off"><button class="btn-pri">Rolar</button></form>
+     <div class="log" id="log"></div>
+   </div>`:""}
+   <button class="tray-btn" data-act="tray" aria-expanded="${S.tray}">${S.tray?"Fechar dados":"🎲 Dados"}${S.adv!=="n"?` · ${S.adv==="v"?"vant.":"desv."}`:""}</button>`;
+  renderLog();
+}
+function renderLog(){
+  const el=$("#log"); if(!el) return; el.replaceChildren();
+  if (!S.log.length){ const p=document.createElement("div"); p.className="small muted"; p.textContent="Nenhuma rolagem ainda. Clique em qualquer bônus da ficha para rolar."; el.append(p); return; }
+  for (const e of S.log){
+    const row=document.createElement("div"); row.className="lg";
+    const a=document.createElement("div"); const b=document.createElement("b"); b.textContent=e.who; a.append(b, document.createTextNode(" · "+e.label));
+    const t=document.createElement("div"); t.className="t"+(e.crit?" crit":e.fumble?" fumble":""); t.textContent=e.total;
+    const dd=document.createElement("div"); dd.className="d"; dd.textContent=e.detail;
+    row.append(a,t,dd); el.append(row);
+  }
+}
+
+/* ============================== RENDER: TELAS ============================== */
+function render(){
+  const y=window.scrollY;
+  const app=$("#app");
+  if (S.role===null) app.innerHTML = gateHTML();
+  else if (S.role==="mestre" && !S.mestreOk) app.innerHTML = gateHTML("mestre");
+  else if (S.role==="mestre") app.innerHTML = masterHTML();
+  else app.innerHTML = playerHTML();
+  renderTray();
+  window.scrollTo(0,y);
+}
+function topbar(extra=""){
+  return `<div class="topbar"><span class="brand">THE GATE</span>
+    <span class="pill">${S.role==="mestre"?"Mestre":"Jogador"}</span>${extra}<span class="spacer"></span>
+    <span id="status" class="status${S.statusErr?" err":""}">${esc(S.status)}</span>
+    <button class="btn-ghost" data-act="info" data-k="compendium" data-id="-">${LOCAL.loaded?"Compêndio local ✓":"Carregar compêndio local"}</button>
+    <button class="btn-ghost" data-act="switchRole">Trocar papel</button></div>`;
+}
+function gateHTML(focus){
+  const pwBlock = (()=>{
+    if (focus!=="mestre") return "";
+    if (!S.db) return `<p class="muted">O modo mestre precisa da mesa online. Abra este link pelo Claude com sua conta.</p>`;
+    if (S.pwCfg===undefined) return `<p class="muted">Carregando configuração da mesa…</p>`;
+    if (S.pwCfg===null){
+      return S.canEdit ? `<form class="pw" id="pwSet"><p>Defina a senha do mestre. Quem souber a senha entra no modo mestre.</p>
+          <input id="pw1" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="pw2" type="password" placeholder="Repita a senha" autocomplete="new-password">
+          <button class="btn-pri">Salvar senha</button><span id="pwMsg" class="small muted"></span></form>`
+        : `<p class="muted">O dono da mesa ainda não definiu a senha do mestre.</p>`;
+    }
+    return `<form class="pw" id="pwIn"><label for="pw">Senha do mestre</label><input id="pw" type="password" autocomplete="current-password"><button class="btn-pri">Entrar como mestre</button><span id="pwMsg" class="small muted"></span></form>`;
+  })();
+  return `<div class="gate">
+    <div><h1>THE GATE</h1><p class="slogan">Open the Gate. Enter Your Story.</p><p class="muted">Fichas de D&amp;D 5.5 (regras de 2024) compartilhadas com o seu grupo. Escolha como você vai jogar.</p></div>
+    <div class="roles">
+      <button class="role ${focus!=="mestre"?"":""}" data-act="pickRole" data-v="jogador"><strong>Jogador</strong><span class="muted">Crie e controle suas fichas, role dados e acompanhe PV, magias e inventário.</span></button>
+      <button class="role ${focus==="mestre"?"on":""}" data-act="pickRole" data-v="mestre"><strong>Mestre</strong><span class="muted">Veja as fichas de toda a mesa e as rolagens ao vivo. Pede senha.</span></button>
+    </div>
+    ${pwBlock}
+    ${S.mode==="local"?`<p class="small muted">Sem conexão com a mesa: suas fichas ficam salvas só neste navegador.</p>`:""}
+  </div>`;
+}
+
+function playerHTML(){
+  if (S.mode==="loading") return topbar() + `<div class="empty"><h1>Abrindo suas fichas…</h1><p class="muted">Buscando seus personagens na mesa.</p></div>`;
+  const c=cur();
+  const sel = S.order.length ? `<select id="charSel" aria-label="Personagem">${S.order.map(id=>`<option value="${esc(id)}" ${id===S.curId?"selected":""}>${esc(S.chars[id].name||"Sem nome")}</option>`).join("")}</select>` : "";
+  const bar = topbar(`${sel}<button data-act="newChar">+ Novo</button>${c?`<button class="btn-ghost" data-act="delChar">Excluir</button>`:""}`);
+  if (!c) return bar + `<div class="empty"><h1>Nenhum personagem ainda</h1>
+      <p class="muted">Crie uma ficha em branco ou comece com um exemplo pronto para ver como tudo funciona.</p>
+      <div class="row"><button class="btn-pri" data-act="newChar">Criar personagem</button><button data-act="exampleChar">Abrir exemplo (Guerreira anã nv 3)</button></div></div>`;
+  const ro = S.mode==="readonly";
+  return bar + (ro?`<p class="status err">Somente leitura: peça ao dono da mesa acesso de Colaborador para salvar.</p>`:"") + sheetHTML(c,false);
+}
+
+function subclassField(c){
+  const txt = `<input data-b="subclass" value="${esc(c.subclass)}" placeholder="ex.: Campeão" id="f-sub">`;
+  if (!BASE.loaded || c.classId==="custom") return txt;
+  const subs = subclassesOf(c.classId);
+  const known = subs.some(s=>s.id===c.subclassId);
+  const custom = c.subclassId==="__other" || (!known && c.subclass);
+  const early = rulesOn(c) && lvl(c)<3 && !known;
+  return `<div class="row" style="gap:4px;flex-wrap:nowrap"><select data-act-change="subPick" id="f-subsel" style="flex:1;min-width:0" ${early?"disabled":""}>
+      <option value="">${early?"a partir do nível 3":"— escolher —"}</option>${subs.map(s=>`<option value="${esc(s.id)}" ${known&&c.subclassId===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}
+      ${!rulesOn(c)||custom?`<option value="__other" ${custom?"selected":""}>Outra (digitar)…</option>`:""}</select>
+      ${known?`<button class="ib" data-act="info" data-k="subclass" data-id="${esc(c.subclassId)}" aria-label="Detalhes da subclasse">ⓘ</button>`:""}</div>
+    ${custom?txt:""}`;
+}
+function armorField(c){
+  const cur = c.armorId||"none";
+  const groups = [["leve","Leves"],["media","Médias"],["pesada","Pesadas"]];
+  const opts = BASE.loaded
+    ? groups.map(([k,n])=>`<optgroup label="${n}">${BASE.armor.filter(a=>a.kind===k).map(a=>`<option value="${esc(a.id)}" ${cur===a.id?"selected":""}>${esc(a.name)} (${esc(a.acText.replace(/modificador de Des/i,"Des"))})</option>`).join("")}</optgroup>`).join("")
+    : (cur!=="none"&&cur!=="manual" ? `<option value="${esc(cur)}" selected>${esc(cur)} (carregando…)</option>` : "");
+  const a = BASE.byId["armor:"+cur];
+  const notes = [];
+  if (a && a.str) notes.push(`exige ${a.str}`);
+  if (a && a.stealthDis) notes.push("desvantagem em Furtividade");
+  if (cur==="none" && c.classId==="barbaro") notes.push("Defesa sem Armadura: 10 + DES + CON");
+  if (cur==="none" && c.classId==="monge") notes.push("Defesa sem Armadura: 10 + DES + SAB (sem escudo)");
+  const warn = [];
+  if (a && !armorTrained(c,a.kind)) warn.push(`Sem treinamento em armadura ${ARMOR_KIND_N[a.kind]}: desvantagem em testes de FOR e DES e não pode conjurar magias.`);
+  if (c.shield && !armorTrained(c,"escudo")) warn.push("Sem treinamento com escudo: não recebe o +2 de CA.");
+  return `<div class="row small"><label class="row">Armadura <select data-act-change="armor" id="f-armor" style="max-width:240px">
+      <option value="none" ${cur==="none"?"selected":""}>Sem armadura</option>${opts}${!rulesOn(c)||cur==="manual"?`<option value="manual" ${cur==="manual"?"selected":""}>CA manual</option>`:""}</select></label>
+    ${a?`<button class="ib" data-act="info" data-k="armor" data-id="${esc(a.id)}" aria-label="Detalhes da armadura">ⓘ</button>`:""}
+    <label class="row"><input type="checkbox" data-b="shield" data-t="c" data-rr="1" ${c.shield?"checked":""} id="f-shield"> Escudo (+2)</label>
+    ${cur!=="manual"?`<label class="row">Outros bônus <input type="number" data-b="acBonus" data-t="n" value="${num(c.acBonus,0)}" style="width:56px" id="f-acb" ${rulesOn(c)?"disabled title=\"Itens mágicos e bênçãos: só o mestre altera\"":""}></label>`:""}
+    ${a && chosenFeatIds(c).includes("defensivo")?`<span class="muted">+1 Defensivo</span>`:""}</div>
+    ${notes.length?`<div class="hint">${esc(notes.join(" · "))}</div>`:""}
+    ${warn.map(w=>`<div class="hint" style="color:var(--bad)">⚠ ${esc(w)}</div>`).join("")}`;
+}
+function weaponSelect(c){
+  const cats = [...new Set(BASE.weapon.map(w=>w.category))];
+  return `<select data-act-change="addWeapon" id="f-addw" aria-label="Adicionar ataque" style="max-width:240px"><option value="">+ Adicionar ataque…</option>
+    <option value="__unarmed">Ataque Desarmado</option>
+    ${cats.map(cat=>`<optgroup label="${esc(cat)}">${BASE.weapon.filter(w=>w.category===cat).map(w=>`<option value="${esc(w.id)}">${esc(w.name)} — ${esc(w.dice)} ${esc(w.dmgType)}${weaponProf(c,w)?"":" (sem proficiência)"}</option>`).join("")}</optgroup>`).join("")}
+    ${!rulesOn(c)?`<option value="__custom">Ataque personalizado</option>`:""}</select>`;
+}
+function weaponHints(c){
+  const ws = c.attacks.map(a=>a.weaponId&&BASE.byId["weapon:"+a.weaponId]).filter(Boolean);
+  if (!ws.length) return "";
+  return `<div class="hint">${ws.map(w=>`<b>${esc(w.name)}</b>: ${esc(w.props||"sem propriedades")} · Maestria <b>${esc(w.mastery)}</b>`).join("<br>")}</div>`;
+}
+function spellSummary(s){ const b=BASE.byId["spell:"+s.ref]; if(!b) return ""; return [b.time,b.range,b.conc?"Concentração":"",b.ritual?"Ritual":""].filter(Boolean).join(" · "); }
+function spellResultsHTML(c){
+  if (!BASE.loaded) return `<div class="res-empty">${BASE.failed?"Não consegui carregar a lista de magias. Use o campo de magia personalizada abaixo.":"Carregando lista de magias…"}</div>`;
+  const q = fold(S.spQ).trim();
+  const have = new Set([...c.spells.map(s=>s.ref).filter(Boolean), ...speciesSpells(c)]);
+  let pool, src = null, fullT = false, fullP = false;
+  if (!rulesOn(c)) pool = BASE.spell;
+  else {
+    src = spellSources(c).find(s=>s.key===S.spSrc) || spellSources(c)[0];
+    if (!src) return `<div class="res-empty">Este personagem não conjura magias. Classe, subclasse, espécie ou talento (como Iniciado em Magia) precisam dar acesso.</div>`;
+    if (src.needList) return `<div class="res-empty">Escolha a lista do talento ${esc(src.label)} na aba Características.</div>`;
+    pool = BASE.spell.filter(s => (!src.list || src.list.some(l=>s.classes.includes(l))) && (s.level===0 ? src.cantrips>0 : s.level<=src.maxLv));
+    fullT = spellCount(c,src.key,true) >= src.cantrips; fullP = spellCount(c,src.key,false) >= src.leveled;
+  }
+  if (!q) return `<div class="res-empty">${pool.length} magias disponíveis${src?` para ${esc(src.label)}${src.always?"":` (até ${src.maxLv}º círculo)`}`:""}. Digite parte do nome para buscar.</div>`;
+  const hits = pool.filter(s=>fold(s.name).includes(q)).slice(0,15);
+  if (!hits.length) return `<div class="res-empty">Nenhuma magia com esse nome na lista permitida.</div>`;
+  return hits.map(s=>{ const full = s.level===0 ? fullT : fullP;
+    return `<div class="res-i"><div style="min-width:0"><div>${esc(s.name)}</div><div class="s">${s.level?s.level+"º círculo":"Truque"} · ${esc(s.school)} · ${esc(s.time)} · ${esc(s.range)}${s.conc?" · C":""}${s.ritual?" · R":""}</div></div>
+     <button class="ib" data-act="info" data-k="spell" data-id="${esc(s.id)}" aria-label="Detalhes de ${esc(s.name)}">ⓘ</button>
+     ${have.has(s.id)?`<span class="small muted">na ficha</span>`: full?`<span class="small muted">limite atingido</span>`:`<button data-act="addSpell" data-id="${esc(s.id)}">+ Adicionar</button>`}</div>`; }).join("");
+}
+function featsPanelHTML(c){
+  const L=lvl(c); const out=[];
+  const cb = BASE.byId["class:"+bookClassId(c.classId)];
+  if (!BASE.loaded) return `<p class="small muted">${BASE.failed?"Não consegui carregar a lista do livro.":"Carregando lista do livro…"}</p>`;
+  if (cb){ const fs=cb.features.filter(f=>f.level<=L); out.push(`<div class="sub-h">${esc(cb.name)} (até nível ${L})</div>${featureList(fs,"cfeat",cb.id)}`); }
+  const sb = c.subclassId && BASE.byId["subclass:"+c.subclassId];
+  if (sb){ const fs=sb.features.filter(f=>f.level<=L); out.push(`<div class="sub-h">${esc(sb.name)}</div>${fs.length?featureList(fs,"sfeat",sb.id):`<p class="small muted">Nenhuma característica até o nível ${L}.</p>`}`); }
+  const spb = BASE.byId["species:"+bookSpeciesId(c.speciesId)];
+  if (spb) out.push(`<div class="sub-h">${esc(spb.name)} <button class="ib" data-act="info" data-k="species" data-id="${esc(spb.id)}" aria-label="Detalhes da espécie">ⓘ</button></div>
+    <div class="feat-l">${spb.traits.map(t=>`<div class="fi"><button class="lnk" data-act="info" data-k="trait" data-id="${esc(spb.id+"|"+t.name)}">${esc(t.name)}</button></div>`).join("")}</div>`);
+  const bgb = BASE.byId["background:"+bookBgId(c.bgId)];
+  if (bgb){ const bf = BASE.feat.find(f=>fold(bgb.feat).startsWith(fold(f.name)));
+    out.push(`<div class="sub-h">Antecedente</div><div class="feat-l"><div class="fi"><button class="lnk" data-act="info" data-k="background" data-id="${esc(bgb.id)}">${esc(bgb.name)}</button>
+      ${bf?`<span class="small muted">talento:</span><button class="lnk" data-act="info" data-k="feat" data-id="${esc(bf.id)}">${esc(bgb.feat)}</button>`:""}</div></div>`); }
+  const LG = LINEAGES[c.speciesId];
+  if (LG && LG.opts) out.push(`<label class="row small">${esc(LG.label)} <select data-act-change="lineage" id="f-lineage"><option value="">— escolher —</option>${Object.entries(LG.opts).map(([k,o])=>`<option value="${k}" ${c.lineage===k?"selected":""}>${esc(o.n)}</option>`).join("")}</select></label>`);
+  out.push(`<div class="sub-h">Talentos</div><div class="feat-l" style="gap:8px">${featSlots(c).map(s=>featSlotHTML(c,s)).join("")}</div>`);
+  if (!rulesOn(c) || c.feats.length){
+    const kinds=[["origem","Talentos de Origem"],["geral","Talentos Gerais"],["estilo","Estilos de Luta"],["epico","Dádivas Épicas"]];
+    out.push(`<div class="sub-h">Talentos extras (liberados pelo mestre)</div>
+      ${c.feats.length?`<div class="feat-l">${c.feats.map(f=>`<div class="fi">${BASE.byId["feat:"+f.id]?`<button class="lnk" data-act="info" data-k="feat" data-id="${esc(f.id)}">${esc(f.name)}</button>`:esc(f.name)}<span class="spacer"></span>${!rulesOn(c)?`<button class="x" data-act="delFeat" data-id="${esc(f.id)}" aria-label="Remover ${esc(f.name)}">×</button>`:""}</div>`).join("")}</div>`:""}
+      ${!rulesOn(c)?`<select data-act-change="addFeat" id="f-addfeat" aria-label="Adicionar talento extra"><option value="">+ Talento extra…</option>
+        ${kinds.map(([k,n])=>`<optgroup label="${n}">${BASE.feat.filter(f=>f.kind===k).map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}</optgroup>`).join("")}</select>`:""}`);
+  }
+  return out.join("");
+}
+const REPEATABLE = new Set([ASI_FEAT,"adepto-elemental","iniciado-em-magia","habilidoso"]);
+const abOpts = (list, v, blank) => `<option value="">${blank}</option>${AB.filter(a=>!list||list.includes("any")||list.includes(a[0])).map(a=>`<option value="${a[0]}" ${v===a[0]?"selected":""}>${a[2]}</option>`).join("")}`;
+function featSlotHTML(c,s){
+  const info = id => `<button class="ib" data-act="info" data-k="feat" data-id="${esc(id)}" aria-label="Detalhes do talento">ⓘ</button>`;
+  if (s.fixed){ const f=BASE.byId["feat:"+s.fixed]; return `<div class="fi"><span class="lv" style="min-width:150px">${esc(s.label)}</span><b>${esc(f?f.name:s.fixed)}${bgFeatList(c)?" ("+esc(bgFeatList(c))+")":""}</b>${info(s.fixed)}</div>`; }
+  const p = (c.featPick||{})[s.key] || {};
+  const taken = new Set(featSlots(c).filter(o=>o.key!==s.key).map(o=>o.fixed || ((c.featPick||{})[o.key]||{}).id).filter(Boolean));
+  const kindN = {origem:"Origem",geral:"Gerais",estilo:"Estilos de Luta",epico:"Dádivas Épicas"};
+  const opts = s.kinds.map(k=>`<optgroup label="${kindN[k]}">${BASE.feat.filter(f=>f.kind===k).map(f=>{
+      const ok = featPrereqOk(c,f) && (!taken.has(f.id) || REPEATABLE.has(f.id));
+      return `<option value="${esc(f.id)}" ${p.id===f.id?"selected":""} ${ok||p.id===f.id?"":"disabled"}>${esc(f.name)}${f.prereq&&f.kind!=="estilo"?" — "+esc(f.prereq):""}${ok?"":" ✕"}</option>`; }).join("")}</optgroup>`).join("");
+  const f = p.id && BASE.byId["feat:"+p.id];
+  let extra = "";
+  if (p.id===ASI_FEAT) extra = `<select data-act-change="featPick" data-slot="${s.key}" data-f="a" aria-label="Atributo">${abOpts(null,p.a,"atributo")}</select>
+      <select data-act-change="featPick" data-slot="${s.key}" data-f="b" aria-label="Segundo atributo"><option value="">+2 no mesmo</option>${AB.map(a=>`<option value="${a[0]}" ${p.b===a[0]?"selected":""}>+1 / +1 em ${a[2]}</option>`).join("")}</select>`;
+  else if (f && f.asi && f.asi.length) extra = `<select data-act-change="featPick" data-slot="${s.key}" data-f="a" aria-label="Atributo +1">${abOpts(f.asi,p.a,"+1 em…")}</select>`;
+  if (p.id==="iniciado-em-magia") extra += `<select data-act-change="featPick" data-slot="${s.key}" data-f="list" aria-label="Lista de magias"><option value="">lista…</option>${["Clérigo","Druida","Mago"].map(l=>`<option ${p.list===l?"selected":""}>${l}</option>`).join("")}</select>`;
+  return `<div class="fi" style="flex-wrap:wrap"><span class="lv" style="min-width:150px">${esc(s.label)}</span>
+    <select data-act-change="featPick" data-slot="${s.key}" data-f="id" style="max-width:260px" aria-label="Talento ${esc(s.label)}"><option value="">— escolher talento —</option>${opts}</select>
+    ${extra}${p.id?info(p.id):""}</div>`;
+}
+function abilityBuilderHTML(c){
+  const R = rulesOn(c), m = c.abMethod, bg = BACKGROUNDS[c.bgId]||{ab:[]}, bgB = bgBonus(c), fb = featBonus(c);
+  const rolledLock = R && m==="rolagem" && Array.isArray(c.abRolls);
+  const methods = [["padrao","Matriz padrão (15, 14, 13, 12, 10, 8)"],["compra","Compra de pontos (27)"],["rolagem","Rolagem (4d6, descarta o menor)"]];
+  const pool = m==="padrao" ? STD_ARRAY : m==="rolagem" ? (c.abRolls||[]) : null;
+  const baseCtl = k => {
+    const v = num(c.abBase[k],0);
+    if (m==="legado") return R ? `<span class="num">${v||"—"}</span>` : `<input type="number" min="1" max="30" value="${v}" data-act-change="abBase" data-k="${k}" style="width:56px" aria-label="Base ${ABN[k]}">`;
+    if (m==="compra") return `<select data-act-change="abBase" data-k="${k}" aria-label="Base ${ABN[k]}">${[8,9,10,11,12,13,14,15].map(n=>`<option value="${n}" ${v===n?"selected":""}>${n} (${PB_COST[n]} pt)</option>`).join("")}</select>`;
+    if (m==="rolagem" && !c.abRolls) return `<span class="muted">—</span>`;
+    const where = n => AB.filter(a=>a[0]!==k && num(c.abBase[a[0]],0)===n).map(a=>a[2]);
+    return `<select data-act-change="abBase" data-k="${k}" aria-label="Base ${ABN[k]}"><option value="0">—</option>${[...new Set(pool)].sort((a,b)=>b-a).map(n=>{
+      const free = remaining.includes(n) || v===n; const w = where(n);
+      return `<option value="${n}" ${v===n?"selected":""}>${n}${!free&&w.length?` (em ${w.join("/")} — troca)`:""}</option>`; }).join("")}</select>`;
+  };
+  // valores ainda não distribuídos (matriz padrão e rolagem)
+  const remaining = pool ? (()=>{ const left=[...pool]; for (const [k] of AB){ const i=left.indexOf(num(c.abBase[k],0)); if (i>=0) left.splice(i,1); } return left.sort((a,b)=>b-a); })() : [];
+  const pbLeft = 27 - pbSpent(c);
+  const counter = m==="compra"
+    ? `<div class="abcount ${pbLeft<0?"bad":pbLeft===0?"ok":""}">${pbLeft<0?`Passou ${-pbLeft} ponto(s) do limite de 27`:pbLeft===0?"✓ Todos os 27 pontos usados":`Restam <b>${pbLeft}</b> de 27 pontos`}</div>`
+    : (pool && pool.length) ? `<div class="abcount ${remaining.length?"":"ok"}">${remaining.length?`Faltam distribuir: ${remaining.map(n=>`<span class="chipv">${n}</span>`).join("")}`:"✓ Todos os valores distribuídos"}</div>` : "";
+  const g0 = c.bgBonus||{};
+  const bgLeft = !bg.ab.length || m==="legado" || g0.mode==="111" ? "" : [!g0.p2?"o +2":"", !g0.p1?"o +1":""].filter(Boolean).join(" e ");
+  const g = c.bgBonus||{};
+  const bgCtl = !bg.ab.length || m==="legado" ? `<span class="small muted">${m==="legado"?"já incluído na base importada":"antecedente sem bônus"}</span>` : `
+    <div class="row small"><label class="row"><input type="radio" name="bgm" data-act-change="bgMode" value="21" ${g.mode!=="111"?"checked":""}> +2 / +1</label>
+      <label class="row"><input type="radio" name="bgm" data-act-change="bgMode" value="111" ${g.mode==="111"?"checked":""}> +1 / +1 / +1</label>
+      ${g.mode!=="111"?`<select data-act-change="bgPick" data-f="p2" aria-label="+2 em">${abOpts(bg.ab,g.p2,"+2 em…")}</select><select data-act-change="bgPick" data-f="p1" aria-label="+1 em">${abOpts(bg.ab.filter(a=>a!==g.p2),g.p1,"+1 em…")}</select>`:`<span class="muted">${bg.ab.map(a=>ABN[a]).join(", ")}</span>`}</div>`;
+  const pend = m==="legado" || !baseValid(c) || (bg.ab.length && g.mode!=="111" && !(g.p2&&g.p1));
+  return `<details class="abbuild" ${pend||S.abOpen?"open":""} data-act-toggle="abOpen"><summary>✎ Editar atributos${pend?` <b style="color:var(--bad)">· pendente</b>`:""}</summary>
+    ${m==="legado"?`<div class="hint" style="margin-top:8px">Esta ficha veio de antes das regras: os valores estão travados. Para refazer, escolha um método abaixo (matriz padrão, compra de pontos ou rolagem). Se quiser manter os valores atuais, peça ao mestre para liberar a edição.</div>`:""}
+    <div class="col" style="gap:8px;margin-top:8px">
+      <label class="row small">Método <select data-act-change="abMethod" id="f-abm" ${rolledLock?"disabled":""}>${m==="legado"?`<option value="legado" selected>Importado da ficha antiga</option>`:""}${methods.map(([k,n])=>`<option value="${k}" ${m===k?"selected":""}>${n}</option>`).join("")}</select></label>
+      ${counter}
+      ${m==="rolagem"?(c.abRolls?`<div class="hint">Resultados: <b>${c.abRolls.join(", ")}</b>${c.abRollsDetail?` <span class="muted">(${esc(c.abRollsDetail)})</span>`:""}${R?"":` <button class="small" data-act="rollAbs">Rolar de novo</button>`}</div>`
+        :`<div class="row"><button class="btn-pri" data-act="rollAbs">Rolar os 6 atributos</button><span class="hint">A rolagem aparece para a mesa e só pode ser feita uma vez.</span></div>`):""}
+      <div class="scroll-x"><table class="tbl"><thead><tr><th>Atributo</th><th>Base</th><th>Antec.</th><th>Talentos</th>${R?"":"<th>Ajuste</th>"}<th>Total</th></tr></thead><tbody>
+      ${AB.map(([k,n,s])=>`<tr><td>${s}</td><td>${baseCtl(k)}</td><td class="num">${bgB[k]?"+"+bgB[k]:""}</td><td class="num">${(fb.normal[k]||0)+(fb.epic[k]||0)?"+"+((fb.normal[k]||0)+(fb.epic[k]||0)):""}</td>
+        ${R?"":`<td><input type="number" data-b="abAdj.${k}" data-t="n" value="${num((c.abAdj||{})[k],0)}" style="width:52px" aria-label="Ajuste ${s}"></td>`}<td class="num"><b data-d="abv.${k}">${num(c.ab[k],10)}</b></td></tr>`).join("")}
+      </tbody></table></div>
+      <div><span class="label">Bônus do antecedente</span>${bgCtl}${bgLeft?`<div class="abcount">Falta escolher ${bgLeft}</div>`:(bg.ab.length&&m!=="legado"?`<div class="abcount ok">✓ Bônus do antecedente escolhido</div>`:"")}</div>
+      <div class="hint">Aumentos de atributo dos níveis 4, 8, 12, 16 e 19 são escolhidos como talento na aba Características. Máximo 20${R?"":" (edição livre: sem limite)"}.</div>
+    </div></details>`;
+}
+function rulesBanner(c){
+  const P = pendings(c);
+  const lock = rulesOn(c)
+    ? `<div class="row small"><span class="pill">🔒 Regras do Livro do Jogador ativas</span><span class="spacer"></span>
+        ${S.unlockFor===c.id ? `<form class="row" id="unlockForm"><input id="unlockPw" type="password" placeholder="Senha do mestre" autocomplete="off" style="width:160px"><button class="btn-pri">Liberar</button><button type="button" data-act="unlockCancel">Cancelar</button><span id="unlockMsg" class="small" style="color:var(--bad)"></span></form>`
+          : `<button class="btn-ghost small" data-act="unlockAsk">Liberar edição livre (mestre)</button>`}</div>`
+    : `<div class="row small"><span class="pill" style="border-color:var(--bad);color:var(--bad)">🔓 Edição livre liberada pelo mestre</span><span class="muted">Os limites de regra estão desligados nesta ficha.</span><span class="spacer"></span><button class="btn-ghost small" data-act="relock">Travar de novo</button></div>`;
+  return `<section class="panel" style="gap:6px">${lock}${P.length?`<div class="hint" style="color:var(--fg)"><b style="color:var(--accent)">Falta escolher:</b><ul style="margin:4px 0 0;padding-left:20px">${P.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}</section>`;
+}
+function opt(map, v){ return Object.entries(map).map(([k,o])=>`<option value="${k}" ${k===v?"selected":""}>${esc(o.n)}</option>`).join(""); }
+
+function sheetHTML(c, readonly){
+  const C=cls(c), D=derive(c), P=prof(c), L=lvl(c);
+  const bg = BACKGROUNDS[c.bgId]||BACKGROUNDS.custom, sp=SPECIES[c.speciesId]||SPECIES.custom;
+  const mx=hpMaxOf(c), hpC=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0);
+  const pc = Math.round(100*hpC/Math.max(1,mx+tmp)), pt=Math.round(100*tmp/Math.max(1,mx+tmp));
+  const res = resources(c);
+  const ident = `<section class="panel"><div class="ident">
+    <div class="f name"><span class="label">Nome do personagem</span><input data-b="name" value="${esc(c.name)}" data-rr="1" id="f-name"></div>
+    <div class="f"><span class="label">Classe</span><select data-b="classId" data-act-change="classChange" id="f-class">${opt(CLASSES,c.classId)}</select></div>
+    <div class="f"><span class="label">Subclasse</span>${subclassField(c)}</div>
+    <div class="f"><span class="label">Nível</span><input type="number" min="1" max="20" data-b="level" data-t="n" data-rr="1" value="${L}" id="f-lvl"></div>
+    <div class="f"><span class="label">Espécie</span><select data-act-change="speciesChange" id="f-sp">${opt(SPECIES,c.speciesId)}</select></div>
+    <div class="f"><span class="label">Antecedente</span><select data-b="bgId" data-act-change="bgChange" id="f-bg">${opt(BACKGROUNDS,c.bgId)}</select></div>
+    <div class="f"><span class="label">Tendência</span><select data-b="align" id="f-al">${ALIGN.map(a=>`<option ${a===c.align?"selected":""} value="${esc(a)}">${a||"—"}</option>`).join("")}</select></div>
+  </div>
+  ${c.classId==="custom"||c.speciesId==="custom"||c.bgId==="custom" ? `<div class="row">
+     ${c.classId==="custom"?`<label class="row small">Classe <input data-b="className" value="${esc(c.className)}" placeholder="ex.: Caçador de Sangue" id="f-cn"></label><label class="row small">Dado de vida <select data-b="customHd" data-t="n" data-rr="1" id="f-chd">${[6,8,10,12].map(h=>`<option value="${h}" ${num(c.customHd)===h?"selected":""}>d${h}</option>`).join("")}</select></label>`:""}
+     ${c.speciesId==="custom"?`<label class="row small">Espécie <input data-b="speciesName" value="${esc(c.speciesName)}" id="f-sn"></label><label class="row small">Deslocamento (m) <input type="number" step="1.5" data-b="speciesSpeed" data-t="n" value="${esc(c.speciesSpeed)}" style="width:80px" id="f-ss"></label>`:""}
+     ${c.bgId==="custom"?`<label class="row small">Antecedente <input data-b="bgName" value="${esc(c.bgName)}" id="f-bn"></label>`:""}
+  </div>`:""}
+  <div class="row hint">
+    ${bg.ab.length?`<span>Antecedente: <b>+2/+1</b> ou <b>+1/+1/+1</b> em ${bg.ab.map(a=>ABN[a]).join(" · ")} · Talento: <b>${esc(bg.feat)}</b> · ${esc(bg.tool)}</span>`:""}
+    ${sp.t?`<span>· ${esc(sp.t)}</span>`:""}
+    <span class="spacer"></span>
+    <label class="row"><input type="checkbox" data-b="insp" data-t="c" ${c.insp?"checked":""} id="f-insp"> Inspiração Heroica</label>
+    <label class="row">XP <input type="number" data-b="xp" data-t="n" value="${num(c.xp,0)}" style="width:90px" id="f-xp"></label>
+  </div></section>`;
+
+  const abil = `<section class="panel"><div class="panel-h"><h2>Atributos</h2><span class="spacer"></span><span class="small muted">clique no modificador para rolar</span></div>
+    <div class="abil">${AB.map(([k,n,s])=>`<div class="ab"><span class="k">${s}</span>
+      <button class="m" data-act="rollAb" data-k="${k}" data-d="mod.${k}" title="Teste de ${n}">${D["mod."+k]}</button>
+      <b class="num" data-d="abv.${k}" aria-label="Valor de ${n}">${num(c.ab[k],10)}</b></div>`).join("")}</div>
+    ${abilityBuilderHTML(c)}</section>`;
+
+  const saveLock = rulesOn(c) && c.classId!=="custom";
+  const saves = `<section class="panel"><div class="panel-h"><h2>Salvaguardas</h2>${saveLock?`<span class="spacer"></span><span class="small muted">definidas pela classe</span>`:""}</div><div class="list">
+    ${AB.map(([k,n])=>`<div class="li"><input type="checkbox" data-b="saves.${k}" data-t="c" ${saveProf(c,k)?"checked":""} ${saveLock?"disabled":""} aria-label="Proficiência em ${n}" id="f-sv-${k}"><span class="n">${n}</span>
+      <button class="rb" data-act="rollSave" data-k="${k}" data-d="save.${k}">${D["save."+k]}</button></div>`).join("")}</div></section>`;
+
+  const clsSk = new Set(C.sk||[]); const bgs = bgSkills(c); const used = skillUse(c);
+  const E = expertiseSlots(c), usedE = Object.keys(c.exp||{}).filter(x=>c.exp[x]).length;
+  const counters = rulesOn(c) ? [`<span>Antecedente: <b>${bgs.size}</b> (automáticas)</span>`, ...skillSlots(c).map(s=>`<span>${esc(s.label)}: <b>${used[s.src]||0}/${s.n}</b></span>`), ...(E.n?[`<span>Especialização: <b>${usedE}/${E.n}</b></span>`]:[])].join(" · ") : "Edição livre: clique para alternar ○ → ● → ◆";
+  const skills = `<section class="panel"><div class="panel-h"><h2>Perícias</h2><span class="spacer"></span><span class="small muted">○ nada · ● proficiente · ◆ especialista</span></div>
+    <div class="hint">${counters}${C.pick&&rulesOn(c)?` · <span style="color:var(--accent)">•</span> = lista da classe`:""}</div>
+    <div class="list">${SK.map(([k,n,a])=>{ const v=skillLevel(c,k); return `<div class="li ${clsSk.has(k)?"cls":""}">
+      <button class="dot" data-act="cycleSk" data-k="${k}" data-v="${v}" aria-label="Proficiência em ${n}">${v===2?"◆":v===1?"●":""}</button>
+      <span class="n">${n}<span class="ab3">${ABN[a]}</span>${bgs.has(k)?`<span class="ab3">· antecedente</span>`:""}</span>
+      <button class="rb" data-act="rollSk" data-k="${k}" data-d="sk.${k}">${D["sk."+k]}</button></div>`; }).join("")}</div>
+    <div class="row small"><span class="muted">Percepção passiva</span><b class="num" data-d="pp">${D.pp}</b></div></section>`;
+
+  const stats = `<section class="panel"><div class="stats">
+    <div class="stat"><span class="label">CA</span>${c.armorId==="manual"?`<input type="number" data-b="ac" data-t="n" value="${num(c.ac,10)}" id="f-ac">`:`<span class="v" data-d="ac">${D.ac}</span>`}</div>
+    <div class="stat"><span class="label">Iniciativa</span><button class="v" data-act="rollInit" data-d="init">${D.init}</button></div>
+    <div class="stat"><span class="label">Deslocamento</span><span class="v" data-d="speed" style="font-size:1.15rem">${D.speed}</span></div>
+    <div class="stat"><span class="label">Proficiência</span><span class="v" data-d="prof">${D.prof}</span></div>
+    <div class="stat"><span class="label">Perc. passiva</span><span class="v" data-d="pp">${D.pp}</span></div>
+  </div>
+  ${armorField(c)}
+  <div class="row small"><label class="row">Bônus extra de iniciativa <input type="number" data-b="initBonus" data-t="n" value="${num(c.initBonus,0)}" style="width:60px" id="f-ib"></label>
+    <label class="row">Deslocamento manual (m) <input type="number" step="1.5" data-b="speedOverride" value="${esc(c.speedOverride)}" placeholder="auto" style="width:70px" id="f-so"></label></div></section>`;
+
+  const hp = `<section class="panel"><div class="panel-h"><h2>Pontos de Vida</h2><span class="spacer"></span><span class="small muted">máx. automático: <span data-d="hpauto">${D.hpauto}</span></span></div>
+    <div class="hpbar ${hpC<=mx/4?"low":""}" aria-hidden="true"><i style="width:${pc}%"></i><i class="t" style="width:${pt}%"></i></div>
+    <div class="hp"><div class="hpnums">
+      <div class="f"><span class="label">Atual</span><input type="number" data-b="hpCur" data-t="n" data-rr="1" value="${hpC}" class="hpcur" id="f-hpc"></div>
+      <div class="f"><span class="label">Máximo</span><input type="number" data-b="hpMax" data-rr="1" value="${esc(c.hpMax)}" placeholder="${D.hpauto}" id="f-hpm"></div>
+      <div class="f"><span class="label">Temporário</span><input type="number" data-b="hpTemp" data-t="n" data-rr="1" value="${tmp}" id="f-hpt"></div></div>
+      <form class="dmg" id="dmgForm"><input id="dmgAmt" type="number" min="0" placeholder="qtd." aria-label="Quantidade"><button data-act="hpDmg" type="button">Dano</button><button data-act="hpHeal" type="button">Curar</button></form></div>
+    <div class="row"><span class="label">Dados de vida</span><b class="num" data-d="hd">${D.hd}</b><span class="spacer"></span>
+      <button data-act="spendHd">Gastar 1 e curar</button></div>
+    <div class="row"><span class="label">Contra a morte</span>
+      <span class="small">Sucessos</span><span class="pips">${[0,1,2].map(i=>`<button class="pip good ${i<num(c.death.s,0)?"on":""}" data-act="death" data-k="s" data-i="${i}" aria-label="Sucesso ${i+1}"></button>`).join("")}</span>
+      <span class="small">Falhas</span><span class="pips">${[0,1,2].map(i=>`<button class="pip bad ${i<num(c.death.f,0)?"on":""}" data-act="death" data-k="f" data-i="${i}" aria-label="Falha ${i+1}"></button>`).join("")}</span>
+      <button data-act="rollDeath" class="small">Rolar</button></div>
+    <div class="row"><button data-act="shortRest">Descanso curto</button><button data-act="longRest">Descanso longo</button></div></section>`;
+
+  const cond = `<section class="panel"><div class="panel-h"><h2>Condições</h2><span class="spacer"></span>
+      <span class="row small">Exaustão <button data-act="exh" data-v="-1" aria-label="Diminuir exaustão">−</button><b class="num">${num(c.exh,0)}</b><button data-act="exh" data-v="1" aria-label="Aumentar exaustão">+</button></span></div>
+    <div class="chips">${CONDITIONS.map(n=>`<button class="chip ${c.cond.includes(n)?"on":""}" data-act="cond" data-v="${esc(n)}" aria-pressed="${c.cond.includes(n)}">${n}</button>`).join("")}</div>
+    ${num(c.exh,0)>0?`<div class="hint">Exaustão ${num(c.exh,0)}: <b>−${2*num(c.exh,0)}</b> em testes de d20 (já aplicado nas rolagens) e <b>−${fmtM(1.5*num(c.exh,0))}</b> de deslocamento.${num(c.exh,0)>=6?" Nível 6: o personagem morre.":""}</div>`:""}</section>`;
+
+  const RL = rulesOn(c);
+  const atks = `<section class="panel"><div class="panel-h"><h2>Ataques</h2><span class="spacer"></span>${BASE.loaded?weaponSelect(c):(RL?"":`<button data-act="addAtk">+ Ataque</button>`)}</div>
+    ${c.attacks.length?`<div class="scroll-x"><table class="tbl"><thead><tr><th>Arma</th><th>Atr.</th><th title="Proficiente">Prof.</th><th>Dano</th><th title="Bônus mágico (só o mestre altera)">Bôn.</th><th>Acerto</th><th>Dano</th><th></th></tr></thead><tbody>
+    ${c.attacks.map(a=>{ const ip=atkIsProf(c,a), abs=RL?allowedAbs(c,a):AB.map(x=>x[0]); return `<tr>
+      <td><input data-b="attacks#${a.id}.name" value="${esc(a.name)}" style="min-width:110px" id="a-n-${a.id}">${ip?"":`<div class="small" style="color:var(--bad)">sem proficiência</div>`}</td>
+      <td><select data-b="attacks#${a.id}.ab" id="a-a-${a.id}" ${abs.length<2?"disabled":""}>${AB.filter(x=>abs.includes(x[0])||x[0]===a.ab).map(x=>`<option value="${x[0]}" ${x[0]===a.ab?"selected":""}>${x[2]}</option>`).join("")}</select></td>
+      <td><input type="checkbox" data-b="attacks#${a.id}.prof" data-t="c" ${ip?"checked":""} ${RL?"disabled":""} id="a-p-${a.id}" aria-label="Proficiente"></td>
+      <td><input data-b="attacks#${a.id}.dmg" value="${esc(atkDice(c,a))}" style="width:62px" id="a-d-${a.id}" ${RL?"disabled":""}></td>
+      <td><input type="number" data-b="attacks#${a.id}.bonus" data-t="n" value="${num(a.bonus,0)}" style="width:48px" id="a-b-${a.id}" ${RL?"disabled":""}></td>
+      <td><button class="rb" data-act="rollAtk" data-id="${a.id}" data-d="atk.${a.id}">${D["atk."+a.id]}</button></td>
+      <td><button data-act="rollDmg" data-id="${a.id}" data-d="dmg.${a.id}" style="white-space:nowrap">${esc(D["dmg."+a.id])}</button></td>
+      <td style="white-space:nowrap">${a.weaponId&&BASE.byId["weapon:"+a.weaponId]?`<button class="ib" data-act="info" data-k="weapon" data-id="${esc(a.weaponId)}" aria-label="Detalhes da arma">ⓘ</button>`:""}<button class="x" data-act="delRow" data-list="attacks" data-id="${a.id}" aria-label="Remover">×</button></td></tr>`; }).join("")}
+    </tbody></table></div>${weaponHints(c)}<div class="hint">Clique em Dano com Shift para rolar crítico (dobra os dados).</div>`:`<p class="small muted">Escolha uma arma da lista. Acerto e dano são calculados com o atributo e a proficiência; armas com Acuidade usam o melhor entre FOR e DES.</p>`}</section>`;
+
+  const resH = `<section class="panel"><div class="panel-h"><h2>Recursos</h2><span class="spacer"></span><button data-act="addRes">+ Recurso</button></div>
+    <div class="res">${res.map(r=>{
+      if (!r.max) return `<span>${esc(r.name)}</span>${r.roll?`<button data-act="rollRaw" data-e="${esc(r.roll)}" data-l="${esc(r.name)}">${esc(r.note)}</button>`:`<span></span>`}`;
+      const used=clamp(num(c.resUsed[r.key],0),0,r.max);
+      const ctl = r.max<=10 ? `<span class="pips">${Array.from({length:r.max},(_,i)=>`<button class="pip ${i<r.max-used?"on":""}" data-act="resPip" data-k="${r.key}" data-i="${i}" data-max="${r.max}" aria-label="${esc(r.name)} ${i+1}"></button>`).join("")}</span>`
+        : `<span class="row small"><input type="number" min="0" max="${r.max}" value="${r.max-used}" data-act-input="resNum" data-k="${r.key}" data-max="${r.max}" style="width:64px" id="r-${r.key}"> / ${r.max}</span>`;
+      return `<span>${esc(r.name)} <span class="small muted">(${r.rech==="short"?"desc. curto":"desc. longo"})</span></span>${ctl}${r.note?`<span class="note hint">${esc(r.note)}</span>`:""}`;
+    }).join("")}
+    ${c.custRes.map(r=>{ const mx=clamp(num(r.max,1),1,20), used=clamp(num(r.used,0),0,mx); return `<span class="row"><input data-b="custRes#${r.id}.name" value="${esc(r.name)}" style="flex:1" id="cr-n-${r.id}"><input type="number" min="1" max="20" data-b="custRes#${r.id}.max" data-t="n" data-rr="1" value="${mx}" style="width:52px" title="Máximo" id="cr-m-${r.id}"><select data-b="custRes#${r.id}.rech" id="cr-r-${r.id}"><option value="long" ${r.rech!=="short"?"selected":""}>longo</option><option value="short" ${r.rech==="short"?"selected":""}>curto</option></select><button class="x" data-act="delRow" data-list="custRes" data-id="${r.id}" aria-label="Remover">×</button></span>
+      <span class="pips">${Array.from({length:mx},(_,i)=>`<button class="pip ${i<mx-used?"on":""}" data-act="crPip" data-id="${r.id}" data-i="${i}" aria-label="${esc(r.name)} ${i+1}"></button>`).join("")}</span>`; }).join("")}
+    </div>${!res.length&&!c.custRes.length?`<p class="small muted">Sem recursos automáticos para esta classe. Adicione recursos de homebrew, talentos ou itens.</p>`:""}</section>`;
+
+  const right = `<section class="panel"><div class="tabs" role="tablist">
+      ${[["magias","Magias"],["inventario","Inventário"],["carac","Características"],["notas","Notas"]].map(([k,n])=>`<button class="tab ${S.tab===k?"on":""}" role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${n}</button>`).join("")}</div>
+    ${S.tab==="magias"?spellsHTML(c,D):S.tab==="inventario"?invHTML(c,D):S.tab==="carac"?`
+      ${featsPanelHTML(c)}
+      <label class="label" for="f-feat">Anotações de características (homebrew, itens, escolhas)</label><textarea id="f-feat" data-b="features" rows="12" placeholder="Anote aqui suas características e de qual livro/página vieram (ex.: Fúria — LdJ p. 51)">${esc(c.features)}</textarea>
+      <label class="label" for="f-pers">Personalidade, ideais, vínculos e defeitos</label><textarea id="f-pers" data-b="persona" rows="6">${esc(c.persona)}</textarea>`
+     :`<label class="label" for="f-notes">Notas da campanha</label><textarea id="f-notes" data-b="notes" rows="18" placeholder="NPCs, pistas, missões…">${esc(c.notes)}</textarea>`}
+  </section>`;
+
+  return `<fieldset class="wrap" style="max-width:none">${readonly?"":rulesBanner(c)}${ident}
+    <div class="sheet"><div class="col">${abil}${saves}${skills}</div>
+    <div class="col">${stats}${hp}${cond}${atks}${resH}</div>
+    <div class="col">${right}</div></div></fieldset>`;
+}
+
+function spellsHTML(c,D){
+  const t=castTypeOf(c), slots=slotsOf(c), L=lvl(c);
+  const types=[["auto","Automático"],["none","Não conjura"],["full","Completo"],["half","Meio-conjurador"],["third","Terço (Cavaleiro Arcano, Trapaceiro Arcano)"],["pact","Magia de Pacto"]];
+  const byLv = {}; for (const s of c.spells){ (byLv[num(s.lvl,0)] ||= []).push(s); }
+  const slotRows = t==="pact"
+    ? `<span class="label">Pacto (nv ${PACT_L[L-1]})</span><span class="pips">${Array.from({length:PACT_N[L-1]},(_,i)=>`<button class="pip ${i<PACT_N[L-1]-num(c.pactUsed,0)?"on":""}" data-act="pactPip" data-i="${i}" data-max="${PACT_N[L-1]}" aria-label="Espaço de pacto ${i+1}"></button>`).join("")}</span>`
+    : slots.map((n,i)=>`<span class="label">${i+1}º círculo</span><span class="pips">${Array.from({length:n},(_,j)=>`<button class="pip ${j<n-num(c.slotsUsed[i],0)?"on":""}" data-act="slotPip" data-lv="${i}" data-i="${j}" data-max="${n}" aria-label="Espaço de ${i+1}º círculo ${j+1}"></button>`).join("")}</span>`).join("");
+  const RL = rulesOn(c), srcs = RL ? spellSources(c) : [], spSp = speciesSpells(c);
+  if (RL && !srcs.length && !spSp.length && !c.spells.length)
+    return `<p class="muted">${esc(cls(c).n)} não conjura magias${c.classId==="guerreiro"||c.classId==="ladino"?" (a não ser com a subclasse Cavaleiro Místico ou Trapaceiro Arcano, a partir do nível 3)":""}.</p>
+      <p class="small muted">Magias também podem vir da espécie (Elfo, Gnomo, Tiferino, Aasimar) ou do talento Iniciado em Magia. Para exceções, peça ao mestre para liberar a edição.</p>`;
+  if (RL && !S.spSrc || RL && !srcs.some(s=>s.key===S.spSrc)) S.spSrc = srcs[0] ? srcs[0].key : "";
+  const counters = srcs.filter(s=>!s.needList).map(s=>`<span><b>${esc(s.label)}</b>: ${s.cantrips?`truques ${spellCount(c,s.key,true)}/${s.cantrips} · `:""}${s.always?"sem limite":`magias ${spellCount(c,s.key,false)}/${s.leveled}`}</span>`).join("<br>");
+  return `${RL?"":`<div class="row small"><label class="row">Conjuração <select data-b="castType" data-rr="1" id="f-ct">${types.map(([k,n])=>`<option value="${k}" ${c.castType===k?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="row">Atributo <select data-b="castAb" data-rr="1" id="f-ca"><option value="auto" ${c.castAb==="auto"?"selected":""}>auto (${ABN[castAbOf({...c,castAb:"auto"})]})</option>${AB.map(a=>`<option value="${a[0]}" ${c.castAb===a[0]?"selected":""}>${a[2]}</option>`).join("")}</select></label></div>`}
+    ${t==="none"?(RL?"":`<p class="small muted">Sem conjuração de classe. Escolha o tipo acima se precisar.</p>`):`
+    <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="stat"><span class="label">CD de resistência</span><span class="v" data-d="dc">${D.dc}</span></div>
+      <div class="stat"><span class="label">Ataque mágico</span><button class="v" data-act="rollSpellAtk" data-d="satk">${D.satk}</button></div></div>
+    <div class="slots">${slotRows||`<span class="small muted" style="grid-column:1/-1">Sem espaços de magia neste nível.</span>`}</div>`}
+    ${counters?`<div class="hint">${counters}</div>`:""}
+    ${RL && srcs.length>1?`<label class="row small">Adicionar magias de <select id="spSrc">${srcs.map(s=>`<option value="${esc(s.key)}" ${S.spSrc===s.key?"selected":""}>${esc(s.label)}</option>`).join("")}</select></label>`:""}
+    ${!RL || srcs.length?`<div class="row"><input id="spQ" placeholder="Buscar magia do Livro do Jogador…" value="${esc(S.spQ)}" autocomplete="off" style="flex:1;min-width:160px" aria-label="Buscar magia"></div>
+    <div class="results" id="spRes">${spellResultsHTML(c)}</div>`:""}
+    ${RL?"":`<details class="small"><summary>Adicionar magia que não está na lista (homebrew, outros livros)</summary>
+      <form class="row" id="spellForm" style="margin-top:6px"><input id="spName" placeholder="Nome da magia" style="flex:1;min-width:140px"><select id="spLv" aria-label="Círculo">${Array.from({length:10},(_,i)=>`<option value="${i}">${i?i+"º":"Truque"}</option>`).join("")}</select><button>+ Magia</button></form></details>`}
+    ${spSp.length?`<div class="spl-lv">Magias da espécie</div><div class="list">${spSp.map(id=>{ const b=BASE.byId["spell:"+id]; return b?`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><button class="lnk" data-act="info" data-k="spell" data-id="${esc(id)}">${esc(b.name)}</button><div class="small muted">${b.level?b.level+"º círculo · 1×/descanso longo sem espaço":"Truque"} · ${esc(b.time)} · ${esc(b.range)}</div></div><span class="small muted">sempre preparada</span></div>`:""; }).join("")}</div>`:""}
+    ${c.spells.length?Object.keys(byLv).sort((a,b)=>a-b).map(lv=>`<div class="spl-lv">${lv==="0"?"Truques":lv+"º círculo"}</div>
+      <div class="list">${byLv[lv].map(s=>`<div class="li" style="grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) auto">
+        <span class="small muted" title="Origem da magia">${esc(spellSrcLabel(c,s))}</span>
+        ${s.ref&&BASE.byId["spell:"+s.ref]?`<div style="min-width:0"><button class="lnk" data-act="info" data-k="spell" data-id="${esc(s.ref)}">${esc(s.name)}</button><div class="small muted">${esc(spellSummary(s))}</div></div>`:`<input data-b="spells#${s.id}.name" value="${esc(s.name)}" id="s-n-${s.id}">`}<input data-b="spells#${s.id}.notes" value="${esc(s.notes||"")}" placeholder="tempo, alcance, dano, página" id="s-o-${s.id}">
+        <button class="x" data-act="delRow" data-list="spells" data-id="${s.id}" aria-label="Remover">×</button></div>`).join("")}</div>`).join(""):`<p class="small muted">Busque e adicione suas magias acima. Elas contam como preparadas.</p>`}`;
+}
+function spellSrcLabel(c,s){
+  const k=s.src||"classe";
+  if (k==="classe") return castTypeOf(c)==="third" ? "subclasse" : "classe";
+  if (k==="subclasse") return "subclasse";
+  if (k.startsWith("mi:")) return "talento";
+  return "livre";
+}
+function allowedAbs(c,a){
+  if (a.unarmed) return c.classId==="monge" ? ["for","des"] : ["for"];
+  const w = a.weaponId && BASE.byId["weapon:"+a.weaponId];
+  if (!w) return AB.map(x=>x[0]);
+  const monkW = c.classId==="monge" && (w.simple || /Leve/.test(w.props)) && !w.ranged;
+  if (/Acuidade/.test(w.props) || monkW) return ["for","des"];
+  return w.ranged ? ["des"] : ["for"];
+}
+const maDie = c => { const L=lvl(c); return L>=17?12:L>=11?10:L>=5?8:6; };
+function atkDice(c,a){
+  if (a.unarmed) return c.classId==="monge" ? "1d"+maDie(c) : "1";
+  return a.dmg;
+}
+function invHTML(c,D){
+  const coins=[["pc","PC"],["pp","PP"],["pe","PE"],["po","PO"],["pl","PL"]];
+  return `<div class="row">${coins.map(([k,n])=>`<label class="row small"><b>${n}</b><input type="number" min="0" data-b="coins.${k}" data-t="n" value="${num(c.coins[k],0)}" style="width:72px" id="c-${k}"></label>`).join("")}</div>
+    <form class="row" id="invForm"><input id="invName" placeholder="Item" style="flex:1;min-width:140px"><input id="invQty" type="number" min="0" value="1" style="width:60px" aria-label="Quantidade"><input id="invWt" type="number" min="0" step="0.1" placeholder="kg" style="width:70px" aria-label="Peso em kg"><button>+ Item</button></form>
+    ${c.inv.length?`<div class="scroll-x"><table class="tbl"><thead><tr><th>Item</th><th>Qtd.</th><th>Peso (kg)</th><th></th></tr></thead><tbody>
+      ${c.inv.map(i=>`<tr><td><input data-b="inv#${i.id}.name" value="${esc(i.name)}" id="i-n-${i.id}"></td><td><input type="number" min="0" data-b="inv#${i.id}.qty" data-t="n" value="${num(i.qty,0)}" style="width:60px" id="i-q-${i.id}"></td><td><input type="number" min="0" step="0.1" data-b="inv#${i.id}.wt" data-t="n" value="${num(i.wt,0)}" style="width:70px" id="i-w-${i.id}"></td><td><button class="x" data-act="delRow" data-list="inv" data-id="${i.id}" aria-label="Remover">×</button></td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="small muted">Nenhum item ainda.</p>`}
+    <div class="row small"><span class="muted">Carga</span><b class="num" data-d="load">${D.load}</b><span class="muted">(capacidade = Força × 7,5 kg)</span></div>`;
+}
+
+/* ============================== MESTRE ============================== */
+function charName(c){ return c.name || "Sem nome"; }
+function classLine(c){ const C=cls(c); const cn = c.classId==="custom" ? (c.className||"Classe homebrew") : C.n; const sp = c.speciesId==="custom" ? (c.speciesName||"") : (SPECIES[c.speciesId]||{}).n||""; return `${cn}${c.subclass?" ("+c.subclass+")":""} nv ${lvl(c)} · ${sp}`; }
+function masterHTML(){
+  const all=[]; for (const p of S.players){ for (const id of (p.order||Object.keys(p.chars||{}))){ const c=p.chars&&p.chars[id]; if(c) all.push({uid:p.uid,c:normalize(JSON.parse(JSON.stringify(c)))}); } }
+  const cards = all.length ? all.map(({uid,c})=>{
+    const mx=hpMaxOf(c), hp=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0), pc=Math.round(100*hp/Math.max(1,mx+tmp)), pt=Math.round(100*tmp/Math.max(1,mx+tmp));
+    const pname = (S.profiles[uid]&&S.profiles[uid].name)||"Jogador";
+    const caster = castTypeOf(c)!=="none";
+    return `<button class="card" data-act="viewChar" data-uid="${esc(uid)}" data-id="${esc(c.id)}">
+      <div class="row"><strong>${esc(charName(c))}</strong><span class="spacer"></span><span class="small muted">${esc(pname)}</span></div>
+      <span class="small muted">${esc(classLine(c))}</span>
+      <div class="hpbar ${hp<=mx/4?"low":""}" aria-hidden="true"><i style="width:${pc}%"></i><i class="t" style="width:${pt}%"></i></div>
+      <div class="kv small"><span>PV<b class="num">${hp}/${mx}${tmp?" +"+tmp:""}</b></span><span>CA<b class="num">${num(c.ac,10)}</b></span><span>Perc.<b class="num">${10+skillB(c,"percepcao")}</b></span>${caster?`<span>CD<b class="num">${8+prof(c)+mod(c.ab[castAbOf(c)])}</b></span>`:""}</div>
+      ${c.cond.length||num(c.exh,0)?`<div class="chips">${c.cond.map(n=>`<span class="chip on">${esc(n)}</span>`).join("")}${num(c.exh,0)?`<span class="chip on">Exaustão ${num(c.exh,0)}</span>`:""}</div>`:""}
+    </button>`; }).join("") : `<p class="muted">Nenhum jogador criou ficha ainda. Compartilhe o link com seus amigos e peça para eles entrarem como Jogador.</p>`;
+  return topbar() + `<div class="mgrid"><section class="col"><div class="panel-h"><h2 style="font-size:1.4rem">A mesa</h2><span class="small muted">${all.length} personage${all.length===1?"m":"ns"} · atualiza ao vivo</span>
+      <span class="spacer"></span>${S.canEdit?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
+    <div class="cards">${cards}</div></section>
+    <section class="panel"><div class="panel-h"><h2>Rolagens da mesa</h2></div><div class="log" id="mlog"></div>
+      <div class="hint">As rolagens aparecem aqui enquanto os jogadores estão com a página aberta.</div></section></div>`;
+}
+function renderMasterLog(){
+  const el=$("#mlog"); if(!el) return; el.replaceChildren();
+  if(!S.log.length){ const p=document.createElement("div"); p.className="small muted"; p.textContent="Nenhuma rolagem ainda."; el.append(p); return; }
+  for (const e of S.log){ const row=document.createElement("div"); row.className="lg";
+    const a=document.createElement("div"); const b=document.createElement("b"); b.textContent=e.who; a.append(b, document.createTextNode(" · "+e.label));
+    const t=document.createElement("div"); t.className="t"+(e.crit?" crit":e.fumble?" fumble":""); t.textContent=e.total;
+    const dd=document.createElement("div"); dd.className="d"; dd.textContent=e.detail; row.append(a,t,dd); el.append(row); }
+}
+const _renderLog = renderLog;
+renderLog = function(){ _renderLog(); renderMasterLog(); };
+function openMasterView(uid,id){
+  const p=S.players.find(x=>x.uid===uid); const c=p&&p.chars&&p.chars[id]; if(!c) return;
+  S.masterView={uid,id}; const cc=normalize(JSON.parse(JSON.stringify(c)));
+  const ov=$("#ov"); ov.innerHTML = `<div class="wrap"><div class="topbar"><span class="brand">${esc(charName(cc))}</span><span class="pill">Somente leitura</span><span class="spacer"></span><button class="btn-pri" data-act="closeView">Fechar</button></div>${sheetHTML(cc,true)}</div>`;
+  ov.querySelectorAll("input,select,textarea").forEach(el=>{ el.disabled=true; });
+  ov.querySelectorAll("button[data-act]").forEach(el=>{ if(!["tab","closeView","info"].includes(el.dataset.act)) el.disabled=true; });
+  ov.hidden=false;
+}
+
+/* ============================== DETALHES (ⓘ) ============================== */
+const stripLead = (txt,name) => { const t=String(txt||""); return t.startsWith(name) ? t.slice(name.length).replace(/^\.?\s*/,"") : t; };
+const paras = t => String(t||"").split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("");
+const metaRows = rows => `<div class="meta">${rows.filter(r=>r[1]).map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join("")}</div>`;
+const RES = {};   // resumos próprios (resumos.json), publicados com a ficha
+async function loadResumos(){ try{ const r=await fetch("resumos.json"); if(r.ok) Object.assign(RES, await r.json()); refreshInfo(); }catch(e){} }
+let INFO_RES = null;
+function noLocal(x){
+  if (INFO_RES) return `<div class="small muted">Texto completo: <b>${esc(pageRef(x)||"livro")}</b>. <button class="lnk small" data-act="compLoad">Carregar compêndio local</button> para ler aqui.</div>`;
+  return `<div class="notice"><span>O texto completo está no <b>${esc(pageRef(x)||"livro")}</b>.</span>
+    <span class="muted">Carregue o seu <b>compendio.json</b> (gerado dos seus PDFs) para ler aqui. Ele fica só no seu navegador e não vai para a mesa.</span>
+    <div><button class="btn-pri" data-act="compLoad">Carregar compêndio local</button></div></div>`;
+}
+function featureList(feats, kind, owner, upTo){
+  return `<div class="feat-l">${feats.map(f=>`<div class="fi"><span class="lv">Nv ${f.level}</span><button class="lnk" data-act="info" data-k="${kind}" data-id="${esc(owner+"|"+f.level+"|"+f.name)}">${esc(f.name)}</button>${upTo && f.level>upTo?`<span class="small muted">(ainda não)</span>`:""}</div>`).join("")}</div>`;
+}
+function infoHTML(kind, id){
+  INFO_RES = RES[kind+":"+id] || null;
+  const h = infoHTMLInner(kind, id);
+  if (!h || !INFO_RES) return h;
+  const res = `<div class="resumo"><span class="label">Resumo</span><p>${esc(INFO_RES)}</p></div>`;
+  return h.replace("Fechar</button></div>", "Fechar</button></div>"+res)   // logo depois do cabeçalho
+          .replace(/<div class="txt">[\s\S]*?<\/div>/g, m=>`<details class="full"><summary>Ver texto completo do livro</summary>${m}</details>`);
+}
+function infoHTMLInner(kind, id){
+  let title="", sub="", body="", x;
+  if (kind==="spell"){
+    x = BASE.byId["spell:"+id]; if(!x) return null; const L = LOCAL.byId["spell:"+id];
+    title = x.name; sub = (x.level ? `${x.level}º círculo, ${x.school}` : `Truque de ${x.school}`) + ` · ${x.classes.join(", ")}`;
+    body = metaRows([["Tempo de conjuração",x.time],["Alcance",x.range],["Componentes",x.components],["Duração",x.duration],["Referência",pageRef(x)]])
+      + (L ? `<div class="txt">${paras(L.text)}</div>` : noLocal(x));
+  } else if (kind==="subclass"){
+    x = BASE.byId["subclass:"+id]; if(!x) return null; const L = LOCAL.byId["subclass:"+id];
+    title = x.name; sub = `Subclasse de ${x.className}${x.tagline?" · "+x.tagline:""}`;
+    body = metaRows([["Referência",pageRef(x)]]) + (L ? `<div class="txt">${paras(L.intro)}${L.features.map(f=>`<h3>Nível ${f.level}: ${esc(f.name)}</h3>${paras(f.text)}`).join("")}</div>`
+      : featureList(x.features,"sfeat",x.id) + noLocal(x));
+  } else if (kind==="cfeat" || kind==="sfeat"){
+    const [owner, lv, ...rest] = id.split("|"); const name = rest.join("|");
+    const ownerB = BASE.byId[(kind==="cfeat"?"class:":"subclass:")+owner]; const ownerL = LOCAL.byId[(kind==="cfeat"?"class:":"subclass:")+owner];
+    const f0 = ownerB && ownerB.features.find(f=>String(f.level)===lv && f.name===name); if(!f0) return null;
+    const fB = { ...f0, book: f0.book || ownerB.book };
+    const fL = ownerL && ownerL.features.find(f=>String(f.level)===lv && f.name===name);
+    title = name; sub = `${ownerB.className||ownerB.name} · nível ${lv}`;
+    body = metaRows([["Referência",pageRef(fB)]]) + (fL ? `<div class="txt">${paras(fL.text)}</div>` : noLocal(fB));
+  } else if (kind==="feat"){
+    x = BASE.byId["feat:"+id]; if(!x) return null; const L = LOCAL.byId["feat:"+id];
+    const kinds = {origem:"Talento de Origem",geral:"Talento Geral",estilo:"Talento de Estilo de Luta",epico:"Talento de Dádiva Épica"};
+    title = x.name; sub = kinds[x.kind]||"Talento";
+    body = metaRows([["Pré-requisito",x.prereq],["Referência",pageRef(x)]]) + (L ? `<div class="txt">${paras(L.text)}</div>` : noLocal(x));
+  } else if (kind==="species"){
+    x = BASE.byId["species:"+id]; if(!x) return null; const L = LOCAL.byId["species:"+id];
+    title = x.name; sub = "Espécie";
+    body = metaRows([["Tipo",x.type],["Tamanho",x.size],["Deslocamento",fmtM(x.speed)],["Referência",pageRef(x)]])
+      + (L ? `<div class="txt">${L.traits.map(t=>`<h3>${esc(t.name)}</h3>${paras(stripLead(t.text,t.name))}`).join("")}<h3>Sobre</h3>${paras(L.text)}</div>`
+         : `<div class="feat-l">${x.traits.map(t=>`<div class="fi">· ${esc(t.name)}</div>`).join("")}</div>` + noLocal(x));
+  } else if (kind==="trait"){
+    const [sp, ...rest] = id.split("|"); const name = rest.join("|");
+    x = BASE.byId["species:"+sp]; if(!x) return null; const L = LOCAL.byId["species:"+sp]; const t = L && L.traits.find(t=>t.name===name);
+    title = name; sub = `Traço de ${x.name}`;
+    body = metaRows([["Referência",pageRef(x)]]) + (t ? `<div class="txt">${paras(stripLead(t.text,name))}</div>` : noLocal(x));
+  } else if (kind==="background"){
+    x = BASE.byId["background:"+id]; if(!x) return null; const L = LOCAL.byId["background:"+id];
+    title = x.name; sub = "Antecedente";
+    body = metaRows([["Atributos",x.abilities.join(", ")],["Talento",x.feat],["Perícias",x.skills.join(", ")],["Ferramenta",x.tool],["Equipamento",L&&L.equipment],["Referência",pageRef(x)]])
+      + (L ? (L.text?`<div class="txt">${paras(L.text)}</div>`:"") : noLocal(x));
+  } else if (kind==="weapon"){
+    x = BASE.byId["weapon:"+id]; if(!x) return null;
+    title = x.name; sub = x.category;
+    body = metaRows([["Dano",`${x.dice} ${x.dmgType}`],["Propriedades",x.props||"—"],["Maestria",x.mastery],["Peso",x.weight],["Custo",x.cost],["Referência",pageRef(x)]]);
+  } else if (kind==="armor"){
+    x = BASE.byId["armor:"+id]; if(!x) return null;
+    title = x.name; sub = {leve:"Armadura leve",media:"Armadura média",pesada:"Armadura pesada",escudo:"Escudo"}[x.kind];
+    body = metaRows([["Classe de Armadura",x.acText],["Força mínima",x.str||"—"],["Furtividade",x.stealthDis?"Desvantagem":"—"],["Peso",x.weight],["Custo",x.cost],["Referência",pageRef(x)]]);
+  } else if (kind==="compendium"){
+    title = "Compêndio local"; sub = LOCAL.loaded ? `Carregado: ${LOCAL.source}` : "Nenhum arquivo carregado neste navegador";
+    body = `<div class="txt"><p>O compêndio local traz o texto completo das magias, subclasses, talentos e espécies, extraído dos seus próprios PDFs pelo <b>extract.py</b>.</p>
+      <p>Ele fica guardado só neste navegador. A mesa online recebe apenas nomes, números e páginas.</p></div>
+      <div class="row"><button class="btn-pri" data-act="compLoad">${LOCAL.loaded?"Trocar arquivo":"Carregar compendio.json"}</button>${LOCAL.loaded?`<button data-act="compRemove">Remover deste navegador</button>`:""}</div>`;
+  } else return null;
+  return `<div class="info-card"><div class="row"><div style="flex:1;min-width:0"><h1>${esc(title)}</h1><div class="small muted">${esc(sub)}</div></div><button data-act="closeInfo" class="btn-pri">Fechar</button></div>${body}</div>`;
+}
+function showInfo(kind,id){
+  const h = infoHTML(kind,id);
+  if (!h){ setStatus(BASE.loaded?"Não encontrei esse item no compêndio.":"A lista do livro ainda está carregando.", !BASE.loaded?false:true); return; }
+  S.info = {kind,id}; const el=$("#info"); el.innerHTML=h; el.hidden=false; el.scrollTop=0; el.querySelector("[data-act=closeInfo]")?.focus();
+}
+function refreshInfo(){ if (S.info && !$("#info").hidden) showInfo(S.info.kind, S.info.id); }
+function closeInfo(){ const el=$("#info"); el.hidden=true; el.replaceChildren(); S.info=null; }
+document.addEventListener("toggle",e=>{ if (e.target && e.target.matches && e.target.matches("details[data-act-toggle=abOpen]")) S.abOpen=e.target.open; }, true);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("#info").hidden) closeInfo(); else if(!$("#ov").hidden){ $("#ov").hidden=true; $("#ov").replaceChildren(); S.masterView=null; } } });
+
+/* ============================== SENHA ============================== */
+async function hashPw(salt,pw){
+  const data=new TextEncoder().encode(salt+"::"+pw);
+  try{ const h=await crypto.subtle.digest("SHA-256",data); return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join(""); }
+  catch(e){ let h=5381; for(const b of data) h=((h*33)^b)>>>0; return "x"+h.toString(16); }
+}
+
+/* ============================== EVENTOS ============================== */
+function setPath(obj,path,val){
+  const parts=path.split("."); let o=obj;
+  for (let i=0;i<parts.length-1;i++){ const p=parts[i];
+    if (p.includes("#")){ const [k,id]=p.split("#"); o=(o[k]||[]).find(x=>x.id===id); if(!o) return; }
+    else { if (o[p]==null||typeof o[p]!=="object") o[p]={}; o=o[p]; } }
+  o[parts[parts.length-1]]=val;
+}
+function updateDerived(){
+  const c=cur(); if(!c) return; const D=derive(c);
+  document.querySelectorAll("#app [data-d]").forEach(el=>{ const k=el.dataset.d; if(D[k]!==undefined && el.textContent!==D[k]) el.textContent=D[k]; });
+}
+function readVal(el){
+  if (el.dataset.t==="c") return el.checked;
+  if (el.dataset.t==="n") return el.value===""?0:num(el.value,0);
+  return el.value;
+}
+const app=$("#app");
+app.addEventListener("input",e=>{
+  const el=e.target; const c=cur(); if(!c || S.role!=="jogador") return;
+  if (el.id==="spQ"){ S.spQ=el.value; const r=$("#spRes"); if(r) r.innerHTML=spellResultsHTML(c); return; }
+  if (el.dataset.b){ setPath(c, el.dataset.b, readVal(el)); touch(); updateDerived(); if(el.id==="f-name"){ const o=$("#charSel option[value='"+CSS.escape(c.id)+"']"); if(o) o.textContent=c.name||"Sem nome"; } }
+  else if (el.dataset.actInput==="resNum"){ const mx=num(el.dataset.max); c.resUsed[el.dataset.k]=clamp(mx-num(el.value,0),0,mx); touch(); }
+});
+app.addEventListener("change",e=>{
+  const el=e.target; const c=cur();
+  if (el.id==="charSel"){ S.curId=el.value; ls.set("grimorio.cur",S.curId); render(); return; }
+  if (!c || S.role!=="jogador") return;
+  if (el.dataset.b && el.tagName==="SELECT") setPath(c, el.dataset.b, readVal(el));
+  if (el.id==="spSrc"){ S.spSrc=el.value; const r=$("#spRes"); if(r) r.innerHTML=spellResultsHTML(c); return; }
+  if (el.dataset.actChange==="classChange"){ const C=cls(c); c.saves={}; for(const s of C.saves) c.saves[s]=true; c.resUsed={}; c.subclassId=""; c.subclass="";
+    for (const k of Object.keys(c.skillSrc||{})) if (c.skillSrc[k]==="classe" || c.skillSrc[k]==="subclasse"){ delete c.skills[k]; delete c.skillSrc[k]; }
+    c.exp={}; if (c.featPick) delete c.featPick.estilo; touch(); render(); return; }
+  if (el.dataset.actChange==="speciesChange"){ c.speciesId=el.value; c.lineage="";
+    for (const k of Object.keys(c.skillSrc||{})) if (c.skillSrc[k]==="especie"){ delete c.skills[k]; delete c.skillSrc[k]; }
+    if (c.featPick) delete c.featPick.humano; touch(); render(); return; }
+  if (el.dataset.actChange==="lineage"){ c.lineage=el.value; touch(); render(); return; }
+  if (el.dataset.actChange==="featPick"){ const k=el.dataset.slot, f=el.dataset.f; c.featPick ||= {};
+    if (f==="id"){ c.featPick[k] = el.value ? {id:el.value} : {}; for (const s of c.spells) if (s.src==="mi:"+k) s.src="orfa"; c.spells=c.spells.filter(s=>s.src!=="orfa"); }
+    else { c.featPick[k] ||= {}; c.featPick[k][f] = el.value; }
+    touch(); render(); return; }
+  if (el.dataset.actChange==="abMethod"){ const m=el.value; if (rulesOn(c) && c.abMethod==="rolagem" && c.abRolls) return;
+    c.abMethod=m; c.abBase = m==="compra" ? {for:8,des:8,con:8,int:8,sab:8,car:8} : {for:0,des:0,con:0,int:0,sab:0,car:0}; touch(); render(); return; }
+  if (el.dataset.actChange==="abBase"){ const k=el.dataset.k, v=num(el.value,0), old=num(c.abBase[k],0);
+    if (c.abMethod==="padrao" || c.abMethod==="rolagem"){ const other=AB.map(a=>a[0]).find(j=>j!==k && num(c.abBase[j],0)===v && v>0); if (other) c.abBase[other]=old; }
+    c.abBase[k]=v; touch(); render(); return; }
+  if (el.dataset.actChange==="bgMode"){ c.bgBonus={mode:el.value,p2:"",p1:""}; touch(); render(); return; }
+  if (el.dataset.actChange==="bgPick"){ c.bgBonus ||= {mode:"21"}; c.bgBonus[el.dataset.f]=el.value; if (c.bgBonus.p1===c.bgBonus.p2) c.bgBonus.p1=""; touch(); render(); return; }
+  if (el.dataset.actChange==="subPick"){ const v=el.value; c.subclassId=v; const sb=BASE.byId["subclass:"+v]; c.subclass = sb ? sb.name : (v==="__other" ? (c.subclass||"") : ""); touch(); render(); if(v==="__other") $("#f-sub")?.focus(); return; }
+  if (el.dataset.actChange==="armor"){ c.armorId=el.value; if (el.value==="manual") c.ac=num(c.ac,10); touch(); render(); return; }
+  if (el.dataset.actChange==="addWeapon"){ const v=el.value; if(!v) return;
+    const best = abs => abs.reduce((b,k)=>mod(c.ab[k])>mod(c.ab[b])?k:b, abs[0]);
+    if (v==="__custom"){ if (rulesOn(c)) return; c.attacks.push({id:rid(),name:"Novo ataque",ab:"for",prof:true,dmg:"1d6",bonus:0,type:""}); }
+    else if (v==="__unarmed"){ const a={id:rid(),name:"Ataque Desarmado",unarmed:true,prof:true,dmg:"1",bonus:0,type:"Contundente"}; a.ab=best(allowedAbs(c,a)); c.attacks.push(a); }
+    else { const w=BASE.byId["weapon:"+v]; if(w){ const a={id:rid(),name:w.name,weaponId:w.id,prof:true,dmg:w.dice,bonus:0,type:w.dmgType}; a.ab=best(allowedAbs(c,a)); c.attacks.push(a); } }
+    touch(); render(); return; }
+  if (el.dataset.actChange==="addFeat"){ if (rulesOn(c)) return; const f=BASE.byId["feat:"+el.value]; if(f && !c.feats.some(x=>x.id===f.id)) c.feats.push({id:f.id,name:f.name}); touch(); render(); return; }
+  if (el.dataset.actChange==="bgChange"){ c.bgBonus={mode:(c.bgBonus||{}).mode||"21",p2:"",p1:""};
+    for (const k of bgSkills(c)) if (c.skills[k]){ delete c.skills[k]; delete c.skillSrc[k]; }   // perícia repetida: libera a vaga
+    touch(); render(); return; }
+  if (el.id==="f-lvl"){ c.level=clamp(Math.round(num(el.value,1)),1,20); }
+  if (el.dataset.rr){ touch(); render(); }
+});
+app.addEventListener("submit",async e=>{
+  e.preventDefault(); const f=e.target; const c=cur();
+  if (f.id==="unlockForm" && c){ const msg=$("#unlockMsg");
+    if (!S.pwCfg){ msg.textContent = S.db ? "O mestre ainda não criou a senha (tela Mestre)." : "Precisa estar conectado à mesa."; return; }
+    const h=await hashPw(S.pwCfg.salt,$("#unlockPw").value);
+    if (h===S.pwCfg.hash){ c.free=true; S.unlockFor=null; touch(); render(); setStatus("Edição livre liberada pelo mestre."); } else msg.textContent="Senha incorreta.";
+    return; }
+  if (f.id==="spellForm" && c){ if (rulesOn(c)) return; const n=$("#spName").value.trim(); if(!n) return; c.spells.push({id:rid(),name:n,lvl:num($("#spLv").value,0),prep:false,notes:""}); touch(); render(); $("#spName")?.focus(); }
+  if (f.id==="invForm" && c){ const n=$("#invName").value.trim(); if(!n) return; c.inv.push({id:rid(),name:n,qty:num($("#invQty").value,1),wt:num($("#invWt").value,0)}); touch(); render(); $("#invName")?.focus(); }
+  if (f.id==="pwSet"){ const a=$("#pw1").value, b=$("#pw2").value, msg=$("#pwMsg");
+    if (a.length<4){ msg.textContent="Use pelo menos 4 caracteres."; return; } if (a!==b){ msg.textContent="As senhas não conferem."; return; }
+    const salt=rid()+rid(); const hash=await hashPw(salt,a);
+    try{ await S.db.doc("config/mestre").set({salt,hash}); S.pwCfg={salt,hash}; S.mestreOk=true; ss.set("grimorio.mestre","1"); startMaster(); render(); }
+    catch(err){ msg.textContent="Só o dono ou editores da mesa podem definir a senha."; } }
+  if (f.id==="pwIn"){ const msg=$("#pwMsg"); const h=await hashPw(S.pwCfg.salt,$("#pw").value);
+    if (h===S.pwCfg.hash){ S.mestreOk=true; ss.set("grimorio.mestre","1"); startMaster(); render(); } else { msg.textContent="Senha incorreta."; } }
+});
+document.addEventListener("submit",e=>{ if(e.target.id==="exprForm"){ e.preventDefault(); const v=$("#expr").value.trim(); if(v) roll("Rolagem livre", v, {d20:/^1?d20/i.test(v), char: S.role==="mestre"?null:undefined}); } });
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const act=b.dataset.act, c=cur(), ds=b.dataset;
+  if (act==="info"){ showInfo(ds.k, ds.id); return; }
+  if (act==="closeInfo"){ closeInfo(); return; }
+  if (act==="compLoad"){ pickCompendium(); return; }
+  if (act==="compRemove"){ idbDel("compendio").catch(()=>{}); LOCAL.loaded=false; LOCAL.byId={}; setStatus("Compêndio local removido deste navegador."); render(); refreshInfo(); return; }
+  if (b.closest("#info")) return;
+  if (b.closest("#ov")){ if (act==="tab"){ S.tab=ds.v; if(S.masterView) openMasterView(S.masterView.uid,S.masterView.id); } else if (act==="closeView"){ $("#ov").hidden=true; $("#ov").replaceChildren(); S.masterView=null; } return; }
+  const asMaster = S.role==="mestre";
+  switch(act){
+    case "pickRole": S.role=ds.v; ss.set("grimorio.role",S.role); if(S.role==="mestre"&&S.mestreOk) startMaster(); render(); return;
+    case "switchRole": S.role=null; ss.del("grimorio.role"); render(); return;
+    case "tray": S.tray=!S.tray; renderTray(); if(S.tray) $("#expr")?.focus(); return;
+    case "adv": S.adv=ds.v; renderTray(); return;
+    case "die": roll(ds.f==="2"?"Moeda (1 cara · 2 coroa)":"d"+ds.f, "1d"+ds.f, {d20:ds.f==="20", char: asMaster?null:undefined}); return;
+    case "closeView": $("#ov").hidden=true; $("#ov").replaceChildren(); S.masterView=null; return;
+    case "viewChar": openMasterView(ds.uid, ds.id); return;
+    case "resetPw": S.pwCfg=null; S.mestreOk=false; ss.del("grimorio.mestre"); render(); return;
+    case "newChar": { const n=blankChar(); S.chars[n.id]=n; S.order.push(n.id); S.curId=n.id; ls.set("grimorio.cur",n.id); n.hpCur=hpMaxOf(n); touch(); render(); $("#f-name")?.select(); return; }
+    case "exampleChar": { const n=exampleChar(); S.chars[n.id]=n; S.order.push(n.id); S.curId=n.id; ls.set("grimorio.cur",n.id); touch(); render(); return; }
+    case "tab": S.tab=ds.v; render(); return;
+  }
+  if (!c || asMaster) return;
+  const P=prof(c);
+  switch(act){
+    case "delChar": {
+      if (b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent="Confirmar exclusão?"; b.style.borderColor="var(--bad)"; setTimeout(()=>{ if(b.isConnected){ b.dataset.confirm=""; b.textContent="Excluir"; b.style.borderColor=""; } },4000); return; }
+      delete S.chars[c.id]; S.order=S.order.filter(x=>x!==c.id); S.curId=S.order[0]||null; touch(); render(); return; }
+    case "rollAb": roll(`Teste de ${ABN[ds.k]}`, `1d20${sg(mod(c.ab[ds.k]))}`, {d20:true}); return;
+    case "rollSave": roll(`Salvaguarda de ${ABN[ds.k]}`, `1d20${sg(saveB(c,ds.k))}`, {d20:true}); return;
+    case "rollSk": roll(SKN[ds.k], `1d20${sg(skillB(c,ds.k))}`, {d20:true}); return;
+    case "rollInit": roll("Iniciativa", `1d20${sg(initB(c))}`, {d20:true}); return;
+    case "rollSpellAtk": roll("Ataque mágico", `1d20${sg(P+mod(c.ab[castAbOf(c)]))}`, {d20:true}); return;
+    case "rollRaw": roll(ds.l, ds.e); return;
+    case "rollAtk": { const a=c.attacks.find(x=>x.id===ds.id); if(a) roll(`Ataque: ${a.name}`, `1d20${sg(atkHit(c,a))}`, {d20:true}); return; }
+    case "rollDmg": { const a=c.attacks.find(x=>x.id===ds.id); if(!a) return; let dmg=(atkDice(c,a)||"1").trim();
+      if (e.shiftKey) dmg = dmg.replace(/(\d*)d(\d+)/g,(m,n,f)=>`${2*num(n||1,1)}d${f}`);
+      const m=mod(c.ab[a.ab])+num(a.bonus,0); roll(`Dano${e.shiftKey?" crítico":""}: ${a.name}`, dmg+(m?sg(m):"")); return; }
+    case "rollDeath": { const r=d(20); let txt;
+      if (r===20){ c.hpCur=1; c.death={s:0,f:0}; txt="20 natural: volta com 1 PV!"; }
+      else if (r===1){ c.death.f=Math.min(3,num(c.death.f)+2); txt="1 natural: duas falhas"; }
+      else if (r>=10){ c.death.s=Math.min(3,num(c.death.s)+1); txt="Sucesso"; } else { c.death.f=Math.min(3,num(c.death.f)+1); txt="Falha"; }
+      const entry={who:c.name,label:"Teste contra a morte · "+txt,total:r,detail:`d20[${r}]`,crit:r===20,fumble:r===1,mine:true}; pushLog(entry); showToast(entry);
+      if(S.room) S.room.emit("roll",{who:c.name.slice(0,80),label:entry.label,total:r,detail:entry.detail,crit:entry.crit,fumble:entry.fumble}).catch(()=>{});
+      touch(); render(); return; }
+    case "cycleSk": { c.skillSrc ||= {}; c.exp ||= {}; const err=pickSkill(c,ds.k); if (err){ setStatus(err,true); return; } touch(); render(); return; }
+    case "rollAbs": { if (rulesOn(c) && c.abRolls) return;
+      const vals=[], parts=[];
+      for (let i=0;i<6;i++){ const r=[d(6),d(6),d(6),d(6)]; const low=Math.min(...r); const tot=r.reduce((a,b)=>a+b,0)-low; vals.push(tot); parts.push(`[${r.join(",")}]→${tot}`); }
+      c.abRolls=vals; c.abRollsDetail=parts.join(" "); c.abBase={for:0,des:0,con:0,int:0,sab:0,car:0};
+      const entry={who:c.name,label:"Atributos (4d6, descarta o menor)",total:vals.join(" · "),detail:c.abRollsDetail,mine:true};
+      pushLog(entry); showToast(entry);
+      if (S.room) S.room.emit("roll",{who:c.name.slice(0,80),label:entry.label,total:vals.reduce((a,b)=>a+b,0),detail:(vals.join(", ")+" — "+c.abRollsDetail).slice(0,300)}).catch(()=>{});
+      touch(); render(); return; }
+    case "unlockAsk": S.unlockFor=c.id; render(); $("#unlockPw")?.focus(); return;
+    case "unlockCancel": S.unlockFor=null; render(); return;
+    case "relock": c.free=false; touch(); render(); setStatus("Regras reativadas nesta ficha."); return;
+    case "hpDmg": case "hpHeal": { const amt=Math.max(0,num($("#dmgAmt").value,0)); if(!amt) return; const mx=hpMaxOf(c);
+      if (act==="hpDmg"){ let left=amt; const t=num(c.hpTemp,0); const useT=Math.min(t,left); c.hpTemp=t-useT; left-=useT; c.hpCur=Math.max(0,num(c.hpCur,0)-left); }
+      else { c.hpCur=Math.min(mx,num(c.hpCur,0)+amt); if(c.hpCur>0) c.death={s:0,f:0}; }
+      touch(); render(); return; }
+    case "spendHd": { if (lvl(c)-num(c.hdUsed,0)<=0){ setStatus("Sem dados de vida disponíveis.",true); return; }
+      const r=rollExpr(`1d${hitDie(c)}${sg(mod(c.ab.con))}`); const heal=Math.max(0,r.total); c.hdUsed=num(c.hdUsed,0)+1; c.hpCur=Math.min(hpMaxOf(c),num(c.hpCur,0)+heal);
+      const entry={who:c.name,label:"Dado de vida (cura)",total:heal,detail:r.detail,mine:true}; pushLog(entry); showToast(entry); touch(); render(); return; }
+    case "death": { const k=ds.k, i=num(ds.i); c.death[k] = num(c.death[k],0)===i+1 ? i : i+1; touch(); render(); return; }
+    case "shortRest": { for (const r of resources(c)) if (r.rech==="short") c.resUsed[r.key]=0; for (const r of c.custRes) if (r.rech==="short") r.used=0; if (castTypeOf(c)==="pact") c.pactUsed=0;
+      setStatus("Descanso curto: recursos de descanso curto recuperados. Use “Gastar 1 e curar” para os dados de vida."); touch(); render(); return; }
+    case "longRest": { c.resUsed={}; for (const r of c.custRes) r.used=0; c.slotsUsed=[0,0,0,0,0,0,0,0,0]; c.pactUsed=0; c.hpCur=hpMaxOf(c); c.hpTemp=0; c.hdUsed=0; c.death={s:0,f:0}; c.exh=Math.max(0,num(c.exh,0)-1);
+      if (c.speciesId==="humano") c.insp=true; setStatus("Descanso longo: PV, dados de vida, espaços e recursos recuperados; exaustão −1."); touch(); render(); return; }
+    case "exh": c.exh=clamp(num(c.exh,0)+num(ds.v),0,6); touch(); render(); return;
+    case "cond": { const i=c.cond.indexOf(ds.v); if(i>=0) c.cond.splice(i,1); else c.cond.push(ds.v); touch(); render(); return; }
+    case "addSpell": { const s=BASE.byId["spell:"+ds.id]; if(!s || c.spells.some(x=>x.ref===s.id)) return;
+      let srcKey = "livre";
+      if (rulesOn(c)){ const src=spellSources(c).find(x=>x.key===S.spSrc); if (!src || src.needList) return;
+        const okList = !src.list || src.list.some(l=>s.classes.includes(l)); const okLv = s.level===0 ? src.cantrips>0 : s.level<=src.maxLv;
+        const full = s.level===0 ? spellCount(c,src.key,true)>=src.cantrips : spellCount(c,src.key,false)>=src.leveled;
+        if (!okList || !okLv){ setStatus(`${s.name} não está disponível para ${src.label}.`,true); return; }
+        if (full){ setStatus(`Limite de ${s.level?"magias":"truques"} atingido para ${src.label}. Remova uma para trocar.`,true); return; }
+        srcKey = src.key; }
+      c.spells.push({id:rid(),ref:s.id,name:s.name,lvl:s.level,prep:true,notes:"",src:srcKey}); touch();
+      const y=window.scrollY; render(); window.scrollTo(0,y); const q=$("#spQ"); if(q){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); } return; }
+    case "delFeat": c.feats=c.feats.filter(f=>f.id!==ds.id); touch(); render(); return;
+    case "addAtk": c.attacks.push({id:rid(),name:"Nova arma",ab:"for",prof:true,dmg:"1d8",bonus:0,type:"cortante"}); touch(); render(); return;
+    case "addRes": c.custRes.push({id:rid(),name:"Novo recurso",max:1,used:0,rech:"long"}); touch(); render(); return;
+    case "delRow": c[ds.list]=c[ds.list].filter(x=>x.id!==ds.id); touch(); render(); return;
+    case "resPip": { const mx=num(ds.max), i=num(ds.i); const avail=mx-num(c.resUsed[ds.k],0); c.resUsed[ds.k] = mx - (avail===i+1 ? i : i+1); touch(); render(); return; }
+    case "crPip": { const r=c.custRes.find(x=>x.id===ds.id); if(!r) return; const mx=clamp(num(r.max,1),1,20), i=num(ds.i); const avail=mx-num(r.used,0); r.used = mx-(avail===i+1?i:i+1); touch(); render(); return; }
+    case "slotPip": { const lv=num(ds.lv), mx=num(ds.max), i=num(ds.i); const avail=mx-num(c.slotsUsed[lv],0); c.slotsUsed[lv] = mx-(avail===i+1?i:i+1); touch(); render(); return; }
+    case "pactPip": { const mx=num(ds.max), i=num(ds.i); const avail=mx-num(c.pactUsed,0); c.pactUsed = mx-(avail===i+1?i:i+1); touch(); render(); return; }
+  }
+});
+
+/* ============================== CONEXÃO COM A MESA ============================== */
+let masterUnsub=null;
+function startMaster(){
+  if (masterUnsub || !S.db) return;
+  masterUnsub = S.db.collection("players").onSnapshot(async snap=>{
+    S.players = snap.docs.filter(dc=>dc.exists).map(dc=>({uid:dc.id, ...(dc.data()||{})}));
+    if (S.user){ try{ S.profiles = await S.user.profiles(S.players.map(p=>p.uid)); }catch(e){} }
+    if (S.role==="mestre" && S.mestreOk){ render(); if(S.masterView) openMasterView(S.masterView.uid,S.masterView.id); }
+  }, err=>{ setStatus("Não consegui ler as fichas da mesa.",true); });
+}
+async function connect(){
+  if (!window.claude || !window.claude.use){ S.mode="local"; loadLocal(); if(!S.chars[S.curId]) S.curId=S.order[0]||null; render(); return; }
+  const [db,user,room] = await Promise.all([claude.use("db"),claude.use("user"),claude.use("room")].map(p=>p.catch(()=>null)));
+  S.db=db; S.user=user; S.room=room;
+  if (user){ S.uid = await user.id(); S.canEdit = await user.canEdit(); S.isOwner = await user.isOwner(); }
+  if (room){
+    room.on("roll", msg=>{ if (msg.sameTab) return; const x=msg.data||{}; if (typeof x!=="object") return;
+      pushLog({ who:String(x.who||"Alguém").slice(0,80), label:String(x.label||"").slice(0,80), total:num(x.total,0), detail:String(x.detail||"").slice(0,300), crit:!!x.crit, fumble:!!x.fumble }); }, ()=>{ S.room=null; renderTray(); });
+  }
+  if (!db || !S.uid){ S.mode="local"; loadLocal(); if(!S.chars[S.curId]) S.curId=S.order[0]||null; setStatus(db?"Entre com sua conta para salvar na mesa. Salvando neste navegador.":"Salvando neste navegador."); render(); return; }
+  // senha do mestre
+  db.doc("config/mestre").onSnapshot(s=>{ if (s.metadata.fromCache && !s.exists) return; S.pwCfg = s.exists ? s.data() : null; if (S.role==="mestre" && !S.mestreOk) render(); }, ()=>{ S.pwCfg=null; });
+  // minhas fichas
+  let first=true; const tmo=setTimeout(()=>{ if(first){ setStatus("A mesa está demorando para responder. Suas alterações serão salvas quando a conexão voltar.",true); if(S.mode==="loading"){ S.mode="cloud"; render(); } } },10000);
+  db.doc("players/"+S.uid).onSnapshot(s=>{
+    if (s.metadata.hasPendingWrites) return;
+    if (first){ if (s.metadata.fromCache && !s.exists) return; first=false; clearTimeout(tmo); }
+    if (S.dirty || S.saving) return;
+    const b = s.exists ? s.data() : {chars:{},order:[]};
+    const before = JSON.stringify({c:S.chars,o:S.order});
+    applyRemote(b);
+    const changed = before !== JSON.stringify({c:S.chars,o:S.order});
+    if (S.mode==="loading"){ S.mode="cloud"; setStatus("Conectado à mesa"); render(); }
+    else if (changed && S.role==="jogador" && !document.activeElement?.closest?.("#app input,#app textarea")) render();
+  }, err=>{ clearTimeout(tmo); S.mode="local"; loadLocal(); setStatus("Sem acesso às fichas da mesa. Salvando neste navegador.",true); render(); });
+  if (S.role==="mestre" && S.mestreOk) startMaster();
+  if (S.mode==="loading") render(); else render();
+}
+
+render();
+connect();
+loadBase();
+loadResumos();
+loadLocalCompendium();
+</script>

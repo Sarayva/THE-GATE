@@ -1,0 +1,144 @@
+# Resumos escritos à mão (paráfrase, não é texto do livro). Formato: CHAVE :: resumo
+# G|Nome = vale para qualquer classe com essa característica
+G|Aumento no Valor de Atributo :: Nos níveis 4, 8, 12 e 16 você ganha um talento geral. O mais comum é o próprio talento Aumento no Valor de Atributo (+2 em um atributo ou +1 em dois, máximo 20), mas pode escolher outro talento geral cujo pré-requisito você cumpra. Na ficha, escolha na aba Características › Talentos.
+G|Dádiva Épica :: No nível 19 você ganha um talento de Dádiva Épica (ou outro talento cujo pré-requisito cumpra). As dádivas são poderes de nível lendário e também aumentam um atributo em +1, podendo passar de 20 (até 30).
+G|Ataque Extra :: Quando você usa a ação Atacar no seu turno, pode atacar duas vezes em vez de uma.
+G|Maestria em Arma :: Você domina a propriedade de maestria de alguns tipos de arma (por exemplo, Derrubar no machado de batalha ou Ágil na adaga) e pode usar o efeito extra delas ao atacar. Ao terminar um descanso longo, pode trocar um dos tipos escolhidos. A quantidade de armas aumenta conforme a tabela da classe.
+G|Estilo de Luta :: Você ganha um talento de Estilo de Luta à sua escolha, como Arquearia (+2 em ataques à distância), Defensivo (+1 de CA usando armadura), Duelismo (+2 de dano com uma arma em uma mão) ou Combate com Armas Grandes. Sempre que subir de nível nesta classe, pode trocar o estilo.
+G|Evasão :: Quando um efeito permite uma salvaguarda de Destreza para sofrer só metade do dano, você não sofre dano nenhum se passar e só metade se falhar. Não funciona se estiver Incapacitado.
+G|Conjuração :: Você conjura magias da lista da sua classe. A ficha mostra quantos truques e magias preparadas você pode ter no seu nível, sua CD de resistência (8 + proficiência + atributo de conjuração) e seu bônus de ataque mágico. Os espaços de magia gastos voltam no descanso longo.
+G|Defesa sem Armadura :: Sem armadura, sua Classe de Armadura é calculada de um jeito especial (veja a ficha: a CA já é ajustada automaticamente quando você não escolhe armadura).
+
+C|barbaro|1|Fúria :: Como Ação Bônus (sem armadura pesada) você entra em Fúria. Enquanto dura: Resistência a dano Contundente, Cortante e Perfurante; bônus no dano de ataques que usam Força (+2, +3 no nível 9, +4 no 16); Vantagem em testes e salvaguardas de Força. Não pode conjurar magias nem manter Concentração. Dura até o fim do seu próximo turno e se estende se você atacar, forçar uma salvaguarda ou usar uma Ação Bônus para mantê-la (máximo 10 minutos). Usos pela tabela; recupera 1 no descanso curto e todos no longo.
+C|barbaro|1|Defesa sem Armadura :: Sem armadura, sua CA é 10 + modificador de Destreza + modificador de Constituição. Você ainda pode usar escudo.
+C|barbaro|2|Ataque Imprudente :: No primeiro ataque do seu turno você pode atacar de forma imprudente: tem Vantagem em todas as jogadas de ataque com Força neste turno, mas ataques contra você também têm Vantagem até o início do seu próximo turno.
+C|barbaro|2|Sentido de Perigo :: Você tem Vantagem em salvaguardas de Destreza, desde que não esteja Incapacitado.
+C|barbaro|3|Conhecimento Primordial :: Ganha proficiência em mais uma perícia da lista do Bárbaro. Além disso, enquanto estiver em Fúria, pode fazer testes de Acrobacia, Intimidação, Percepção, Furtividade e Sobrevivência usando Força no lugar do atributo normal.
+C|barbaro|5|Movimento Rápido :: Seu deslocamento aumenta em 3 metros enquanto você não estiver usando armadura pesada.
+C|barbaro|7|Bote Instintivo :: Ao entrar em Fúria, você pode se mover até metade do seu deslocamento como parte da mesma Ação Bônus.
+C|barbaro|7|Instintos Primitivos :: Seus instintos ficam tão aguçados que você tem Vantagem nas jogadas de Iniciativa.
+C|barbaro|9|Golpe Brutal :: Quando usa Ataque Imprudente, pode abrir mão da Vantagem em um ataque com Força. Se acertar, causa 1d10 de dano extra e escolhe um efeito: Golpe Forçoso (empurra o alvo 4,5 m e você pode avançar junto) ou Golpe Incapacitante (o deslocamento do alvo cai 4,5 m até o seu próximo turno).
+C|barbaro|11|Fúria Implacável :: Se cair a 0 PV estando em Fúria e não morrer na hora, faça uma salvaguarda de Constituição (CD 10). Se passar, fica com PV iguais ao dobro do seu nível de Bárbaro. A CD sobe 5 a cada uso e volta a 10 após um descanso curto ou longo.
+C|barbaro|13|Golpe Brutal Fortalecido :: Novas opções para o Golpe Brutal: Golpe Desestabilizador (o alvo tem Desvantagem na próxima salvaguarda e não pode fazer ataques de oportunidade até o seu próximo turno) e Golpe Fendedor (o próximo ataque de outra criatura contra o alvo recebe +5 para acertar).
+C|barbaro|15|Fúria Persistente :: Ao rolar Iniciativa, você pode recuperar todos os usos de Fúria (uma vez por descanso longo). Além disso, sua Fúria dura 10 minutos sem precisar ser estendida a cada turno.
+C|barbaro|17|Golpe Brutal Fortalecido :: O dano extra do Golpe Brutal passa para 2d10 e você pode aplicar dois efeitos diferentes de Golpe Brutal no mesmo acerto.
+C|barbaro|18|Força Indomável :: Se o total de um teste ou salvaguarda de Força for menor que o seu valor de Força, você pode usar o valor de Força no lugar do resultado.
+C|barbaro|20|Campeão Primitivo :: Sua Força e Constituição aumentam em 4, e o máximo desses atributos passa a 25.
+
+C|bardo|1|Inspiração de Bardo :: Como Ação Bônus, você inspira uma criatura a até 18 m que possa te ver ou ouvir: ela recebe um dado (d6; d8 no nível 5, d10 no 10, d12 no 15) e, na próxima hora, pode somá-lo a um teste de d20 que falhou, depois de ver o resultado. Usos iguais ao seu modificador de Carisma (mínimo 1), recuperados no descanso longo.
+C|bardo|1|Conjuração :: Você conjura magias de Bardo usando Carisma e pode usar um instrumento musical como foco. Truques e magias preparadas seguem a tabela da classe; ao subir de nível, pode trocar uma magia preparada por outra da lista.
+C|bardo|2|Especialista :: Escolha duas perícias em que você tem proficiência: você ganha Especialização nelas (dobra o bônus de proficiência). No nível 9 escolhe mais duas.
+C|bardo|2|Pau pra Toda Obra :: Em qualquer teste de atributo que use uma perícia na qual você não é proficiente, você soma metade do seu bônus de proficiência (arredondado para baixo).
+C|bardo|5|Fonte de Inspiração :: Você passa a recuperar todos os usos de Inspiração de Bardo também no descanso curto. Além disso, pode gastar um espaço de magia para recuperar um uso.
+C|bardo|7|Contra-Encantamento :: Quando você ou uma criatura a até 9 m falha numa salvaguarda contra um efeito que causa Enfeitiçado ou Amedrontado, você pode usar sua Reação para que ela role de novo com Vantagem.
+C|bardo|10|Segredos Mágicos :: Suas magias preparadas podem vir das listas de Bardo, Clérigo, Druida e Mago. As que vierem de outras listas contam como magias de Bardo para você.
+C|bardo|18|Inspiração Superior :: Ao rolar Iniciativa, você recupera usos de Inspiração de Bardo até ficar com pelo menos dois.
+C|bardo|20|Palavras de Criação :: Você sempre tem preparadas as magias Palavra de Poder: Curar e Palavra de Poder: Matar. Ao conjurar qualquer uma delas, pode escolher uma segunda criatura a até 3 m da primeira para também ser afetada.
+
+C|bruxo|1|Invocações Místicas :: Você aprende Invocações Místicas, poderes permanentes concedidos pelo patrono, como Pacto da Lâmina, Pacto do Tomo, Rajada Agonizante ou Visão Diabólica. A quantidade aumenta com o nível (tabela da classe) e você pode trocar uma ao subir de nível. Algumas têm pré-requisito de nível ou de outra invocação.
+C|bruxo|1|Magia de Pacto :: Você conjura magias de Bruxo usando Carisma. Tem poucos espaços de magia, mas todos do mesmo círculo (que sobe até o 5º) e eles voltam tanto no descanso curto quanto no longo.
+C|bruxo|2|Astúcia Mágica :: Gastando 1 minuto em comunhão com o patrono, você recupera metade (arredondada para cima) dos espaços de Magia de Pacto gastos. Uma vez por descanso longo.
+C|bruxo|9|Contatar Patrono :: Você sempre tem a magia Contatar Outro Plano preparada e pode conjurá-la sem gastar espaço uma vez por descanso longo para falar com seu patrono, passando automaticamente na salvaguarda da magia.
+C|bruxo|11|Arcana Mística :: Seu patrono lhe concede uma magia de 6º círculo, que você pode conjurar uma vez por descanso longo sem gastar espaço. Ganha uma de 7º no nível 13, de 8º no 15 e de 9º no 17.
+C|bruxo|20|Mestre Místico :: Quando usa Astúcia Mágica, você recupera todos os espaços de Magia de Pacto, em vez de só metade.
+
+C|clerigo|1|Conjuração :: Você conjura magias de Clérigo usando Sabedoria, com um símbolo sagrado como foco. Pode mudar suas magias preparadas ao terminar um descanso longo.
+C|clerigo|1|Ordem Divina :: Escolha seu papel: Protetor (treinamento com armas marciais e armadura pesada) ou Taumaturgo (um truque de Clérigo extra e bônus igual ao seu modificador de Sabedoria, mínimo +1, em testes de Arcanismo e Religião).
+C|clerigo|2|Canalizar Divindade :: Você canaliza poder divino 2 vezes por descanso (3 no nível 6, 4 no 18), recuperando 1 uso no descanso curto e todos no longo. Opções: Centelha Divina (cura ou causa dano Necrótico/Radiante de 1d8 + Sabedoria a uma criatura a 9 m, aumentando com o nível) e Expulsar Mortos-Vivos (mortos-vivos a 9 m fazem salvaguarda de Sabedoria ou ficam Amedrontados e Incapacitados por 1 minuto). Sua subclasse acrescenta outras opções.
+C|clerigo|5|Fulminar Mortos-Vivos :: Quando você usa Expulsar Mortos-Vivos, os mortos-vivos que falharem na salvaguarda também sofrem dano Radiante: role um número de d8 igual ao seu modificador de Sabedoria.
+C|clerigo|7|Golpes Abençoados :: Escolha uma bênção: Golpe Divino (uma vez por turno, ao acertar com arma, +1d8 de dano Necrótico ou Radiante) ou Conjuração Potente (soma seu modificador de Sabedoria ao dano dos truques de Clérigo).
+C|clerigo|10|Intervenção Divina :: Uma vez por descanso longo, como ação, você pede ajuda à sua divindade e conjura qualquer magia de Clérigo de até 5º círculo sem gastar espaço e sem componentes materiais.
+C|clerigo|14|Golpes Abençoados Aprimorados :: Sua bênção melhora: o Golpe Divino passa a 2d8; com Conjuração Potente, ao causar dano com um truque de Clérigo, você também concede PV temporários iguais ao dobro do seu modificador de Sabedoria a você ou a uma criatura a até 18 m.
+C|clerigo|20|Intervenção Divina Maior :: Na Intervenção Divina você pode escolher a magia Desejo. Se fizer isso, não pode usar Intervenção Divina de novo até completar 2d4 descansos longos.
+
+C|druida|1|Conjuração :: Você conjura magias de Druida usando Sabedoria, com um foco druídico. Pode mudar as magias preparadas ao terminar um descanso longo.
+C|druida|1|Idioma Druídico :: Você conhece o Druídico, a língua secreta dos druidas, e pode deixar mensagens escondidas nela. Também sempre tem a magia Falar com Animais preparada.
+C|druida|1|Ordem Primal :: Escolha seu papel: Mágico (um truque de Druida extra e bônus igual ao seu modificador de Sabedoria, mínimo +1, em testes de Arcanismo e Natureza) ou Guardião (treinamento com armas marciais e armadura média).
+C|druida|2|Forma Selvagem :: Como Ação Bônus, você se transforma em uma Fera que já tenha visto (o nível de desafio máximo e o voo dependem do seu nível). Usos: 2 (3 no nível 6, 4 no 17), recuperando 1 no descanso curto e todos no longo. Na forma você ganha PV temporários iguais ao seu nível de Druida, usa as estatísticas da fera (mantendo sua mente e perícias) e não pode conjurar magias, mas mantém a Concentração. Dura horas iguais a metade do nível.
+C|druida|2|Companheiro Selvagem :: Você pode gastar um espaço de magia ou um uso de Forma Selvagem para conjurar Encontrar Familiar sem componentes materiais. O familiar é Feérico e desaparece no seu próximo descanso longo.
+C|druida|5|Ressurgimento Selvagem :: Se não tiver usos de Forma Selvagem, pode gastar um espaço de magia para recuperar um (uma vez por turno). Também pode gastar um uso de Forma Selvagem para recuperar um espaço de 1º círculo (uma vez por descanso longo).
+C|druida|7|Fúria Elemental :: Escolha: Conjuração Potente (soma seu modificador de Sabedoria ao dano dos truques de Druida) ou Golpe Primal (uma vez por turno, ao acertar com arma ou com ataque de fera, +1d8 de dano de Frio, Fogo, Elétrico ou Trovejante).
+C|druida|15|Fúria Elemental Aprimorada :: Sua Fúria Elemental melhora: Conjuração Potente aumenta muito o alcance dos seus truques de Druida; Golpe Primal passa a 2d8.
+C|druida|18|Magias Bestiais :: Você pode conjurar magias enquanto está em Forma Selvagem, exceto as que têm componente material com custo ou que é consumido.
+C|druida|20|Arquidruida :: Ao rolar Iniciativa sem usos de Forma Selvagem, recupera um. Pode converter usos de Forma Selvagem em espaços de magia (cada uso vale 2 círculos), uma vez por descanso longo. E você envelhece só 1 ano a cada 10.
+
+C|feiticeiro|1|Conjuração :: Você conjura magias de Feiticeiro usando Carisma. Truques e magias preparadas seguem a tabela; ao subir de nível, pode trocar uma magia.
+C|feiticeiro|1|Feitiçaria Inata :: Como Ação Bônus você libera sua magia interior por 1 minuto: a CD das suas magias de Feiticeiro aumenta em 1 e você tem Vantagem nas jogadas de ataque dessas magias. Duas vezes por descanso longo.
+C|feiticeiro|2|Fonte de Magia :: Você tem Pontos de Feitiçaria iguais ao seu nível. Pode convertê-los em espaços de magia (Ação Bônus) e transformar espaços em pontos. Os pontos voltam no descanso longo e também alimentam a Metamagia.
+C|feiticeiro|2|Metamagia :: Escolha duas opções de Metamagia (mais duas nos níveis 10 e 17) para alterar suas magias gastando Pontos de Feitiçaria: por exemplo, Magia Acelerada (conjurar como Ação Bônus), Magia Gêmea (afetar um segundo alvo) ou Magia Sutil (sem componentes verbais e somáticos). Normalmente só uma por magia.
+C|feiticeiro|5|Restauração Feiticeira :: Ao terminar um descanso curto, você recupera Pontos de Feitiçaria iguais à metade do seu nível (arredondado para baixo). Uma vez por descanso longo.
+C|feiticeiro|7|Feitiçaria Encarnada :: Se não tiver usos de Feitiçaria Inata, pode gastar 2 Pontos de Feitiçaria para ativá-la. Enquanto ela estiver ativa, pode usar até duas opções de Metamagia na mesma magia.
+C|feiticeiro|20|Apoteose Arcana :: Enquanto a Feitiçaria Inata estiver ativa, você pode usar uma opção de Metamagia por turno sem gastar Pontos de Feitiçaria.
+
+C|guardiao|1|Conjuração :: Você conjura magias de Guardião (Patrulheiro) usando Sabedoria. Magias preparadas seguem a tabela da classe.
+C|guardiao|1|Inimigo Favorito :: Você sempre tem a magia Marca do Caçador preparada e pode conjurá-la algumas vezes sem gastar espaço (2 vezes no nível 1, aumentando pela tabela), recuperando os usos no descanso longo.
+C|guardiao|6|Errante :: Seu deslocamento aumenta em 3 metros (sem armadura pesada) e você ganha deslocamento de Escalada e de Natação iguais ao seu deslocamento.
+C|guardiao|9|Especialista :: Escolha duas perícias em que é proficiente para ganhar Especialização nelas.
+C|guardiao|10|Incansável :: Como Ação Usar Magia, você ganha PV temporários de 1d8 + modificador de Sabedoria (usos iguais ao modificador de Sabedoria por descanso longo). Além disso, cada descanso curto reduz sua Exaustão em 1.
+C|guardiao|13|Predador Implacável :: Sofrer dano não faz você perder a Concentração na Marca do Caçador.
+C|guardiao|14|Véu da Natureza :: Como Ação Bônus, você fica Invisível até o fim do seu próximo turno. Usos iguais ao seu modificador de Sabedoria por descanso longo.
+C|guardiao|17|Caçador Preciso :: Você tem Vantagem nas jogadas de ataque contra a criatura marcada pela sua Marca do Caçador.
+C|guardiao|18|Sentidos Selvagens :: Você ganha Percepção às Cegas a 9 metros: percebe criaturas e objetos ao redor mesmo sem enxergar.
+C|guardiao|20|Matador de Inimigos Favoritos :: O dano extra da sua Marca do Caçador passa de d6 para d10.
+
+C|guerreiro|1|Recuperar Fôlego :: Como Ação Bônus, você recupera PV iguais a 1d10 + seu nível de Guerreiro. Usos: 2 (3 no nível 4, 4 no 10); recupera 1 no descanso curto e todos no longo.
+C|guerreiro|2|Mente Tática :: Quando falha num teste de atributo, pode gastar um uso de Recuperar Fôlego para somar 1d10 ao resultado. Se mesmo assim falhar, o uso não é gasto.
+C|guerreiro|2|Surto de Ação :: No seu turno você ganha uma ação extra (exceto Usar Magia). Uma vez por descanso curto ou longo; no nível 17, duas vezes, mas só uma por turno.
+C|guerreiro|5|Ajuste Tático :: Quando usa Recuperar Fôlego, você pode se mover até metade do seu deslocamento sem provocar ataques de oportunidade.
+C|guerreiro|9|Indomável :: Quando falha numa salvaguarda, pode rolar de novo somando seu nível de Guerreiro, e deve usar o novo resultado. 1 uso (2 no nível 13, 3 no 17) por descanso longo.
+C|guerreiro|9|Mestre Tático :: Ao atacar com uma arma cuja maestria você domina, pode trocar a propriedade dela por Empurrar, Drenar ou Lentidão naquele ataque.
+C|guerreiro|11|Dois Ataques Extras :: Quando usa a ação Atacar, você ataca três vezes.
+C|guerreiro|13|Ataques Estudados :: Se você errar um ataque contra uma criatura, tem Vantagem no próximo ataque contra ela antes do fim do seu próximo turno.
+C|guerreiro|20|Três Ataques Extras :: Quando usa a ação Atacar, você ataca quatro vezes.
+
+C|ladino|1|Ataque Furtivo :: Uma vez por turno, ao acertar com uma arma de Acuidade ou à distância, você causa dano extra (1d6, aumentando 1d6 a cada dois níveis) se tiver Vantagem no ataque, ou se um aliado estiver a até 1,5 m do alvo e você não tiver Desvantagem.
+C|ladino|1|Especialista :: Escolha duas perícias proficientes para ganhar Especialização (dobra o bônus de proficiência). No nível 6, mais duas.
+C|ladino|1|Gíria do Ladrão :: Você conhece a Gíria de Ladrão, um código secreto de palavras e sinais, e mais um idioma à sua escolha.
+C|ladino|2|Ação Ardilosa :: Como Ação Bônus, você pode usar Disparada, Desengajar ou Esconder.
+C|ladino|3|Mira Firme :: Como Ação Bônus, se ainda não se moveu no turno, você ganha Vantagem no próximo ataque do turno; seu deslocamento vira 0 até o fim do turno.
+C|ladino|5|Golpe Astuto :: Ao aplicar o Ataque Furtivo, pode abrir mão de dados de dano para causar um efeito: Veneno (1d6: o alvo faz salvaguarda de Constituição ou fica Envenenado), Derrubar (1d6: salvaguarda de Destreza ou fica Caído) ou Recuar (1d6: você se move metade do deslocamento sem provocar ataques de oportunidade). CD = 8 + Destreza + proficiência.
+C|ladino|5|Esquiva Sobrenatural :: Quando um atacante que você consegue ver te acerta, você pode usar sua Reação para reduzir o dano desse ataque pela metade.
+C|ladino|7|Talento Confiável :: Em testes de atributo com perícia ou ferramenta em que você é proficiente, qualquer resultado de 9 ou menos no d20 conta como 10.
+C|ladino|11|Golpe Astuto Aprimorado :: Você pode usar até dois efeitos de Golpe Astuto no mesmo Ataque Furtivo, pagando o custo de cada um.
+C|ladino|14|Golpes Sujos :: Novas opções de Golpe Astuto: Atordoar (2d6: salvaguarda de Constituição ou só pode fazer uma coisa no próximo turno), Nocautear (6d6: salvaguarda de Constituição ou fica Inconsciente por até 1 minuto) e Obscurecer (3d6: salvaguarda de Destreza ou fica Cego até o fim do seu próximo turno).
+C|ladino|15|Mente Escorregadia :: Você ganha proficiência em salvaguardas de Sabedoria e de Carisma.
+C|ladino|18|Elusivo :: Nenhuma jogada de ataque tem Vantagem contra você, a menos que esteja Incapacitado.
+C|ladino|20|Golpe de Sorte :: Quando falha num teste de d20, pode transformar o resultado do dado em 20. Uma vez por descanso curto ou longo.
+
+C|mago|1|Adepto de Ritual :: Você pode conjurar como ritual qualquer magia com o marcador Ritual que esteja no seu grimório, mesmo sem prepará-la.
+C|mago|1|Conjuração :: Você conjura magias de Mago usando Inteligência. Elas ficam no seu grimório (começa com 6 magias de 1º círculo e ganha 2 a cada nível); a cada descanso longo escolhe quais preparar, conforme a tabela. Pode copiar magias novas que encontrar.
+C|mago|1|Recuperação Arcana :: Ao terminar um descanso curto, recupera espaços de magia cuja soma de círculos seja até metade do seu nível de Mago (arredondado para cima), nenhum de 6º círculo ou maior. Uma vez por descanso longo.
+C|mago|2|Acadêmico :: Escolha uma perícia em que é proficiente entre Arcanismo, História, Investigação, Medicina, Natureza ou Religião: você ganha Especialização nela.
+C|mago|5|Memorizar Magia :: Ao terminar um descanso curto, pode trocar uma magia preparada por outra magia do seu grimório.
+C|mago|18|Maestria de Magias :: Escolha uma magia de 1º e uma de 2º círculo do seu grimório (que gastem uma ação). Você pode conjurá-las no círculo mínimo sem gastar espaço, quantas vezes quiser. Pode trocar a escolha estudando por 8 horas.
+C|mago|20|Assinatura Mágica :: Escolha duas magias de 3º círculo do grimório: elas ficam sempre preparadas e você pode conjurar cada uma uma vez sem gastar espaço, recuperando no descanso curto ou longo.
+
+C|monge|1|Artes Marciais :: Sem armadura e sem escudo, usando ataques desarmados ou armas de Monge (simples corpo a corpo e marciais com Leve), você: pode fazer um Ataque Desarmado como Ação Bônus; usa o dado de Artes Marciais (d6, d8 no 5, d10 no 11, d12 no 17) no lugar do dano normal; e pode usar Destreza no lugar de Força no ataque e no dano.
+C|monge|1|Defesa sem Armadura :: Sem armadura e sem escudo, sua CA é 10 + modificador de Destreza + modificador de Sabedoria.
+C|monge|2|Foco do Monge :: Você tem Pontos de Foco iguais ao seu nível, recuperados no descanso curto ou longo. Usos básicos: Rajada de Golpes (1 ponto: dois Ataques Desarmados como Ação Bônus), Defesa Paciente (Desengajar como Ação Bônus; com 1 ponto, também Esquivar) e Passo do Vento (Disparada como Ação Bônus; com 1 ponto, também Desengajar e salto dobrado). CD = 8 + Sabedoria + proficiência.
+C|monge|2|Metabolismo Incomum :: Ao rolar Iniciativa, você pode recuperar todos os Pontos de Foco e curar PV iguais a um dado de Artes Marciais + seu nível de Monge. Uma vez por descanso longo.
+C|monge|2|Movimento sem Armadura :: Sem armadura e sem escudo, seu deslocamento aumenta em 3 m, crescendo com o nível (4,5 m no 6, 6 m no 10, 7,5 m no 14, 9 m no 18).
+C|monge|3|Defletir Ataques :: Quando um ataque te acerta com dano Contundente, Cortante ou Perfurante, use a Reação para reduzir o dano em 1d10 + Destreza + nível de Monge. Se reduzir a zero, pode gastar 1 Ponto de Foco para redirecionar o golpe a outra criatura (salvaguarda de Destreza ou sofre dano de dois dados de Artes Marciais + Destreza).
+C|monge|4|Queda Lenta :: Como Reação ao cair, você reduz o dano de queda em 5 vezes o seu nível de Monge.
+C|monge|5|Golpe Atordoante :: Uma vez por turno, ao acertar com arma de Monge ou desarmado, gaste 1 Ponto de Foco: o alvo faz salvaguarda de Constituição ou fica Atordoado até o início do seu próximo turno. Se passar, o deslocamento dele cai pela metade e o próximo ataque contra ele tem Vantagem.
+C|monge|6|Golpes Potencializados :: Seus Ataques Desarmados podem causar dano de Força (energia) em vez do dano normal, ignorando resistências comuns.
+C|monge|9|Movimento Acrobático :: Sem armadura e sem escudo, você pode correr por superfícies verticais e por cima de líquidos durante o seu turno sem cair.
+C|monge|10|Foco Aprimorado :: Seus usos de Foco melhoram: a Rajada de Golpes passa a três ataques, a Defesa Paciente concede PV temporários e o Passo do Vento permite levar uma criatura junto.
+C|monge|10|Restauro Pessoal :: No fim de cada turno seu, você pode remover de si uma condição Enfeitiçado, Amedrontado ou Envenenado. Ficar sem comida e água também não te causa Exaustão.
+C|monge|13|Defletir Energia :: Defletir Ataques passa a funcionar contra qualquer tipo de dano de ataque, não só físico.
+C|monge|14|Sobrevivente Disciplinado :: Você ganha proficiência em todas as salvaguardas. Ao falhar numa, pode gastar 1 Ponto de Foco para rolar de novo.
+C|monge|15|Foco Perfeito :: Ao rolar Iniciativa sem usar Metabolismo Incomum, se tiver 3 Pontos de Foco ou menos, recupera até ficar com 4.
+C|monge|18|Defesa Superior :: Gaste 3 Pontos de Foco para ganhar Resistência a todo dano, exceto de Força, por 1 minuto.
+C|monge|20|Corpo e Mente :: Sua Destreza e Sabedoria aumentam em 4, e o máximo desses atributos passa a 25.
+
+C|paladino|1|Conjuração :: Você conjura magias de Paladino usando Carisma, com um símbolo sagrado como foco. Pode trocar uma magia preparada ao terminar um descanso longo.
+C|paladino|1|Mãos Consagradas :: Você tem uma reserva de cura igual a 5 × seu nível de Paladino, recuperada no descanso longo. Como Ação Bônus, toca uma criatura e restaura PV gastando da reserva, ou gasta 5 pontos para remover a condição Envenenado.
+C|paladino|2|Destruição do Paladino :: Você sempre tem a magia Destruição Divina preparada (dano Radiante extra ao acertar com arma) e pode conjurá-la uma vez sem gastar espaço, recuperando no descanso longo.
+C|paladino|3|Canalizar Divindade :: Você canaliza poder divino 2 vezes (3 no nível 11), recuperando 1 uso no descanso curto e todos no longo. Opção básica: Sentido Divino (por 10 minutos, sente Celestiais, Ínferos e Mortos-Vivos a até 18 m). Seu juramento acrescenta outras opções. CD = 8 + Carisma + proficiência.
+C|paladino|5|Montaria Fiel :: Você sempre tem a magia Encontrar Montaria preparada e pode conjurá-la uma vez sem gastar espaço, recuperando no descanso longo.
+C|paladino|6|Aura de Proteção :: Você e aliados a até 3 m somam seu modificador de Carisma (mínimo +1) em todas as salvaguardas, desde que você não esteja Incapacitado.
+C|paladino|9|Repudiar Inimigos :: Uma opção de Canalizar Divindade: criaturas à sua escolha a até 18 m (número igual ao seu modificador de Carisma) fazem salvaguarda de Sabedoria ou ficam Amedrontadas por 1 minuto, podendo só se mover ou agir no turno.
+C|paladino|10|Aura de Coragem :: Você e os aliados na sua Aura de Proteção têm Imunidade à condição Amedrontado.
+C|paladino|11|Golpes Radiantes :: Seus ataques corpo a corpo com arma e Ataques Desarmados causam 1d8 de dano Radiante extra ao acertar.
+C|paladino|14|Toque Restaurador :: Ao usar Mãos Consagradas, pode gastar 5 pontos da reserva por condição para remover Cego, Enfeitiçado, Surdo, Amedrontado, Paralisado ou Atordoado.
+C|paladino|18|Aura Expandida :: Suas auras passam a alcançar 9 metros em vez de 3.

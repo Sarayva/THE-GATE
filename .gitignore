@@ -1,0 +1,13 @@
+# Livros (material protegido e grande demais para o GitHub) — ficam só no PC
+*.pdf
+*.PDF
+*.pdfd
+
+# Texto completo extraído dos livros — uso local apenas
+compendio/compendio.json
+
+# Python / sistema
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

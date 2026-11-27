@@ -1,0 +1,279 @@
+# Subclasses. SO|id = visão geral; S|id|nível|Característica
+# --- Bárbaro
+SO|trilha-da-arvore-do-mundo :: Bárbaro ligado à árvore cósmica Yggdrasil: a Fúria dá vida aos aliados, puxa inimigos para perto e permite se teletransportar.
+S|trilha-da-arvore-do-mundo|3|Vitalidade da Árvore :: Ao entrar em Fúria você ganha PV temporários iguais ao seu nível de Bárbaro. No início de cada turno em Fúria, pode dar a outra criatura a até 3 m PV temporários (rolando d6 iguais ao seu bônus de dano da Fúria); eles somem quando a Fúria termina.
+S|trilha-da-arvore-do-mundo|6|Ramos da Árvore :: Em Fúria, quando uma criatura que você vê começa o turno a até 9 m, use a Reação: ela faz salvaguarda de Força ou é teleportada para perto de você e pode ter o deslocamento zerado no turno.
+S|trilha-da-arvore-do-mundo|10|Raízes Devastadoras :: No seu turno, seu alcance com armas Pesadas ou Versáteis aumenta 3 m, e você pode usar Empurrar ou Derrubar com elas além da maestria normal.
+S|trilha-da-arvore-do-mundo|14|Percorrer a Árvore :: Ao entrar em Fúria e como Ação Bônus nela, você se teletransporta até 18 m. Uma vez por Fúria, pode levar até seis criaturas voluntárias junto.
+SO|trilha-do-berserker :: Bárbaro da violência pura: frenesi de dano extra, imune a medo e charme na Fúria e retalia quem o fere.
+S|trilha-do-berserker|3|Frenesi :: Se usar Ataque Imprudente em Fúria, o primeiro alvo que você acertar no turno com ataque de Força sofre dano extra: role d6 iguais ao seu bônus de dano da Fúria.
+S|trilha-do-berserker|6|Fúria Irracional :: Em Fúria você tem Imunidade a Enfeitiçado e Amedrontado; se já estiver com uma dessas condições ao entrar em Fúria, ela termina.
+S|trilha-do-berserker|10|Retaliação :: Quando uma criatura a até 1,5 m te causa dano, você pode usar a Reação para fazer um ataque corpo a corpo contra ela.
+S|trilha-do-berserker|14|Presença Intimidante :: Como Ação Bônus, criaturas à sua escolha a até 9 m fazem salvaguarda de Sabedoria ou ficam Amedrontadas por 1 minuto. Uma vez por descanso longo (ou gastando um uso de Fúria).
+SO|trilha-do-coracao-selvagem :: Bárbaro que canaliza espíritos animais: escolhe um animal (Urso, Águia, Lobo…) a cada Fúria para ganhar poderes diferentes.
+S|trilha-do-coracao-selvagem|3|Arauto da Fauna :: Você pode conjurar Falar com Animais e Sentido Bestial como rituais.
+S|trilha-do-coracao-selvagem|3|Fúria dos Selvagens :: Ao entrar em Fúria, escolha: Urso (Resistência a todo dano exceto Força, Necrótico, Psíquico e Radiante), Águia (Disparada e Desengajar como parte da Ação Bônus) ou Lobo (aliados têm Vantagem em ataques contra inimigos a 1,5 m de você).
+S|trilha-do-coracao-selvagem|6|Aspecto dos Selvagens :: Escolha um benefício permanente (troca no descanso longo): Coruja (Visão no Escuro 18 m), Pantera (deslocamento de Escalada) ou Salmão (deslocamento de Natação).
+S|trilha-do-coracao-selvagem|10|Arauto da Natureza :: Você pode conjurar Comunhão com a Natureza como ritual.
+S|trilha-do-coracao-selvagem|14|Poder dos Selvagens :: Em Fúria, escolha mais um poder: Falcão (voo igual ao deslocamento), Leão (inimigos a 1,5 m têm Desvantagem para atacar outros) ou Carneiro (derruba criaturas Grandes ou menores ao acertar).
+SO|trilha-do-fanatico :: Bárbaro movido pela fé: dano divino na Fúria, cura grupos e quase não morre.
+S|trilha-do-fanatico|3|Campeão dos Deuses :: Você tem uma reserva de 4d12 (5 no nível 6, 6 no 12, 7 no 17). Como Ação Bônus, gasta dados da reserva e recupera PV iguais ao total rolado. A reserva volta no descanso longo.
+S|trilha-do-fanatico|3|Fúria Divina :: Em Fúria, o primeiro alvo que você acerta a cada turno sofre 1d6 + metade do seu nível de Bárbaro de dano Necrótico ou Radiante extra.
+S|trilha-do-fanatico|6|Concentração Fanática :: Uma vez por Fúria, ao falhar numa salvaguarda, pode rolar de novo com bônus igual ao seu dano da Fúria.
+S|trilha-do-fanatico|10|Presença Zelosa :: Como Ação Bônus, até dez criaturas a 18 m ganham Vantagem em ataques e salvaguardas até o seu próximo turno. Uma vez por descanso longo (ou gastando um uso de Fúria).
+S|trilha-do-fanatico|14|Fúria dos Deuses :: Ao entrar em Fúria, você pode assumir forma de combatente divino por 1 minuto: voo, Resistência a dano Necrótico, Psíquico e Radiante e, quando uma criatura a 9 m cairia a 0 PV, pode usar a Reação e gastar um uso de Fúria para deixá-la com PV iguais ao seu nível de Bárbaro. Uma vez por descanso longo.
+# --- Bardo
+SO|colegio-da-bravura :: Bardo de linha de frente: armas, armaduras e escudo, inspiração que protege em combate e magia junto com ataques.
+S|colegio-da-bravura|3|Inspiração em Combate :: Quem tem seu dado de Inspiração pode usá-lo para somar ao dano de um ataque ou como Reação para somar à CA contra um ataque.
+S|colegio-da-bravura|3|Treinamento Marcial :: Proficiência com armas marciais e treinamento com armadura média e escudos; pode usar arma simples ou marcial como foco de conjuração.
+S|colegio-da-bravura|6|Ataque Extra :: Você ataca duas vezes na ação Atacar, e pode trocar um dos ataques por um truque.
+S|colegio-da-bravura|14|Magia de Batalha :: Depois de conjurar uma magia que gaste uma ação, você pode fazer um ataque com arma como Ação Bônus.
+SO|colegio-da-danca :: Bardo dançarino: luta desarmado com graça, defende com Destreza e Carisma e move o grupo pelo campo.
+S|colegio-da-danca|3|Ginga Fascinante :: Sem armadura e sem escudo: Vantagem em Atuação para dançar; seus Ataques Desarmados podem usar Destreza e causam dano igual ao dado de Inspiração de Bardo + Destreza (sem gastar a Inspiração); e sua CA passa a 10 + Destreza + Carisma.
+S|colegio-da-danca|6|Gingado Coordenado :: Ao rolar Iniciativa, gaste uma Inspiração de Bardo e role o dado: você e aliados a 9 m que te vejam ou ouçam somam o resultado à Iniciativa.
+S|colegio-da-danca|6|Movimento Inspirador :: Quando um inimigo termina o turno perto de você, use a Reação para se mover metade do deslocamento sem provocar ataques, e um aliado próximo também pode se mover.
+S|colegio-da-danca|14|Evasão Liderada :: Você ganha Evasão, e aliados a até 1,5 m que façam a mesma salvaguarda também podem se beneficiar dela.
+SO|colegio-do-conhecimento :: Bardo erudito: mais perícias, atrapalha inimigos com palavras cortantes e rouba magias de outras listas.
+S|colegio-do-conhecimento|3|Palavras de Interrupção :: Quando uma criatura a até 18 m acerta um ataque, passa num teste ou causa dano, use a Reação e um dado de Inspiração para subtrair o resultado do total dela.
+S|colegio-do-conhecimento|3|Proficiências Bônus :: Você ganha proficiência em três perícias à sua escolha.
+S|colegio-do-conhecimento|6|Descobertas Mágicas :: Você aprende duas magias de qualquer lista (Clérigo, Druida ou Mago), que contam como magias de Bardo e ficam sempre preparadas.
+S|colegio-do-conhecimento|14|Perícia Inigualável :: Ao falhar num teste de atributo, gaste um dado de Inspiração e some ao resultado (o uso não é gasto se ainda falhar).
+SO|colegio-do-glamour :: Bardo feérico: encanta multidões, concede PV temporários e movimento, e impõe majestade sobre inimigos.
+S|colegio-do-glamour|3|Magia Fascinante :: Você sempre tem Enfeitiçar Pessoa e Imagem Espelhada preparadas e, ao conjurar magias de encantamento ou ilusão, pode deixar criaturas Enfeitiçadas ou Amedrontadas por 1 minuto.
+S|colegio-do-glamour|3|Manto de Inspiração :: Como Ação Bônus, gaste Inspiração de Bardo: aliados a 18 m ganham PV temporários e podem se mover até o deslocamento usando a Reação sem provocar ataques.
+S|colegio-do-glamour|6|Manto de Majestade :: Você sempre tem Comando preparada. Como Ação Bônus, assume aparência sobrenatural por 1 minuto (Concentração) e conjura Comando sem espaço; durante esse tempo, pode conjurá-la como Ação Bônus sem espaço a cada turno. Quem está Enfeitiçado por você falha automaticamente. Uma vez por descanso longo.
+S|colegio-do-glamour|14|Majestade Inquebrável :: Como Ação Bônus, por 1 minuto: na primeira vez em cada turno que uma criatura te acerta, ela faz salvaguarda de Carisma ou o ataque falha. Uma vez por descanso curto ou longo.
+# --- Bruxo
+SO|patrono-arquifada :: Pacto com um senhor feérico: teletransportes encantados, fuga em névoa e defesa contra encantamentos.
+S|patrono-arquifada|3|Passos Feéricos :: Você sempre tem Passo Nebuloso preparada e pode conjurá-la sem espaço (usos iguais ao modificador de Carisma por descanso longo), com um efeito extra à escolha: Revigorante (PV temporários), Provocante (inimigos com Desvantagem contra outros), Desaparecimento (Invisível) etc.
+S|patrono-arquifada|6|Fuga em Névoa :: Você pode conjurar Passo Nebuloso como Reação ao sofrer dano, e ganha novos efeitos extras para os Passos Feéricos.
+S|patrono-arquifada|10|Defesas Sedutoras :: Você tem Imunidade a Enfeitiçado e, quando alguém te acerta, pode usar a Reação para deixar a criatura sofrer metade do dano em vez de você (salvaguarda de Sabedoria).
+S|patrono-arquifada|14|Magia Sedutora :: Depois de conjurar uma magia de Encantamento ou Ilusão, você pode conjurar Passo Nebuloso sem espaço como parte da mesma ação.
+SO|patrono-celestial :: Pacto com um ser celestial: cura aliados, dano radiante e queimadura vingativa.
+S|patrono-celestial|3|Luz Medicinal :: Você tem uma reserva de d6 igual a 1 + seu nível de Bruxo. Como Ação Bônus, cura você ou uma criatura a 18 m gastando dados (no máximo o seu modificador de Carisma de uma vez). A reserva volta no descanso longo.
+S|patrono-celestial|6|Alma Radiante :: Resistência a dano Radiante e, uma vez por turno, ao causar dano de Fogo ou Radiante, soma seu modificador de Carisma.
+S|patrono-celestial|10|Resiliência Celestial :: Ao usar Astúcia Mágica ou terminar um descanso, você ganha PV temporários iguais ao nível de Bruxo + Carisma, e até cinco criaturas que você vê ganham metade do nível + Carisma.
+S|patrono-celestial|14|Vingança Calcinante :: Quando você ou um aliado faria um teste contra a morte, você pode fazê-lo recuperar metade dos PV e cegar e queimar inimigos próximos. Uma vez por descanso longo.
+SO|patrono-o-grande-antigo :: Pacto com uma entidade cósmica incompreensível: telepatia, magias psíquicas e proteção mental.
+S|patrono-o-grande-antigo|3|Magias Psíquicas :: Ao causar dano com magia de Bruxo, pode trocar o tipo para Psíquico; magias de Encantamento e Ilusão não precisam de componentes verbais nem somáticos.
+S|patrono-o-grande-antigo|3|Mente Desperta :: Como Ação Bônus, você cria um elo telepático com uma criatura a 9 m por alguns minutos, e podem conversar mentalmente a grande distância.
+S|patrono-o-grande-antigo|6|Combatente Clarividente :: Ao formar o elo da Mente Desperta, a criatura faz salvaguarda de Sabedoria; se falhar, enquanto o elo durar você tem Vantagem nos ataques contra ela e ela tem Desvantagem contra você. Recupera no descanso curto ou longo, ou gastando um espaço de Magia de Pacto.
+S|patrono-o-grande-antigo|10|Danação Mística :: Você sempre tem a magia Danação preparada. Ao conjurá-la e escolher um atributo, o alvo também tem Desvantagem nas salvaguardas desse atributo enquanto a magia durar.
+S|patrono-o-grande-antigo|10|Escudo Mental :: Seus pensamentos não podem ser lidos, você tem Resistência a dano Psíquico e, quem tentar te causar dano psíquico, sofre o mesmo dano.
+S|patrono-o-grande-antigo|14|Criar Servo :: Ao conjurar Invocar Aberração, pode dispensar a Concentração (dura 1 minuto). A Aberração surge com PV temporários iguais ao seu nível de Bruxo + Carisma e causa dano Psíquico extra a criaturas sob sua Danação.
+SO|patrono-infero :: Pacto com um demônio ou diabo: ganha PV ao derrubar inimigos, sorte infernal e pode lançar alguém no inferno.
+S|patrono-infero|3|Bênção do Tenebroso :: Quando um inimigo cai a 0 PV perto de você (ou por sua causa), você ganha PV temporários iguais ao modificador de Carisma + nível de Bruxo.
+S|patrono-infero|6|A Sorte do Próprio Tenebroso :: Ao fazer um teste de atributo ou salvaguarda, pode somar 1d10 ao resultado. Usos iguais ao modificador de Carisma por descanso longo.
+S|patrono-infero|10|Resistência Ínfera :: Ao terminar um descanso, escolha um tipo de dano (exceto Força): você tem Resistência a ele até o próximo descanso.
+S|patrono-infero|14|Lançar no Inferno :: Ao acertar um ataque, você manda o alvo para os planos inferiores até o fim do seu próximo turno; ao voltar, sofre 8d10 de dano Psíquico se não for Ínfero. Uma vez por descanso longo.
+# --- Clérigo
+SO|dominio-da-guerra :: Clérigo guerreiro: ataques extras abençoados, bônus de acerto divino e, no auge, resistência a armas.
+S|dominio-da-guerra|3|Ataque Direcionado :: Canalizar Divindade: ao você ou um aliado a 9 m fazer uma jogada de ataque, some +10 ao resultado (pode decidir depois de ver o dado).
+S|dominio-da-guerra|3|Sacerdote da Guerra :: Como Ação Bônus, você pode fazer um ataque com arma ou Ataque Desarmado. Usos iguais ao modificador de Sabedoria por descanso curto ou longo.
+S|dominio-da-guerra|6|Bênção do Deus da Guerra :: Você pode gastar Canalizar Divindade para conjurar Escudo da Fé ou Arma Espiritual sem espaço, e essas magias não exigem Concentração.
+S|dominio-da-guerra|17|Avatar da Guerra :: Você ganha Resistência a dano Contundente, Cortante e Perfurante.
+SO|dominio-da-luz :: Clérigo do fogo e da luz: explosões radiantes, cega atacantes e magias de fogo poderosas.
+S|dominio-da-luz|3|Brilho do Amanhecer :: Canalizar Divindade: dissipa escuridão mágica a 9 m e cada inimigo faz salvaguarda de Constituição, sofrendo 2d10 + nível de Clérigo de dano Radiante (metade se passar).
+S|dominio-da-luz|3|Labareda Protetora :: Quando uma criatura que você vê a 9 m te ataca, use a Reação para impor Desvantagem com um clarão de luz. Usos iguais ao modificador de Sabedoria por descanso longo.
+S|dominio-da-luz|6|Labareda Protetora Aprimorada :: A Labareda Protetora passa a recuperar os usos também no descanso curto e, ao usá-la, você pode dar à criatura atacada PV temporários iguais a 2d6 + Sabedoria.
+S|dominio-da-luz|17|Coroa de Luz :: Como ação Usar Magia, você emite luz solar por 1 minuto (18 m de luz plena). Inimigos na luz têm Desvantagem nas salvaguardas contra seu Brilho do Amanhecer e contra suas magias de Fogo ou Radiante. Usos iguais à Sabedoria por descanso longo.
+SO|dominio-da-trapaca :: Clérigo da ilusão: cria uma cópia de si, troca de lugar com ela e abençoa a furtividade dos aliados.
+S|dominio-da-trapaca|3|Bênção do Trapaceiro :: Como ação, você dá a uma criatura Vantagem em testes de Destreza (Furtividade) até o próximo descanso longo.
+S|dominio-da-trapaca|3|Invocar Duplicidade :: Canalizar Divindade: cria uma ilusão sua por 1 minuto, que você move como Ação Bônus; pode conjurar magias a partir do espaço dela e tem Vantagem em ataques contra criaturas próximas a ela.
+S|dominio-da-trapaca|6|Transposição do Trapaceiro :: Como Ação Bônus, você troca de lugar com sua duplicata ao criá-la ou enquanto ela existe.
+S|dominio-da-trapaca|17|Duplicidade Aprimorada :: Sua duplicata dá Vantagem aos aliados contra criaturas próximas a ela e, quando ela some, você ou um aliado se cura.
+SO|dominio-da-vida :: Clérigo curandeiro por excelência: curas mais fortes, cura em área e curas máximas no auge.
+S|dominio-da-vida|3|Discípulo da Vida :: Quando uma magia sua de 1º círculo ou maior restaura PV, a criatura recupera 2 + o círculo da magia de PV extras.
+S|dominio-da-vida|3|Preservar a Vida :: Canalizar Divindade: divida até 5 × seu nível de Clérigo em cura entre criaturas a 9 m (cada uma até metade dos PV máximos).
+S|dominio-da-vida|6|Curandeiro Abençoado :: Quando você cura outra criatura com magia, você também recupera 2 + o círculo da magia.
+S|dominio-da-vida|17|Cura Suprema :: Quando você rola dados para restaurar PV com magia, usa o valor máximo de cada dado.
+# --- Druida
+SO|circulo-da-lua :: Druida das formas animais: transforma-se em feras muito mais fortes e luta nelas.
+S|circulo-da-lua|3|Formas Animais dos Círculos Druídicos :: Sua Forma Selvagem permite feras de nível de desafio maior (igual a 1/3 do nível de Druida), sua CA vira 13 + Sabedoria se for melhor e você ganha mais PV temporários. Pode conjurar algumas magias na forma.
+S|circulo-da-lua|6|Formas Animais dos Círculos Druídicos Aprimorada :: Seus ataques na Forma Selvagem podem causar dano Radiante e você soma a Sabedoria nas salvaguardas de Constituição na forma.
+S|circulo-da-lua|10|Passo Lunar :: Como Ação Bônus, você se teletransporta 9 m e tem Vantagem no próximo ataque. Usos iguais ao modificador de Sabedoria por descanso longo.
+S|circulo-da-lua|14|Forma Lunar :: Uma vez por turno, seus ataques em Forma Selvagem causam 2d10 de dano Radiante extra, e ao usar Passo Lunar você pode levar uma criatura voluntária a até 3 m junto.
+SO|circulo-da-terra :: Druida das terras (árido, polar, temperado ou tropical): magias extras do terreno, recupera espaços e resiste a venenos e à natureza.
+S|circulo-da-terra|3|Auxílio da Terra :: Gastando um uso de Forma Selvagem, cria uma área de 3 m de raio: inimigos sofrem dano Necrótico (2d6, aumentando com o nível) e um aliado recupera a mesma quantidade de PV.
+S|circulo-da-terra|6|Recuperação Natural :: Uma vez por descanso longo, conjura uma magia do círculo sem gastar espaço, e ao terminar descanso curto recupera espaços de magia (soma de até metade do nível).
+S|circulo-da-terra|10|Proteção Natural :: Você tem Imunidade a Envenenado e Resistência ao tipo de dano do seu terreno.
+S|circulo-da-terra|14|Santuário Natural :: Gastando Forma Selvagem, cria uma área de árvores espectrais que dá Meia Cobertura aos aliados e Resistência ao dano do terreno.
+SO|circulo-das-estrelas :: Druida astrólogo: assume uma forma estrelada com constelações que curam, disparam ou protegem a concentração.
+S|circulo-das-estrelas|3|Forma Estrelada :: Gastando Forma Selvagem, você vira uma forma luminosa por 10 minutos e escolhe uma constelação: Arqueiro (ataque radiante como Ação Bônus), Cálice (cura extra ao curar) ou Dragão (resultado mínimo 10 em testes de Inteligência/Sabedoria e de Concentração).
+S|circulo-das-estrelas|3|Mapa Estelar :: Você tem um mapa estelar como foco, sempre conhece Orientação e Raio Guia preparado, podendo conjurar Raio Guia sem espaço algumas vezes por descanso longo.
+S|circulo-das-estrelas|6|Presságio Cósmico :: Ao terminar um descanso longo, role: par ou ímpar define se você pode somar ou subtrair 1d6 de testes de outras criaturas como Reação. Usos iguais ao modificador de Sabedoria.
+S|circulo-das-estrelas|10|Constelações Cintilantes :: As constelações ficam mais fortes (2d8 no Arqueiro e Cálice, voo no Dragão) e você pode trocar de constelação no início de cada turno.
+S|circulo-das-estrelas|14|Repleto de Estrelas :: Na Forma Estrelada você tem Resistência a dano Contundente, Cortante e Perfurante.
+SO|circulo-do-mar :: Druida do oceano: aura de tempestade que causa dano e empurra, respiração aquática e forma de tempestade.
+S|circulo-do-mar|3|Ira do Mar :: Gastando Forma Selvagem, cria uma aura de 1,5 m por 10 minutos; como Ação Bônus, causa dano de Frio e empurra uma criatura na aura (salvaguarda de Constituição).
+S|circulo-do-mar|6|Afinidade Aquática :: A aura aumenta e você ganha deslocamento de natação e respira debaixo d'água.
+S|circulo-do-mar|10|Filho da Tempestade :: Com a aura ativa você ganha voo e Resistência a Frio, Elétrico e Trovejante.
+S|circulo-do-mar|14|Manifestação Oceânica :: Sua aura pode beneficiar aliados e o dano dela dobra.
+# --- Feiticeiro
+SO|feiticaria-aberrante :: Feiticeiro de poder psiônico alienígena: telepatia, magias mentais sem componentes e transformações aberrantes.
+S|feiticaria-aberrante|3|Fala Telepática :: Como Ação Bônus, você cria um elo telepático com uma criatura que vê a até 9 m, durando minutos iguais ao seu nível.
+S|feiticaria-aberrante|6|Defesas Psíquicas :: Você tem Resistência a dano Psíquico e Vantagem em salvaguardas contra Enfeitiçado e Amedrontado.
+S|feiticaria-aberrante|6|Feitiçaria Psiônica :: Pode conjurar suas magias psiônicas gastando Pontos de Feitiçaria em vez de espaço, sem componentes verbais ou somáticos.
+S|feiticaria-aberrante|14|Revelação em Carne :: Gastando Pontos de Feitiçaria, ganha por 10 minutos voo, natação/respiração aquática, ver invisível ou se espremer por espaços.
+S|feiticaria-aberrante|18|Implosão de Distorção :: Você se teletransporta e cria uma implosão que causa 3d10 de Força e puxa criaturas próximas. Uma vez por descanso longo (ou com Pontos de Feitiçaria).
+SO|feiticaria-draconica :: Feiticeiro com sangue de dragão: escamas que protegem, dano elemental reforçado e, no auge, asas e um dragão aliado.
+S|feiticaria-draconica|3|Resiliência Dracônica :: Seus PV máximos aumentam 3 (e +1 por nível) e, sem armadura, sua CA é 10 + Destreza + Carisma.
+S|feiticaria-draconica|6|Afinidade Elemental :: Escolha um tipo de dano dracônico: você tem Resistência a ele e soma o modificador de Carisma ao dano de magias desse tipo (uma vez por magia).
+S|feiticaria-draconica|14|Asas de Dragão :: Como Ação Bônus, ganha asas e voo de 18 m por 1 hora. Uma vez por descanso longo (ou com Pontos de Feitiçaria).
+S|feiticaria-draconica|18|Companheiro Dracônico :: Você sempre tem Invocar Dragão preparada e pode conjurá-la sem espaço e sem Concentração uma vez por descanso longo.
+SO|feiticaria-mecanica :: Feiticeiro da ordem cósmica: anula Vantagem/Desvantagem, protege aliados com escudos de ordem e entra em transe de precisão.
+S|feiticaria-mecanica|3|Restaurar Equilíbrio :: Quando uma criatura a 18 m vai rolar com Vantagem ou Desvantagem, use a Reação para cancelar isso. Usos iguais ao modificador de Carisma por descanso longo.
+S|feiticaria-mecanica|6|Bastião da Lei :: Gaste Pontos de Feitiçaria para dar a uma criatura escudos (d8 por ponto) que reduzem o dano que ela sofrer.
+S|feiticaria-mecanica|14|Transe da Ordem :: Como Ação Bônus, por 1 minuto, ataques contra você não têm Vantagem e todo d20 seu abaixo de 10 conta como 10.
+S|feiticaria-mecanica|18|Cavalgada Mecânica :: Invoca espíritos de ordem que curam aliados, reparam objetos e encerram magias numa área. Uma vez por descanso longo (ou com Pontos de Feitiçaria).
+SO|feiticaria-selvagem :: Feiticeiro de magia caótica: surtos aleatórios de magia selvagem, manipulação da sorte e controle crescente do caos.
+S|feiticaria-selvagem|3|Marés do Caos :: Você ganha Vantagem em um teste de d20. Depois disso, o Mestre pode fazer você rolar na tabela de Surto de Magia Selvagem para recuperar o uso.
+S|feiticaria-selvagem|3|Surto de Magia Selvagem :: Uma vez por turno, ao conjurar magia com espaço, role um d20; num 20, rola na tabela de Surto de Magia Selvagem e um efeito aleatório acontece.
+S|feiticaria-selvagem|6|Distorcer a Sorte :: Quando uma criatura que você vê faz um teste de d20, gaste 1 Ponto de Feitiçaria como Reação para somar ou subtrair 1d4.
+S|feiticaria-selvagem|14|Caos Controlado :: Ao rolar na tabela de Surto, role duas vezes e escolha o resultado.
+S|feiticaria-selvagem|18|Surto Controlado :: Ao gerar um Surto de Magia Selvagem, você escolhe o efeito em vez de rolar.
+# --- Guardião (Patrulheiro)
+SO|andarilho-feerico :: Guardião tocado pelos feéricos: dano psíquico extra, charme e invocação de aliados feéricos.
+S|andarilho-feerico|3|Glamour Transcendental :: Você soma seu modificador de Sabedoria aos testes de Carisma e ganha proficiência em Enganação, Atuação ou Persuasão.
+S|andarilho-feerico|3|Golpes Terríveis :: Uma vez por turno, ao acertar com arma, causa 1d4 de dano Psíquico extra (1d6 a partir do nível 11).
+S|andarilho-feerico|7|Detalhe Sedutor :: Quando você ou um aliado passa numa salvaguarda contra Enfeitiçado ou Amedrontado, pode usar a Reação para que outra criatura faça salvaguarda ou fique Enfeitiçada/Amedrontada.
+S|andarilho-feerico|11|Reforços Feéricos :: Você sempre tem Invocar Feérico preparada e pode conjurá-la sem espaço e sem componentes materiais uma vez por descanso longo, podendo dispensar a Concentração (duração 1 minuto).
+S|andarilho-feerico|15|Andarilho Nebuloso :: Você pode conjurar Passo Nebuloso sem espaço algumas vezes por descanso longo e levar um aliado junto.
+SO|cacador :: Guardião caçador de monstros: escolhe técnicas contra grupos ou alvos grandes e se defende melhor.
+S|cacador|3|Conhecimento do Caçador :: Ao marcar uma criatura com Marca do Caçador, você descobre se ela tem Imunidades, Resistências ou Vulnerabilidades.
+S|cacador|3|Presa do Caçador :: Escolha (pode trocar ao descansar): Matador de Colossos (+1d8 de dano em alvos já feridos, uma vez por turno) ou Destruidor de Hordas (um ataque extra contra outra criatura próxima ao alvo, uma vez por turno).
+S|cacador|7|Táticas Defensivas :: Escolha: Escapar da Horda (ataques de oportunidade contra você têm Desvantagem) ou Defesa contra Múltiplos Ataques (após ser atingido, os próximos ataques da mesma criatura têm Desvantagem).
+S|cacador|11|Presa do Caçador Superior :: Uma vez por turno, ao causar dano com a Marca do Caçador, você também causa esse dano extra a outra criatura próxima.
+S|cacador|15|Defesa do Caçador Superior :: Quando uma criatura te causa dano, pode usar a Reação para ter Resistência a esse dano.
+SO|senhor-das-feras :: Guardião com um companheiro animal primal (da terra, do mar ou do céu) que luta ao seu lado.
+S|senhor-das-feras|3|Companheiro Primal :: Você invoca uma fera primal (Fera da Terra, do Mar ou do Céu) que age no seu turno; você usa Ação Bônus para mandá-la atacar. Se morrer, pode trazê-la de volta gastando um espaço de magia.
+S|senhor-das-feras|7|Treinamento Excepcional :: A fera pode usar Disparada, Desengajar, Esquivar ou Ajudar como Ação Bônus, e seus ataques podem causar dano de Força.
+S|senhor-das-feras|11|Fúria Bestial :: Quando você manda a fera atacar, ela ataca duas vezes; e pode causar o dano extra da Marca do Caçador.
+S|senhor-das-feras|15|Compartilhar Magias :: Quando você conjura uma magia em si mesmo, ela também pode afetar sua fera se estiver a até 9 m.
+SO|vigilante-das-sombras :: Guardião das trevas: invisível no escuro, ataque extra na primeira rodada e mente blindada contra medo.
+S|vigilante-das-sombras|3|Emboscador das Sombras :: Você soma Sabedoria à Iniciativa e, na primeira rodada de combate, ganha +3 m de deslocamento e um ataque extra que causa 2d6 de dano Psíquico adicional se acertar.
+S|vigilante-das-sombras|3|Visão Umbrosa :: Você ganha Visão no Escuro de 18 m (ou +18 m se já tiver) e fica Invisível para criaturas que dependem de Visão no Escuro enquanto estiver no escuro.
+S|vigilante-das-sombras|7|Mente de Ferro :: Você ganha proficiência em salvaguardas de Sabedoria (ou de outro atributo, se já tiver).
+S|vigilante-das-sombras|11|Torrente do Vigilante :: Uma vez por turno, ao errar um ataque, pode fazer outro ataque; e o dano psíquico extra aumenta.
+S|vigilante-das-sombras|15|Esquiva Sombria :: Quando uma criatura te ataca, use a Reação para impor Desvantagem; se errar, pode se teletransportar 9 m.
+# --- Guerreiro
+SO|campeao :: Guerreiro simples e eficaz: mais críticos, atletismo excepcional, um segundo estilo de luta e regeneração no auge.
+S|campeao|3|Atleta Extraordinário :: Vantagem na Iniciativa e em testes de Força (Atletismo), e saltos maiores após um acerto crítico.
+S|campeao|3|Crítico Aprimorado :: Seus ataques com arma e desarmados fazem acerto crítico com 19 ou 20 no d20.
+S|campeao|7|Estilo de Luta Adicional :: Você ganha mais um talento de Estilo de Luta.
+S|campeao|10|Combatente Heroico :: No início de cada turno em combate, se não tiver Inspiração Heroica, você ganha uma.
+S|campeao|15|Crítico Superior :: Seus ataques fazem acerto crítico com 18, 19 ou 20.
+S|campeao|18|Sobrevivente :: No início de cada turno, se tiver metade dos PV ou menos (e mais de 0), recupera 5 + Constituição. Vantagem em testes contra a morte.
+SO|cavaleiro-mistico :: Guerreiro que mistura armas e magia de Mago (abjuração e evocação): arma vinculada, ataques junto com magias.
+S|cavaleiro-mistico|3|Vínculo com Arma :: Você vincula até duas armas: não pode ser desarmado delas e pode chamá-las de volta à mão como Ação Bônus.
+S|cavaleiro-mistico|7|Magia de Guerra :: Quando você usa a ação Atacar, pode substituir um dos ataques por um truque.
+S|cavaleiro-mistico|10|Golpe Místico :: Quando acerta uma criatura com arma, ela tem Desvantagem na próxima salvaguarda contra uma magia sua até o fim do seu próximo turno.
+S|cavaleiro-mistico|15|Investida Mística :: Ao usar Surto de Ação, você pode se teletransportar 9 m antes ou depois da ação.
+S|cavaleiro-mistico|18|Magia de Guerra Aprimorada :: Na ação Atacar, pode substituir dois ataques por uma magia de 1º ou 2º círculo.
+SO|combatente-psiquico :: Guerreiro com poder psiônico: dados psíquicos para golpes extras, proteção e telecinésia.
+S|combatente-psiquico|3|Poder Psiônico :: Você tem dados de Energia Psiônica (d6, crescem com o nível) para: Campo Protetor (reduzir dano de um aliado), Golpe Psiônico (dano de Força extra ao acertar) e Movimento Telecinético (mover objeto ou criatura).
+S|combatente-psiquico|7|Adepto Telecinético :: Ganha Salto Psíquico (voo temporário gastando um dado) e Arremesso Telecinético (Golpe Psiônico pode derrubar ou empurrar).
+S|combatente-psiquico|10|Resguardo Mental :: Resistência a dano Psíquico e pode gastar um dado para encerrar Enfeitiçado ou Amedrontado em si.
+S|combatente-psiquico|15|Baluarte de Energia :: Como ação, cria uma barreira que dá meia cobertura a você e aliados próximos por 1 minuto.
+S|combatente-psiquico|18|Mestre Telecinético :: Você sempre tem Telecinésia preparada e pode conjurá-la sem espaço uma vez por descanso longo, atacando junto como Ação Bônus.
+SO|mestre-da-batalha :: Guerreiro tático: dados de superioridade para manobras (derrubar, desarmar, comandar aliados, etc.).
+S|mestre-da-batalha|3|Estudioso da Guerra :: Proficiência com um tipo de ferramenta de artesão e em uma perícia da lista do Guerreiro.
+S|mestre-da-batalha|3|Superioridade em Combate :: Você aprende 3 manobras e tem 4 dados de superioridade (d8), recuperados no descanso curto ou longo. Gaste um dado para executar uma manobra (ex.: Derrubar, Desarmar, Ataque Ameaçador, Aparar). CD = 8 + Força ou Destreza + proficiência.
+S|mestre-da-batalha|7|Conheça Seu Inimigo :: Como Ação Bônus, você descobre Imunidades, Resistências e Vulnerabilidades de uma criatura. Uma vez por descanso longo (ou gastando um dado de superioridade).
+S|mestre-da-batalha|10|Superioridade em Combate Aprimorada :: Seus dados de superioridade viram d10.
+S|mestre-da-batalha|15|Implacável :: Uma vez por turno, ao usar uma manobra, pode rolar 1d8 em vez de gastar um dado de superioridade.
+S|mestre-da-batalha|18|Superioridade em Combate Suprema :: Seus dados de superioridade viram d12.
+# --- Ladino
+SO|adaga-espiritual :: Ladino psiônico: lâminas de energia mental, dados psíquicos para perícias e invisibilidade mental.
+S|adaga-espiritual|3|Lâminas Psíquicas :: Você manifesta lâminas de energia psíquica (1d6 de dano Psíquico, Acuidade, Arremesso) e pode atacar com uma segunda como Ação Bônus (1d4).
+S|adaga-espiritual|3|Poder Psiônico :: Você tem dados de Energia Psiônica para somar a testes de perícia que falharam e para falar telepaticamente.
+S|adaga-espiritual|9|Lâminas da Alma :: Gaste um dado psiônico para somar a um ataque com Lâmina Psíquica que errou, ou para se teletransportar.
+S|adaga-espiritual|13|Véu Psíquico :: Como ação, fica Invisível por 1 hora (termina se causar dano ou forçar salvaguarda). Uma vez por descanso longo.
+S|adaga-espiritual|17|Rasgar Mente :: Quando causa Ataque Furtivo com lâminas psíquicas, o alvo faz salvaguarda de Sabedoria ou fica Atordoado por 1 minuto.
+SO|assassino :: Ladino matador: dano devastador no início do combate, disfarces e venenos.
+S|assassino|3|Assassinar :: Você tem Vantagem na Iniciativa e, na primeira rodada, Vantagem contra criaturas que ainda não agiram; seu Ataque Furtivo causa dano extra igual ao seu nível de Ladino nesse turno.
+S|assassino|3|Ferramentas de Assassino :: Proficiência com Kit de Disfarce e Kit de Envenenador.
+S|assassino|9|Especialista em Infiltração :: Você cria identidades falsas convincentes e pode imitar fala e escrita de outra pessoa.
+S|assassino|13|Armas Venenosas :: Quando usa o Golpe Astuto de Veneno, o alvo também sofre 2d6 de dano Venenoso.
+S|assassino|17|Golpe Mortal :: Ao acertar um Ataque Furtivo na primeira rodada, o alvo faz salvaguarda de Constituição ou sofre o dobro do dano.
+SO|ladrao :: Ladino clássico: mãos rápidas, escalada ágil, furtividade suprema e uso de itens mágicos de qualquer classe.
+S|ladrao|3|Andarilho de Telhados :: Você ganha deslocamento de Escalada e pode usar a Ação Bônus da Ação Ardilosa para Prestidigitação, usar ferramentas de ladrão ou Usar um Objeto.
+S|ladrao|9|Furtividade Suprema :: Você ganha a opção de Golpe Astuto Ataque Escondido (custa 1d6): se estiver Invisível pela ação Esconder, o ataque não te revela, desde que termine o turno atrás de cobertura de três quartos ou total.
+S|ladrao|13|Usar Dispositivo Mágico :: Você pode sintonizar até quatro itens mágicos, usar qualquer pergaminho de magia e tem chance de não gastar cargas.
+S|ladrao|17|Reflexos de Ladrão :: Na primeira rodada de cada combate, você joga dois turnos (o segundo com Iniciativa 10 a menos).
+SO|trapaceiro-arcano :: Ladino com magia de Mago (encantamento e ilusão): Mãos Mágicas invisíveis, emboscadas mágicas e roubo de magias.
+S|trapaceiro-arcano|3|Mãos Mágicas Ligeiras :: Você conhece Mãos Mágicas, que fica invisível e pode roubar, plantar objetos ou abrir fechaduras à distância.
+S|trapaceiro-arcano|9|Emboscada Mágica :: Se você estiver Escondido ao conjurar uma magia, o alvo tem Desvantagem na salvaguarda.
+S|trapaceiro-arcano|13|Trapaceiro Versátil :: Como Ação Bônus, sua Mão Mágica distrai uma criatura, dando Vantagem nos seus ataques contra ela.
+S|trapaceiro-arcano|17|Ladrão de Magias :: Quando uma criatura conjura uma magia em você, use a Reação para tentar anulá-la e roubar o conhecimento dela por 8 horas.
+# --- Mago
+SO|abjurador :: Mago protetor: escudo arcano que absorve dano, contramágicas melhores e resistência à magia.
+S|abjurador|3|Proteção Arcana :: Ao conjurar uma magia de Abjuração, você cria uma proteção com PV iguais ao dobro do nível de Mago + Inteligência, que absorve dano no seu lugar. Recarrega ao conjurar mais abjurações.
+S|abjurador|3|Versado em Abjuração :: Você copia magias de Abjuração para o grimório pela metade do tempo e custo, e ganha uma de graça a cada círculo novo.
+S|abjurador|6|Proteção Projetada :: Quando uma criatura a 9 m sofre dano, use a Reação para que sua Proteção Arcana absorva o dano por ela.
+S|abjurador|10|Rompe-Magia :: Você sempre tem Contramágica e Dissipar Magia preparadas, soma proficiência nos testes delas e não gasta espaço se falhar.
+S|abjurador|14|Resistência à Magia :: Vantagem em salvaguardas contra magias e Resistência ao dano de magias.
+SO|adivinhador :: Mago vidente: troca resultados de dados com presságios e enxerga além.
+S|adivinhador|3|Prodígio :: Ao terminar um descanso longo, role dois d20 e anote: você pode substituir qualquer teste seu ou de uma criatura que vê por um desses resultados.
+S|adivinhador|3|Versado em Adivinhação :: Você copia magias de Adivinhação para o grimório pela metade do tempo e custo, e ganha uma de graça a cada círculo novo.
+S|adivinhador|6|Perito em Adivinhação :: Ao conjurar uma magia de Adivinhação de 2º círculo ou mais com espaço, recupera um espaço de círculo menor.
+S|adivinhador|10|O Terceiro Olho :: Como Ação Bônus, ganha um sentido especial até descansar: Visão no Escuro, ver o Plano Etéreo, ler qualquer idioma ou ver invisíveis.
+S|adivinhador|14|Prodígio Maior :: Você rola três d20 no Prodígio em vez de dois.
+SO|evocador :: Mago das explosões: truques mais fortes, protege aliados das próprias magias e dano máximo.
+S|evocador|3|Truque Potente :: Quando um alvo passa na salvaguarda do seu truque de dano, ainda sofre metade do dano.
+S|evocador|3|Versado em Evocação :: Você copia magias de Evocação para o grimório pela metade do tempo e custo, e ganha uma de graça a cada círculo novo.
+S|evocador|6|Esculpir Magias :: Ao conjurar uma Evocação em área, escolha criaturas (1 + círculo da magia) que passam automaticamente e não sofrem dano.
+S|evocador|10|Evocação Potencializada :: Você soma o modificador de Inteligência ao dano de magias de Evocação de Mago (uma vez por magia).
+S|evocador|14|Sobrecarga :: Ao conjurar magia de Mago de até 5º círculo que cause dano, pode causar o dano máximo. Repetir antes do descanso longo causa dano necrótico em você.
+SO|ilusionista :: Mago das ilusões: ilusões mais convincentes, criaturas ilusórias e ilusões que viram realidade.
+S|ilusionista|3|Ilusões Aprimoradas :: Você conhece Ilusão Menor (com som e imagem) e suas magias de Ilusão não precisam de componentes verbais e têm alcance maior.
+S|ilusionista|3|Versado em Ilusão :: Você copia magias de Ilusão para o grimório pela metade do tempo e custo, e ganha uma de graça a cada círculo novo.
+S|ilusionista|6|Criaturas Espectrais :: Você sempre tem Invocar Fera e Invocar Feérico preparadas e pode conjurá-las como ilusões sem espaço uma vez por descanso longo.
+S|ilusionista|10|Autoimagem Ilusória :: Quando uma criatura te ataca, use a Reação para interpor uma cópia ilusória: o ataque erra. Uma vez por descanso curto ou longo.
+S|ilusionista|14|Realidade Ilusória :: Ao conjurar uma ilusão, você pode tornar um objeto inanimado dela real por 1 minuto.
+# --- Monge
+SO|combatente-da-mao-espalmada :: Monge das técnicas clássicas: derruba, empurra e impede reações com seus golpes; no auge, palma vibrante letal.
+S|combatente-da-mao-espalmada|3|Técnica da Mão Espalmada :: Ao acertar um golpe da Rajada de Golpes, você pode: impedir reações do alvo, empurrá-lo 4,5 m ou derrubá-lo (salvaguardas).
+S|combatente-da-mao-espalmada|6|Integridade Corporal :: Como Ação Bônus, você recupera PV iguais a um dado de Artes Marciais + Sabedoria. Usos iguais à Sabedoria por descanso longo.
+S|combatente-da-mao-espalmada|11|Passo Veloz :: Ao usar uma Ação Bônus que não seja Passo do Vento, você também pode usar Passo do Vento.
+S|combatente-da-mao-espalmada|17|Palma Vibrante :: Gaste 4 Pontos de Foco ao acertar: depois você pode fazer o alvo sofrer 10d12 de dano de Força (metade se passar na salvaguarda de Constituição).
+SO|combatente-da-misericordia :: Monge curandeiro: cura e fere com o toque, remove condições e golpes que trazem a morte.
+S|combatente-da-misericordia|3|Implementos de Misericórdia :: Proficiência em Intuição e Medicina e com Kit de Herbalismo.
+S|combatente-da-misericordia|3|Mão de Cura :: Uma vez por Rajada de Golpes (ou gastando 1 Ponto de Foco), cura uma criatura em um dado de Artes Marciais + Sabedoria.
+S|combatente-da-misericordia|3|Mão de Dolo :: Uma vez por turno, ao acertar desarmado, gaste 1 Ponto de Foco para causar dano Necrótico extra (dado de Artes Marciais + Sabedoria).
+S|combatente-da-misericordia|6|Toque de Médico :: A Mão de Cura também remove uma condição (Cego, Surdo, Paralisado, Envenenado ou Atordoado) e a Mão de Dolo deixa o alvo Envenenado.
+S|combatente-da-misericordia|11|Torrente de Cura e Dolo :: Você pode usar Mão de Cura e Mão de Dolo em cada golpe da Rajada de Golpes sem gastar pontos extras, algumas vezes por descanso longo.
+S|combatente-da-misericordia|17|Mão da Misericórdia Final :: Ao acertar, gaste Pontos de Foco: o alvo faz salvaguarda de Constituição ou cai a 0 PV (ou sofre dano Necrótico). Uma vez por descanso longo.
+SO|combatente-das-sombras :: Monge ninja: magias de escuridão, teletransporte entre sombras e invisibilidade.
+S|combatente-das-sombras|3|Artes das Sombras :: Gaste 1 Ponto de Foco para conjurar Escuridão (você enxerga dentro dela); ganha Visão no Escuro e o truque Ilusão Menor.
+S|combatente-das-sombras|6|Passo da Sombra :: Na penumbra ou escuridão, como Ação Bônus, você se teletransporta 18 m para outra área sombria e tem Vantagem no próximo ataque corpo a corpo.
+S|combatente-das-sombras|11|Passo da Sombra Aprimorado :: O Passo da Sombra pode ser usado em qualquer lugar gastando 1 Ponto de Foco, e você pode atacar logo depois.
+S|combatente-das-sombras|17|Manto da Sombra :: Gaste Pontos de Foco para ficar Invisível na penumbra/escuridão por 1 minuto e atravessar objetos.
+SO|combatente-dos-elementos :: Monge elemental: golpes com alcance e dano de fogo, frio, raio ou trovão e explosões de energia.
+S|combatente-dos-elementos|3|Manipular Elementos :: Você conhece o truque Elementalismo (pequenos efeitos elementais).
+S|combatente-dos-elementos|3|Sintonia Elemental :: Gastando 1 Ponto de Foco, por 10 minutos seus golpes desarmados ganham 3 m a mais de alcance, podem causar dano de Ácido, Frio, Fogo, Elétrico ou Trovejante e empurrar ou puxar o alvo.
+S|combatente-dos-elementos|6|Explosão Elemental :: Gaste 2 Pontos de Foco para criar uma explosão de 6 m de raio a até 36 m: salvaguarda de Destreza ou dano de três dados de Artes Marciais.
+S|combatente-dos-elementos|11|Passo dos Elementos :: Com Passo do Vento ativo, ganha voo e natação e causa dano elemental às criaturas pelas quais passar.
+S|combatente-dos-elementos|17|Ápice Elemental :: Com a Sintonia Elemental ativa: uma vez por turno, seus Ataques Desarmados causam um dado de Artes Marciais de dano extra, e o Passo do Vento aumenta seu deslocamento em 6 m e fere criaturas por onde você passa.
+# --- Paladino
+SO|juramento-da-devocao :: Paladino clássico da honra e da justiça: arma sagrada, imune a charme e luz que queima o mal.
+S|juramento-da-devocao|3|Arma Sagrada :: Canalizar Divindade: por 10 minutos sua arma emite luz e você soma o modificador de Carisma às jogadas de ataque com ela, que causa dano Radiante.
+S|juramento-da-devocao|7|Aura de Devoção :: Você e aliados na sua aura têm Imunidade à condição Enfeitiçado.
+S|juramento-da-devocao|15|Destruição Protetora :: Ao conjurar Destruição Divina, você e os aliados na sua Aura de Proteção ganham Cobertura Parcial até o início do seu próximo turno.
+S|juramento-da-devocao|20|Resplendor Sagrado :: Como Ação Bônus, por 10 minutos, emite luz solar: inimigos na aura sofrem dano Radiante e têm Desvantagem contra suas magias. Uma vez por descanso longo.
+SO|juramento-da-gloria :: Paladino herói e atleta: inspira aliados ao golpear, corre mais e defende com glória.
+S|juramento-da-gloria|3|Atleta Inigualável :: Canalizar Divindade: por 1 hora, Vantagem em Atletismo e Acrobacia e saltos maiores.
+S|juramento-da-gloria|3|Destruição Inspiradora :: Depois de usar Destruição Divina, gaste Canalizar Divindade para dar PV temporários (2d8 + nível) divididos entre aliados.
+S|juramento-da-gloria|7|Aura de Vivacidade :: Você e aliados na aura ganham +3 m de deslocamento.
+S|juramento-da-gloria|15|Defesa Gloriosa :: Quando uma criatura na aura é atacada, use a Reação para somar seu Carisma à CA dela; se errar, você pode contra-atacar.
+S|juramento-da-gloria|20|Lenda Viva :: Por 10 minutos: Vantagem em testes de Carisma, ataques que erram podem acertar uma vez por turno e salvaguardas falhas podem ser refeitas. Uma vez por descanso longo.
+SO|juramento-da-vinganca :: Paladino implacável: marca um inimigo com voto de inimizade e o persegue sem descanso.
+S|juramento-da-vinganca|3|Voto de Inimizade :: Canalizar Divindade (ou ao usar a ação Atacar): por 1 minuto você tem Vantagem nos ataques contra uma criatura que vê a até 9 m.
+S|juramento-da-vinganca|7|Vingador Implacável :: Ao acertar um ataque de oportunidade, o deslocamento do alvo vira 0 e você pode se mover metade do deslocamento sem provocar ataques.
+S|juramento-da-vinganca|15|Alma Vingativa :: Quando o alvo do seu Voto de Inimizade ataca, você pode usar a Reação para atacá-lo.
+S|juramento-da-vinganca|20|Anjo Vingador :: Por 10 minutos, ganha voo e uma aura que amedronta inimigos. Uma vez por descanso longo.
+SO|juramento-dos-ancioes :: Paladino da natureza e da luz: prende inimigos com vinhas, resiste a magias e quase não morre.
+S|juramento-dos-ancioes|3|A Ira da Natureza :: Canalizar Divindade: vinhas espectrais prendem criaturas próximas (salvaguarda de Força ou Contido).
+S|juramento-dos-ancioes|7|Aura de Resistência :: Você e aliados na aura têm Resistência ao dano de magias.
+S|juramento-dos-ancioes|15|Sentinela Imortal :: Ao cair a 0 PV, fica com 1 PV (uma vez por descanso longo); e você não envelhece magicamente.
+S|juramento-dos-ancioes|20|Campeão Ancestral :: Por 1 minuto: regenera PV a cada turno, conjura magias como Ação Bônus e inimigos na aura têm Desvantagem contra suas magias. Uma vez por descanso longo.
