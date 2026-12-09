@@ -6,6 +6,7 @@ THE GATE ("O Portal") é uma plataforma de RPG de mesa online: a porta de entrad
 
 ## O que já existe
 
+- **Abertura animada** (`app/abertura.html`): um dragão ouroboros forma o portal em volta de um d20; ao clicar em *Abrir o portal* o dado rola, cai no 20 natural e a ficha aparece. Mostrada uma vez por visita, com botão *Pular*.
 Fichas de **D&D 5.5 (regras de 2024)** compartilhadas pela mesa:
 
 - **Jogador ou Mestre** na entrada; o modo Mestre pede senha.
@@ -21,7 +22,7 @@ A aplicação roda como artefato no claude.ai (banco de dados e sala ao vivo da 
 ## Estrutura
 
 ```
-app/                 a aplicação (index.html) e os dados que ela carrega
+app/                 a aplicação (index.html), a abertura (abertura.html) e os dados que ela carrega
   base.json          nomes, números e páginas do Livro do Jogador (sem texto do livro)
   resumos.json       resumos próprios (gerados de compendio/resumos)
 compendio/
