@@ -6,9 +6,9 @@ THE GATE ("O Portal") é uma plataforma de RPG de mesa online: a porta de entrad
 
 ## O que já existe
 
-- **Abertura animada** (`app/abertura.html`): um dragão ouroboros forma o portal em volta de um d20; ao clicar em *Abrir o portal* o dado rola, cai no 20 natural e a ficha aparece. Mostrada uma vez por visita, com botão *Pular*.
 Fichas de **D&D 5.5 (regras de 2024)** compartilhadas pela mesa:
 
+- **Abertura animada** (`app/abertura.html`): um dragão ouroboros forma o portal em volta de um d20; ao clicar em *Abrir o portal* o dado rola, cai no 20 natural e a ficha aparece. Mostrada uma vez por visita, com botão *Pular*.
 - **Jogador ou Mestre** na entrada; o modo Mestre pede senha.
 - **Ficha com as regras do Livro do Jogador**: atributos por matriz padrão, compra de pontos ou rolagem; perícias, talentos, magias e armas limitados por classe e nível; pendências listadas no topo.
 - **Listas do livro**: 391 magias, 48 subclasses, 74 talentos, 16 antecedentes, 10 espécies, 38 armas e 13 armaduras, com CA e ataques calculados.
