@@ -103,9 +103,12 @@
       const db = F.getFirestore(app);
       const u = await esperarLogin(auth, A);
       F.setDoc(F.doc(db, "perfis", u.uid), { nome: u.displayName || "", atualizado: Date.now() }, { merge: true }).catch(() => {});
-      let mestre = false;
-      try { const s = await F.getDoc(F.doc(db, "config", "mestres")); mestre = s.exists() && (s.data().uids || []).includes(u.uid); } catch (e) {}
-      return { A, F, auth, db, u, mestre };
+      let mestre = false, dono = false;
+      try {
+        const s = await F.getDoc(F.doc(db, "config", "mestres"));
+        if (s.exists()) { mestre = (s.data().uids || []).includes(u.uid); dono = s.data().dono === u.uid; }
+      } catch (e) {}
+      return { A, F, auth, db, u, mestre, dono };
     })();
     return pronto;
   }
@@ -138,11 +141,20 @@
   }
 
   function fazerUser(c) {
-    const { F, db, u, mestre, A, auth } = c;
+    const { F, db, u, mestre, dono, A, auth } = c;
     const cache = {};
+    const refMestres = F.doc(db, "config", "mestres");
     return {
       nuvem: true,
+      dono,
       email: u.email || "",
+      // Mestres da mesa (só o dono altera; as regras do Firestore garantem isso no servidor)
+      async pessoas() {
+        const s = await F.getDocs(F.collection(db, "perfis"));
+        return s.docs.map((d) => ({ id: d.id, nome: (d.data() && d.data().nome) || "" }));
+      },
+      async mestres() { const s = await F.getDoc(refMestres); return s.exists() ? (s.data().uids || []) : []; },
+      async definirMestres(uids) { await F.updateDoc(refMestres, { uids }).catch((e) => { throw erroDe(e); }); },
       id: async () => u.uid,
       isOwner: async () => mestre,
       canEdit: async () => mestre,

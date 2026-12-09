@@ -32,7 +32,21 @@ service cloud.firestore {
                    && request.resource.data.nome is string && request.resource.data.nome.size() < 120;
     }
 
-    // Quem é mestre: só leitura pela ficha; muda pelo console do Firebase.
+    // Quem é mestre: config/mestres = { dono, uids }. Todos da mesa leem.
+    // Só o dono da mesa altera, e só a lista de mestres: o dono não muda e continua na lista.
+    match /config/mestres {
+      allow read: if logado();
+      allow update: if logado()
+                    && request.auth.uid == resource.data.dono
+                    && request.resource.data.dono == resource.data.dono
+                    && request.resource.data.keys().hasOnly(['dono', 'uids'])
+                    && request.resource.data.uids is list
+                    && request.resource.data.uids.size() <= 50
+                    && resource.data.dono in request.resource.data.uids;
+      allow create, delete: if false;
+    }
+
+    // Outras configurações: só leitura pela ficha; mudam pelo console do Firebase.
     match /config/{doc} {
       allow read: if logado();
       allow write: if false;

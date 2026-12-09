@@ -842,9 +842,8 @@ function gateHTML(focus){
     if (focus!=="mestre") return "";
     if (!S.db) return `<p class="muted">O modo mestre precisa da mesa online. Entre com sua conta Google (atualize a página) para usar.</p>`;
     // THE GATE no Firebase: mestre é definido pela conta, não por senha
-    if (S.nuvem) return S.canEdit ? "" : `<div class="notice"><span>Sua conta não está cadastrada como mestre.</span>
-      <span class="muted">Para virar mestre, quem administra o projeto adiciona este código no Firestore, em <b>config › mestres › uids</b>:</span>
-      <code style="user-select:all;word-break:break-all">${esc(S.uid||"")}</code></div>`;
+    if (S.nuvem) return S.canEdit ? "" : `<div class="notice"><span>Sua conta ainda não é mestre desta mesa.</span>
+      <span class="muted">Peça ao dono da mesa para te marcar como mestre (no painel do Mestre, em <b>Mestres da mesa</b>). Depois, recarregue a página.</span></div>`;
     if (S.pwCfg===undefined) return `<p class="muted">Carregando configuração da mesa…</p>`;
     if (S.pwCfg===null){
       return S.canEdit ? `<form class="pw" id="pwSet"><p>Defina a senha do mestre. Quem souber a senha entra no modo mestre.</p>
@@ -1256,9 +1255,29 @@ function masterHTML(){
     </button>`; }).join("") : `<p class="muted">Nenhum jogador criou ficha ainda. Compartilhe o link com seus amigos e peça para eles entrarem como Jogador.</p>`;
   return topbar() + `<div class="mgrid"><section class="col"><div class="panel-h"><h2 style="font-size:1.4rem">A mesa</h2><span class="small muted">${all.length} personage${all.length===1?"m":"ns"} · atualiza ao vivo</span>
       <span class="spacer"></span>${S.canEdit&&!S.nuvem?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
-    <div class="cards">${cards}</div></section>
+    <div class="cards">${cards}</div>
+    ${S.dono ? mestresHTML() : ""}</section>
     <section class="panel"><div class="panel-h"><h2>Rolagens da mesa</h2></div><div class="log" id="mlog"></div>
       <div class="hint">As rolagens aparecem aqui enquanto os jogadores estão com a página aberta.</div></section></div>`;
+}
+/* Mestres da mesa: só o dono vê. Lista quem já entrou no site, com uma caixa "Mestre" para cada um. */
+function mestresHTML(){
+  if (!S.pessoas){ carregarMestres(); return `<section class="panel"><h2>Mestres da mesa</h2><p class="small muted">Carregando quem já entrou…</p></section>`; }
+  const lista = [...S.pessoas].sort((a,b)=> (b.id===S.uid) - (a.id===S.uid) || (a.nome||"").localeCompare(b.nome||"","pt"));
+  return `<section class="panel"><div class="panel-h"><h2>Mestres da mesa</h2><span class="small muted">só você, como dono, vê isto</span></div>
+    <div class="list">${lista.map(p=>{ const eu=p.id===S.uid, on=S.mestresUids.includes(p.id);
+      return `<label class="li" style="grid-template-columns:22px 1fr auto;cursor:${eu?"default":"pointer"}">
+        <input type="checkbox" data-act-change="mestreToggle" data-uid="${esc(p.id)}" ${on?"checked":""} ${eu?"disabled":""} aria-label="Mestre: ${esc(p.nome||"sem nome")}">
+        <span class="n">${esc(p.nome||"Sem nome")}${eu?` <span class="small muted">(você, dono)</span>`:""}</span>
+        <span class="small ${on?"":"muted"}">${on?"Mestre":"Jogador"}</span></label>`; }).join("")}</div>
+    <div class="hint">Aparece aqui quem já entrou no site pelo menos uma vez. Quem virar mestre precisa recarregar a página.</div></section>`;
+}
+async function carregarMestres(){
+  if (S._carregandoMestres || !S.user || !S.user.pessoas) return; S._carregandoMestres = true;
+  try{ const [ps, ms] = await Promise.all([S.user.pessoas(), S.user.mestres()]); S.pessoas = ps; S.mestresUids = ms; }
+  catch(e){ S.pessoas = []; S.mestresUids = []; setStatus("Não consegui carregar a lista de mestres.", true); }
+  S._carregandoMestres = false;
+  if (S.role==="mestre") render();
 }
 function renderMasterLog(){
   const el=$("#mlog"); if(!el) return; el.replaceChildren();
@@ -1437,6 +1456,15 @@ app.addEventListener("input",e=>{
 app.addEventListener("change",e=>{
   const el=e.target; const c=cur();
   if (el.id==="charSel"){ S.curId=el.value; ls.set("grimorio.cur",S.curId); render(); return; }
+  if (el.dataset.actChange==="mestreToggle" && S.dono){
+    const uid=el.dataset.uid, antes=[...S.mestresUids];
+    const novo = el.checked ? [...new Set([...antes, uid])] : antes.filter(x=>x!==uid);
+    if (!novo.includes(S.uid)) novo.push(S.uid);   // o dono sempre continua mestre
+    el.disabled = true;
+    S.user.definirMestres(novo)
+      .then(()=>{ S.mestresUids=novo; setStatus(el.checked?"Mestre adicionado. A pessoa precisa recarregar a página.":"Mestre removido."); render(); })
+      .catch(()=>{ el.checked=!el.checked; el.disabled=false; setStatus("Não consegui alterar os mestres. Só o dono da mesa pode fazer isso.", true); });
+    return; }
   if (!c || S.role!=="jogador") return;
   if (el.dataset.b && el.tagName==="SELECT") setPath(c, el.dataset.b, readVal(el));
   if (el.id==="spSrc"){ S.spSrc=el.value; const r=$("#spRes"); if(r) r.innerHTML=spellResultsHTML(c); return; }
@@ -1612,7 +1640,7 @@ async function connect(){
   S.db=db; S.user=user; S.room=room;
   if (user){ S.uid = await user.id(); S.canEdit = await user.canEdit(); S.isOwner = await user.isOwner(); }
   // THE GATE no Firebase (nuvem.js): mestre é quem está cadastrado em config/mestres, sem senha
-  if (user && user.nuvem){ S.nuvem = true; S.email = user.email || ""; S.mestreOk = !!S.canEdit; if (!S.mestreOk) ss.del("grimorio.mestre"); }
+  if (user && user.nuvem){ S.nuvem = true; S.dono = !!user.dono; S.mestresUids = []; S.email = user.email || ""; S.mestreOk = !!S.canEdit; if (!S.mestreOk) ss.del("grimorio.mestre"); }
   if (room){
     room.on("roll", msg=>{ if (msg.sameTab) return; const x=msg.data||{}; if (typeof x!=="object") return;
       pushLog({ who:String(x.who||"Alguém").slice(0,80), label:String(x.label||"").slice(0,80), total:num(x.total,0), detail:String(x.detail||"").slice(0,300), crit:!!x.crit, fumble:!!x.fumble }); }, ()=>{ S.room=null; renderTray(); });
