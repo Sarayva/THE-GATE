@@ -20,6 +20,9 @@
 
   const BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
   let pronto = null;
+  window.THE_GATE_NUVEM = true;   // avisa a ficha que a abertura e o login ficam por conta daqui
+  // o cenário entra já, escurecido, enquanto o Firebase carrega (sem piscar a ficha por baixo)
+  if (window.TheGateAbertura) window.TheGateAbertura.montar();
 
   // ---------- tela de login ----------
   function telaLogin(entrar, erro) {
@@ -46,7 +49,34 @@
     return el;
   }
 
+  const MSG_ERRO = (e) => e && e.code === "auth/popup-blocked" ? "O navegador bloqueou a janela de login. Libere pop-ups para este site e tente de novo."
+    : e && e.code === "auth/unauthorized-domain" ? "Este endereço ainda não está liberado no Firebase (Authentication › Domínios autorizados)."
+    : e && (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") ? "" : "Não consegui entrar agora. Tente de novo.";
+  const jaViu = () => { try { return sessionStorage.getItem("gate.abertura") === "1"; } catch (e) { return false; } };
+  const marcarVisto = () => { try { sessionStorage.setItem("gate.abertura", "1"); } catch (e) {} };
+
+  // Login pela abertura do THE GATE (abertura.js): o portal escurecido com "Entrar com Google".
+  // Ao entrar, o d20 rola sozinho e a abertura some. Quem já está logado vê a animação uma vez por visita.
+  function esperarLoginAbertura(auth, A, AB) {
+    return new Promise((resolve, reject) => {
+      let pediuLogin = false;
+      const parar = A.onAuthStateChanged(auth, (u) => {
+        if (u) {
+          parar();
+          if (pediuLogin || !jaViu()) AB.tocar(marcarVisto); else AB.fechar();
+          resolve(u); return;
+        }
+        pediuLogin = true;
+        AB.login({
+          entrar: () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch((e) => { AB.erro(MSG_ERRO(e)); throw e; }),
+          local: () => { parar(); AB.tocar(marcarVisto); reject(new Error("local")); },
+        });
+      });
+    });
+  }
+
   function esperarLogin(auth, A) {
+    if (window.TheGateAbertura) return esperarLoginAbertura(auth, A, window.TheGateAbertura);
     return new Promise((resolve, reject) => {
       const parar = A.onAuthStateChanged(auth, (u) => {
         if (u) { parar(); document.getElementById("gate-login")?.remove(); resolve(u); return; }
@@ -162,7 +192,11 @@
   window.claude = {
     async use(nome) {
       let c;
-      try { c = await carregar(); } catch (e) { return null; }   // sem login ou sem rede: modo local
+      try { c = await carregar(); }
+      catch (e) {   // sem login ou sem rede: modo local (e a abertura não pode ficar presa na tela)
+        if (e && e.message !== "local" && window.TheGateAbertura) window.TheGateAbertura.tocar(marcarVisto);
+        return null;
+      }
       if (nome === "db") return fazerDb(c);
       if (nome === "user") return fazerUser(c);
       if (nome === "room") return fazerRoom(c);

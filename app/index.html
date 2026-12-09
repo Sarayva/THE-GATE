@@ -178,9 +178,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .abcount.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,transparent)}
 .abcount.bad{border-color:var(--bad);color:var(--bad)}
 .chipv{display:inline-grid;place-items:center;min-width:30px;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums}
-/* abertura (abertura.html) por cima de tudo, uma vez por visita */
-#abertura{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#05030c;transition:opacity .7s ease}
-#abertura.saindo{opacity:0;pointer-events:none}
 /* compêndio */
 .ib{width:24px;height:24px;padding:0;border-radius:50%;font-size:.8rem;line-height:1;display:inline-grid;place-items:center;flex:none;color:var(--accent)}
 .lnk{background:none;border:0;padding:0;text-align:left;color:var(--fg);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent);text-underline-offset:3px}
@@ -212,7 +209,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 @media (prefers-reduced-motion: no-preference){ .toast{animation:pop .18s ease-out} @keyframes pop{from{transform:translateX(-50%) scale(.9);opacity:.4}} }
 </style>
 
-<iframe id="abertura" src="abertura.html" title="Abertura do THE GATE" hidden></iframe>
 <div id="app" class="wrap"></div>
 <div id="tray" class="tray"></div>
 <div id="toast" class="toast" hidden></div>
@@ -221,6 +217,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 
 <!-- Fora do claude.ai: configuração do Firebase e a ponte que liga a ficha a ele -->
 <script src="firebase-config.js"></script>
+<script src="abertura.js"></script>
 <script src="nuvem.js"></script>
 <script>
 "use strict";
@@ -1641,16 +1638,12 @@ async function connect(){
 }
 
 /* ============================== ABERTURA ==============================
-   Mostra a abertura animada (abertura.html) uma vez por visita. Ela avisa por postMessage quando o
-   portal abre (ou quando a pessoa clica em Pular), e então some com uma transição. */
+   abertura.js desenha o portal (runas e d20). Com o Firebase (nuvem.js), ela vira a tela de login e
+   toca depois de entrar. Sem Firebase (link do claude.ai, modo local), toca sozinha uma vez por visita. */
 (function abertura(){
-  const fr = $("#abertura");
-  if (!fr || ss.get("gate.abertura") === "1") { if (fr) fr.remove(); return; }
-  fr.hidden = false;
-  const fechar = () => { if (!fr.isConnected || fr.classList.contains("saindo")) return; ss.set("gate.abertura","1"); fr.classList.add("saindo"); setTimeout(()=>fr.remove(), 750); };
-  addEventListener("message", e => { if (e.source === fr.contentWindow && e.data && e.data.tipo === "the-gate:aberto") fechar(); });
-  fr.addEventListener("load", () => { try{ fr.contentWindow.focus(); }catch(e){} });
-  fr.addEventListener("error", fechar);   // se a abertura não carregar, a ficha aparece direto
+  const AB = window.TheGateAbertura;
+  if (!AB || window.THE_GATE_NUVEM || ss.get("gate.abertura") === "1") return;
+  AB.montar(); AB.tocar(() => ss.set("gate.abertura","1"));
 })();
 
 render();
