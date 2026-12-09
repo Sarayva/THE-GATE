@@ -219,6 +219,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <div id="ov" class="overlay" hidden></div>
 <div id="info" class="overlay info" hidden role="dialog" aria-modal="true" aria-label="Detalhes"></div>
 
+<!-- Fora do claude.ai: configuração do Firebase e a ponte que liga a ficha a ele -->
+<script src="firebase-config.js"></script>
+<script src="nuvem.js"></script>
 <script>
 "use strict";
 /* ============================== DADOS DE REGRAS (D&D 5.5 / 2024 — apenas mecânica) ============================== */
@@ -834,12 +837,17 @@ function topbar(extra=""){
     <span class="pill">${S.role==="mestre"?"Mestre":"Jogador"}</span>${extra}<span class="spacer"></span>
     <span id="status" class="status${S.statusErr?" err":""}">${esc(S.status)}</span>
     <button class="btn-ghost" data-act="info" data-k="compendium" data-id="-">${LOCAL.loaded?"Compêndio local ✓":"Carregar compêndio local"}</button>
-    <button class="btn-ghost" data-act="switchRole">Trocar papel</button></div>`;
+    <button class="btn-ghost" data-act="switchRole">Trocar papel</button>
+    ${S.nuvem?`<button class="btn-ghost" data-act="sair" title="${esc(S.email)}">Sair</button>`:""}</div>`;
 }
 function gateHTML(focus){
   const pwBlock = (()=>{
     if (focus!=="mestre") return "";
-    if (!S.db) return `<p class="muted">O modo mestre precisa da mesa online. Abra este link pelo Claude com sua conta.</p>`;
+    if (!S.db) return `<p class="muted">O modo mestre precisa da mesa online. Entre com sua conta Google (atualize a página) para usar.</p>`;
+    // THE GATE no Firebase: mestre é definido pela conta, não por senha
+    if (S.nuvem) return S.canEdit ? "" : `<div class="notice"><span>Sua conta não está cadastrada como mestre.</span>
+      <span class="muted">Para virar mestre, quem administra o projeto adiciona este código no Firestore, em <b>config › mestres › uids</b>:</span>
+      <code style="user-select:all;word-break:break-all">${esc(S.uid||"")}</code></div>`;
     if (S.pwCfg===undefined) return `<p class="muted">Carregando configuração da mesa…</p>`;
     if (S.pwCfg===null){
       return S.canEdit ? `<form class="pw" id="pwSet"><p>Defina a senha do mestre. Quem souber a senha entra no modo mestre.</p>
@@ -853,7 +861,7 @@ function gateHTML(focus){
     <div><h1>THE GATE</h1><p class="slogan">Open the Gate. Enter Your Story.</p><p class="muted">Fichas de D&amp;D 5.5 (regras de 2024) compartilhadas com o seu grupo. Escolha como você vai jogar.</p></div>
     <div class="roles">
       <button class="role ${focus!=="mestre"?"":""}" data-act="pickRole" data-v="jogador"><strong>Jogador</strong><span class="muted">Crie e controle suas fichas, role dados e acompanhe PV, magias e inventário.</span></button>
-      <button class="role ${focus==="mestre"?"on":""}" data-act="pickRole" data-v="mestre"><strong>Mestre</strong><span class="muted">Veja as fichas de toda a mesa e as rolagens ao vivo. Pede senha.</span></button>
+      <button class="role ${focus==="mestre"?"on":""}" data-act="pickRole" data-v="mestre"><strong>Mestre</strong><span class="muted">Veja as fichas de toda a mesa e as rolagens ao vivo. ${S.nuvem?"Só para contas cadastradas como mestre.":"Pede senha."}</span></button>
     </div>
     ${pwBlock}
     ${S.mode==="local"?`<p class="small muted">Sem conexão com a mesa: suas fichas ficam salvas só neste navegador.</p>`:""}
@@ -864,7 +872,8 @@ function playerHTML(){
   if (S.mode==="loading") return topbar() + `<div class="empty"><h1>Abrindo suas fichas…</h1><p class="muted">Buscando seus personagens na mesa.</p></div>`;
   const c=cur();
   const sel = S.order.length ? `<select id="charSel" aria-label="Personagem">${S.order.map(id=>`<option value="${esc(id)}" ${id===S.curId?"selected":""}>${esc(S.chars[id].name||"Sem nome")}</option>`).join("")}</select>` : "";
-  const bar = topbar(`${sel}<button data-act="newChar">+ Novo</button>${c?`<button class="btn-ghost" data-act="delChar">Excluir</button>`:""}`);
+  const bar = topbar(`${sel}<button data-act="newChar">+ Novo</button>${c?`<button class="btn-ghost" data-act="delChar">Excluir</button>`:""}
+    <button class="btn-ghost" data-act="importar" title="Trazer fichas de um arquivo .json">Importar</button>${S.order.length?`<button class="btn-ghost" data-act="exportar" title="Salvar uma cópia das suas fichas em .json">Exportar</button>`:""}`);
   if (!c) return bar + `<div class="empty"><h1>Nenhum personagem ainda</h1>
       <p class="muted">Crie uma ficha em branco ou comece com um exemplo pronto para ver como tudo funciona.</p>
       <div class="row"><button class="btn-pri" data-act="newChar">Criar personagem</button><button data-act="exampleChar">Abrir exemplo (Guerreira anã nv 3)</button></div></div>`;
@@ -1038,7 +1047,9 @@ function rulesBanner(c){
   const P = pendings(c);
   const lock = rulesOn(c)
     ? `<div class="row small"><span class="pill">🔒 Regras do Livro do Jogador ativas</span><span class="spacer"></span>
-        ${S.unlockFor===c.id ? `<form class="row" id="unlockForm"><input id="unlockPw" type="password" placeholder="Senha do mestre" autocomplete="off" style="width:160px"><button class="btn-pri">Liberar</button><button type="button" data-act="unlockCancel">Cancelar</button><span id="unlockMsg" class="small" style="color:var(--bad)"></span></form>`
+        ${S.nuvem ? (S.canEdit ? `<button class="btn-ghost small" data-act="freeSelf">Liberar edição livre (você é mestre)</button>`
+            : `<span class="small muted">Exceções (homebrew, itens): o mestre libera esta ficha pelo Painel do Mestre.</span>`)
+          : S.unlockFor===c.id ? `<form class="row" id="unlockForm"><input id="unlockPw" type="password" placeholder="Senha do mestre" autocomplete="off" style="width:160px"><button class="btn-pri">Liberar</button><button type="button" data-act="unlockCancel">Cancelar</button><span id="unlockMsg" class="small" style="color:var(--bad)"></span></form>`
           : `<button class="btn-ghost small" data-act="unlockAsk">Liberar edição livre (mestre)</button>`}</div>`
     : `<div class="row small"><span class="pill" style="border-color:var(--bad);color:var(--bad)">🔓 Edição livre liberada pelo mestre</span><span class="muted">Os limites de regra estão desligados nesta ficha.</span><span class="spacer"></span><button class="btn-ghost small" data-act="relock">Travar de novo</button></div>`;
   return `<section class="panel" style="gap:6px">${lock}${P.length?`<div class="hint" style="color:var(--fg)"><b style="color:var(--accent)">Falta escolher:</b><ul style="margin:4px 0 0;padding-left:20px">${P.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}</section>`;
@@ -1247,7 +1258,7 @@ function masterHTML(){
       ${c.cond.length||num(c.exh,0)?`<div class="chips">${c.cond.map(n=>`<span class="chip on">${esc(n)}</span>`).join("")}${num(c.exh,0)?`<span class="chip on">Exaustão ${num(c.exh,0)}</span>`:""}</div>`:""}
     </button>`; }).join("") : `<p class="muted">Nenhum jogador criou ficha ainda. Compartilhe o link com seus amigos e peça para eles entrarem como Jogador.</p>`;
   return topbar() + `<div class="mgrid"><section class="col"><div class="panel-h"><h2 style="font-size:1.4rem">A mesa</h2><span class="small muted">${all.length} personage${all.length===1?"m":"ns"} · atualiza ao vivo</span>
-      <span class="spacer"></span>${S.canEdit?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
+      <span class="spacer"></span>${S.canEdit&&!S.nuvem?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
     <div class="cards">${cards}</div></section>
     <section class="panel"><div class="panel-h"><h2>Rolagens da mesa</h2></div><div class="log" id="mlog"></div>
       <div class="hint">As rolagens aparecem aqui enquanto os jogadores estão com a página aberta.</div></section></div>`;
@@ -1262,12 +1273,45 @@ function renderMasterLog(){
 }
 const _renderLog = renderLog;
 renderLog = function(){ _renderLog(); renderMasterLog(); };
+/* ============================== IMPORTAR / EXPORTAR FICHAS ==============================
+   Arquivo .json com { chars, order } (o mesmo formato salvo na mesa) ou uma ficha solta.
+   Serve de backup e para trazer fichas de outro lugar (ex.: do link antigo no claude.ai). */
+function importarFichas(){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept=".json,application/json";
+  inp.onchange = async () => {
+    const f=inp.files && inp.files[0]; if(!f) return;
+    try{
+      const d=JSON.parse(await f.text());
+      const lista = d && d.chars ? (d.order||Object.keys(d.chars)).map(id=>d.chars[id]).filter(Boolean) : (d && d.ab ? [d] : []);
+      if (!lista.length) throw new Error("vazio");
+      let n=0;
+      for (const src of lista){
+        const c=normalize(JSON.parse(JSON.stringify(src)));
+        if (S.chars[c.id]) c.id=rid();
+        S.chars[c.id]=c; S.order.push(c.id); n++;
+      }
+      S.curId=S.order[S.order.length-1]; ls.set("grimorio.cur",S.curId);
+      touch(); render(); setStatus(`${n} ficha${n>1?"s":""} importada${n>1?"s":""}.`);
+    }catch(e){ setStatus("Esse arquivo não tem fichas do THE GATE.", true); }
+  };
+  inp.click();
+}
+function exportarFichas(){
+  try{
+    const blob=new Blob([JSON.stringify({chars:S.chars, order:S.order, v:1}, null, 1)], {type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="the-gate-fichas.json";
+    document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    setStatus("Cópia das fichas salva em the-gate-fichas.json.");
+  }catch(e){ setStatus("Este navegador não deixou salvar o arquivo.", true); }
+}
 function openMasterView(uid,id){
   const p=S.players.find(x=>x.uid===uid); const c=p&&p.chars&&p.chars[id]; if(!c) return;
   S.masterView={uid,id}; const cc=normalize(JSON.parse(JSON.stringify(c)));
-  const ov=$("#ov"); ov.innerHTML = `<div class="wrap"><div class="topbar"><span class="brand">${esc(charName(cc))}</span><span class="pill">Somente leitura</span><span class="spacer"></span><button class="btn-pri" data-act="closeView">Fechar</button></div>${sheetHTML(cc,true)}</div>`;
+  // o mestre pode liberar (ou travar) a edição livre da ficha de um jogador
+  const livre = S.canEdit ? `<button class="btn-ghost" data-act="mFree">${cc.free?"🔒 Travar regras nesta ficha":"🔓 Liberar edição livre"}</button>` : "";
+  const ov=$("#ov"); ov.innerHTML = `<div class="wrap"><div class="topbar"><span class="brand">${esc(charName(cc))}</span><span class="pill">${cc.free?"Edição livre":"Somente leitura"}</span><span class="spacer"></span>${livre}<button class="btn-pri" data-act="closeView">Fechar</button></div>${sheetHTML(cc,true)}</div>`;
   ov.querySelectorAll("input,select,textarea").forEach(el=>{ el.disabled=true; });
-  ov.querySelectorAll("button[data-act]").forEach(el=>{ if(!["tab","closeView","info"].includes(el.dataset.act)) el.disabled=true; });
+  ov.querySelectorAll("button[data-act]").forEach(el=>{ if(!["tab","closeView","info","mFree"].includes(el.dataset.act)) el.disabled=true; });
   ov.hidden=false;
 }
 
@@ -1458,10 +1502,21 @@ document.addEventListener("click",e=>{
   if (act==="compLoad"){ pickCompendium(); return; }
   if (act==="compRemove"){ idbDel("compendio").catch(()=>{}); LOCAL.loaded=false; LOCAL.byId={}; setStatus("Compêndio local removido deste navegador."); render(); refreshInfo(); return; }
   if (b.closest("#info")) return;
+  if (b.closest("#ov") && act==="mFree"){
+    const mv=S.masterView, p=mv && S.players.find(x=>x.uid===mv.uid); if(!p || !p.chars || !p.chars[mv.id] || !S.db) return;
+    const novo = JSON.parse(JSON.stringify({chars:p.chars, order:p.order||Object.keys(p.chars), v:1}));
+    novo.chars[mv.id].free = !novo.chars[mv.id].free; b.disabled = true;
+    S.db.doc("players/"+mv.uid).set(novo)
+      .then(()=>setStatus(novo.chars[mv.id].free?"Edição livre liberada para essa ficha.":"Regras reativadas nessa ficha."))
+      .catch(()=>{ b.disabled=false; setStatus("Não consegui alterar a ficha desse jogador.",true); });
+    return; }
   if (b.closest("#ov")){ if (act==="tab"){ S.tab=ds.v; if(S.masterView) openMasterView(S.masterView.uid,S.masterView.id); } else if (act==="closeView"){ $("#ov").hidden=true; $("#ov").replaceChildren(); S.masterView=null; } return; }
   const asMaster = S.role==="mestre";
   switch(act){
     case "pickRole": S.role=ds.v; ss.set("grimorio.role",S.role); if(S.role==="mestre"&&S.mestreOk) startMaster(); render(); return;
+    case "sair": if (S.user && S.user.sair) S.user.sair().then(()=>{ ss.del("grimorio.role"); location.reload(); }); return;
+    case "importar": importarFichas(); return;
+    case "exportar": exportarFichas(); return;
     case "switchRole": S.role=null; ss.del("grimorio.role"); render(); return;
     case "tray": S.tray=!S.tray; renderTray(); if(S.tray) $("#expr")?.focus(); return;
     case "adv": S.adv=ds.v; renderTray(); return;
@@ -1507,6 +1562,7 @@ document.addEventListener("click",e=>{
       touch(); render(); return; }
     case "unlockAsk": S.unlockFor=c.id; render(); $("#unlockPw")?.focus(); return;
     case "unlockCancel": S.unlockFor=null; render(); return;
+    case "freeSelf": if (S.nuvem && S.canEdit){ c.free=true; touch(); render(); setStatus("Edição livre liberada nesta ficha."); } return;
     case "relock": c.free=false; touch(); render(); setStatus("Regras reativadas nesta ficha."); return;
     case "hpDmg": case "hpHeal": { const amt=Math.max(0,num($("#dmgAmt").value,0)); if(!amt) return; const mx=hpMaxOf(c);
       if (act==="hpDmg"){ let left=amt; const t=num(c.hpTemp,0); const useT=Math.min(t,left); c.hpTemp=t-useT; left-=useT; c.hpCur=Math.max(0,num(c.hpCur,0)-left); }
@@ -1558,13 +1614,15 @@ async function connect(){
   const [db,user,room] = await Promise.all([claude.use("db"),claude.use("user"),claude.use("room")].map(p=>p.catch(()=>null)));
   S.db=db; S.user=user; S.room=room;
   if (user){ S.uid = await user.id(); S.canEdit = await user.canEdit(); S.isOwner = await user.isOwner(); }
+  // THE GATE no Firebase (nuvem.js): mestre é quem está cadastrado em config/mestres, sem senha
+  if (user && user.nuvem){ S.nuvem = true; S.email = user.email || ""; S.mestreOk = !!S.canEdit; if (!S.mestreOk) ss.del("grimorio.mestre"); }
   if (room){
     room.on("roll", msg=>{ if (msg.sameTab) return; const x=msg.data||{}; if (typeof x!=="object") return;
       pushLog({ who:String(x.who||"Alguém").slice(0,80), label:String(x.label||"").slice(0,80), total:num(x.total,0), detail:String(x.detail||"").slice(0,300), crit:!!x.crit, fumble:!!x.fumble }); }, ()=>{ S.room=null; renderTray(); });
   }
   if (!db || !S.uid){ S.mode="local"; loadLocal(); if(!S.chars[S.curId]) S.curId=S.order[0]||null; setStatus(db?"Entre com sua conta para salvar na mesa. Salvando neste navegador.":"Salvando neste navegador."); render(); return; }
-  // senha do mestre
-  db.doc("config/mestre").onSnapshot(s=>{ if (s.metadata.fromCache && !s.exists) return; S.pwCfg = s.exists ? s.data() : null; if (S.role==="mestre" && !S.mestreOk) render(); }, ()=>{ S.pwCfg=null; });
+  // senha do mestre (só no claude.ai; no Firebase o mestre vem da conta)
+  if (!S.nuvem) db.doc("config/mestre").onSnapshot(s=>{ if (s.metadata.fromCache && !s.exists) return; S.pwCfg = s.exists ? s.data() : null; if (S.role==="mestre" && !S.mestreOk) render(); }, ()=>{ S.pwCfg=null; });
   // minhas fichas
   let first=true; const tmo=setTimeout(()=>{ if(first){ setStatus("A mesa está demorando para responder. Suas alterações serão salvas quando a conexão voltar.",true); if(S.mode==="loading"){ S.mode="cloud"; render(); } } },10000);
   db.doc("players/"+S.uid).onSnapshot(s=>{

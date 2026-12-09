@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Regras de segurança do THE GATE (Firestore).
+// Cole este conteúdo em: Console do Firebase › Firestore Database › Regras › Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    // Mestre: o uid precisa estar em config/mestres.uids (editado só pelo console).
+    function mestre() {
+      return logado()
+        && exists(/databases/$(database)/documents/config/mestres)
+        && request.auth.uid in get(/databases/$(database)/documents/config/mestres).data.uids;
+    }
+
+    // Fichas: todos da mesa leem; cada jogador grava só as próprias; o mestre pode ajustar
+    // qualquer uma (ex.: liberar a edição livre de uma ficha).
+    match /players/{uid} {
+      allow read: if logado();
+      allow write: if logado() && (request.auth.uid == uid || mestre())
+                   && request.resource.size() < 900000;
+    }
+
+    // Nome de quem entrou, para o painel do mestre. Cada um grava só o seu.
+    match /perfis/{uid} {
+      allow read: if logado();
+      allow write: if logado() && request.auth.uid == uid
+                   && request.resource.data.keys().hasOnly(['nome', 'atualizado'])
+                   && request.resource.data.nome is string && request.resource.data.nome.size() < 120;
+    }
+
+    // Quem é mestre: só leitura pela ficha; muda pelo console do Firebase.
+    match /config/{doc} {
+      allow read: if logado();
+      allow write: if false;
+    }
+
+    // Rolagens ao vivo: qualquer um da mesa cria a sua; ninguém edita; o mestre pode limpar.
+    match /rolagens/{id} {
+      allow read: if logado();
+      allow create: if logado()
+                    && request.resource.data.by == request.auth.uid
+                    && request.resource.data.topic == 'roll'
+                    && request.resource.data.keys().hasOnly(['topic', 'by', 'em', 'who', 'label', 'total', 'detail', 'crit', 'fumble'])
+                    && request.resource.data.who is string && request.resource.data.who.size() <= 80
+                    && request.resource.data.label is string && request.resource.data.label.size() <= 80
+                    && request.resource.data.detail is string && request.resource.data.detail.size() <= 300;
+      allow update: if false;
+      allow delete: if mestre();
+    }
+  }
+}
