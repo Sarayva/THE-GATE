@@ -286,6 +286,23 @@ body.mt-on{padding:0;overflow:hidden}
 /* ficha compacta (aba Ficha) */
 .fc{display:flex;flex-direction:column;gap:6px}
 .fc h3{font-size:1.35rem;color:var(--accent)}
+.bs-busca{position:sticky;top:-10px;background:var(--panel);padding:2px 0 8px;z-index:1}
+.bs-g{font-family:var(--f-display);color:var(--accent);font-size:.95rem;margin:10px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.bs-r{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 2px}
+.bs-r:hover{background:var(--panel2)}.bs-rn{font-weight:700}.bs-rl{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs h3{font-family:var(--f-display);color:var(--accent);margin:8px 0 0;font-size:1.3rem}.bs-tipo{font-style:italic;margin-bottom:4px}
+.bs h4{font-family:var(--f-display);color:var(--accent);font-size:.95rem;margin:10px 0 2px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.bs .fc-top div{gap:2px}.bs .fc-top small{font-size:.72rem}
+.bs-l{font-size:.86rem;margin:3px 0;line-height:1.45}.bs-l b{color:var(--accent)}
+.bs-atr{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0;text-align:center}
+.bs-atr>div,.bs-atr>label{background:var(--panel2);border-radius:6px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem}
+.bs-atr b{font-size:.68rem;color:var(--muted)}.bf-atr input{width:3.4em;text-align:center;padding:2px}
+.bs-it{font-size:.88rem;line-height:1.5;margin:5px 0}.bs-it .rol,.bs-l .rol{font-size:.8rem;padding:0 4px}
+.bs-ini{margin:12px 0 6px;gap:8px;align-items:center}
+.mon-link{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted var(--accent);text-underline-offset:3px;cursor:pointer;border-radius:2px}
+.mon-link:hover,.mon-link:focus-visible{color:var(--accent)}
+.bf{display:flex;flex-direction:column;gap:8px}.bf-c{display:flex;flex-direction:column;gap:2px;font-size:.82rem}.bf-c span{color:var(--muted)}
+.bf-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bf-g3 input{min-width:0}
 .fc h4{font-family:var(--f-display);color:var(--accent);font-size:.95rem;margin:8px 0 2px;border-bottom:1px solid var(--line);padding-bottom:2px}
 .fc h4 .small{font-family:var(--f-body)}
 .fc-top{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
@@ -319,12 +336,12 @@ body.mt-on{padding:0;overflow:hidden}
   .mt-dir{min-height:60vh}
 }
 .ini{display:flex;flex-direction:column;gap:3px}
-.ini-l{display:grid;grid-template-columns:14px 54px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:3px 4px;border-radius:6px}
-.ini-l input{width:54px;padding:3px 5px}
+.ini-l{display:grid;grid-template-columns:14px 50px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:3px 4px;border-radius:6px}
+.ini-l input{width:50px;padding:3px 5px}
 .ini-l.vez{background:color-mix(in srgb,var(--accent) 16%,transparent);outline:1px solid var(--accent)}
 .ini-l.caido .ini-n{text-decoration:line-through;color:var(--muted)}
 .ini-m{color:var(--accent)}
-.ini-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ini-n{min-width:0;line-height:1.2;overflow-wrap:anywhere}.ini-n .mon-link{text-align:left}
 .ini-add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:end}
 .ini-add #iniNome{grid-column:1/-1}
 .ini-add label{display:flex;flex-direction:column;gap:2px;font-size:.75rem;color:var(--muted)}
@@ -439,7 +456,7 @@ const bookSpeciesId = id => id==="halfling" ? "pequenino" : id;
 const BG_ALIAS = { viajante:"andarilho", animador:"artista" };
 const bookBgId = id => BG_ALIAS[id] || id;
 const BASE = { loaded:false, failed:false, byId:{}, spell:[], class:[], subclass:[], feat:[], background:[], species:[], weapon:[], armor:[] };
-const LOCAL = { loaded:false, source:"", byId:{}, biblioteca:[] };
+const LOCAL = { loaded:false, source:"", byId:{}, biblioteca:[], bestiario:[] };
 const pageRef = x => x && x.page ? `${BOOKS[x.book]||x.book}, p. ${x.page}` : "";
 
 async function loadBase(){
@@ -463,6 +480,7 @@ function indexLocal(d){
   for (const s of d.backgrounds||[]) idx["background:"+s.id] = s;
   LOCAL.byId = idx; LOCAL.loaded = true; LOCAL.source = d.source || "compendio.json";
   LOCAL.biblioteca = Array.isArray(d.biblioteca) ? d.biblioteca : []; LIB.idx = null;
+  LOCAL.bestiario = Array.isArray(d.bestiario) ? d.bestiario : []; BEST.links = {};
 }
 function idbOpen(){ return new Promise((res,rej)=>{ const r=indexedDB.open("grimorio",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function idbGet(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
@@ -902,7 +920,7 @@ function roll(label, expr, opt={}){
   const r = rollExpr(e, !!opt.d20);
   if (!r){ setStatus("Expressão de dados inválida. Use algo como 2d6+3.",true); return; }
   const crit = opt.d20 && r.nat===20, fumble = opt.d20 && r.nat===1;
-  const entry = { who: c ? (c.name||"Sem nome") : "Mestre", label, total:r.total, detail:r.detail, crit, fumble, mine:true, secret:!!opt.secret, t:Date.now() };
+  const entry = { who: opt.who || (c ? (c.name||"Sem nome") : "Mestre"), label, total:r.total, detail:r.detail, crit, fumble, mine:true, secret:!!opt.secret, t:Date.now() };
   pushLog(entry);
   showToast(entry);
   if (S.room && !opt.secret){ S.room.emit("roll",{who:entry.who.slice(0,80),label:String(label).slice(0,80),total:r.total,detail:r.detail.slice(0,300),crit,fumble}).catch(()=>{}); }
@@ -1404,7 +1422,7 @@ async function carregarMestres(){
      ini: { lista:[{id,nome,val,tipo:"pj"|"npc",ref,pv,pvMax}], vez:id, rodada } }
    Capítulos e texto vêm da biblioteca local (compendio.json) de quem está olhando. */
 const CAMP_DOC = "mestre/campanha";
-const campVazia = () => ({ ativa:"", camps:{}, ini:{ lista:[], vez:"", rodada:1 } });
+const campVazia = () => ({ ativa:"", camps:{}, ini:{ lista:[], vez:"", rodada:1 }, monstros:{} });
 let campUnsub = null, campTimer = null;
 function startCampanha(){
   if (campUnsub || S.camp) return;
@@ -1515,7 +1533,7 @@ function historiaHTML(C,b,bi,si){
 }
 function mvTrechoHTML(b,si,C){
   const s = b.secoes[si], ai = campSecIdx(b, C.atual), tr = mvTrilha(b,si);
-  const texto = s.texto ? libParas(s.texto, S.mv.marca) : `<p class="muted">Esta seção é só um título. O conteúdo está nas seguintes.</p>`;
+  const texto = s.texto ? bestLinks(libParas(s.texto, S.mv.marca), b.id) : `<p class="muted">Esta seção é só um título. O conteúdo está nas seguintes.</p>`;
   const aqui = ai===si ? `<span class="camp-tag">📍 Vocês pararam aqui</span>`
     : `<button class="btn-pri" data-camp="aqui" data-si="${si}">📍 Paramos aqui</button>${C.atual?`<span class="small muted">Última marcação: “${esc(C.atual.titulo)}” (p. ${C.atual.pagina})</span>`:""}`;
   return `<h1>${esc(s.titulo)}</h1><div class="mt-sub">${tr.length?esc(tr.join(" › "))+" · ":""}p. ${s.pagina}</div>${texto}
@@ -1588,12 +1606,166 @@ function direitaHTML(all){
   const C = campCur();
   const abas = [["best","Bestiário"],["ficha","Ficha"], ...(!S.mv.largo && C ? [["notas","Notas"]] : [])];
   let corpo;
-  if (S.mv.aba==="best") corpo = `<div class="notice"><b>Bestiário</b><span>Em construção. O próximo passo é ler as fichas de monstros dos seus livros e permitir cadastrar monstros à mão.</span><span class="muted">Enquanto isso, adicione monstros pelo botão <b>+ Monstro</b> da Iniciativa.</span></div>`;
+  if (S.mv.aba==="best") corpo = bestiarioHTML();
   else if (S.mv.aba==="notas" && C){ const b = LOCAL.biblioteca[campLivroIdx()]; corpo = notasHTML(C, b, b ? mvLendo(b) : -1); }
   else corpo = fichaMestreHTML(all);
   return `<section class="panel mt-dir"><div class="mt-abas" role="tablist">${abas.map(([k,n])=>`<button class="${S.mv.aba===k?"on":""}" role="tab" aria-selected="${S.mv.aba===k}" data-mv="aba" data-v="${k}">${n}</button>`).join("")}</div>
     <div class="mt-scroll" data-scroll="mvDir">${corpo}</div></section>`;
 }
+
+/* ---------- Bestiário: blocos de estatística lidos dos livros (compêndio local) + monstros do mestre ----------
+   Os do livro vêm de LOCAL.bestiario (compendio.json, nunca sobe ao site). Os cadastrados à mão ficam em
+   S.camp.monstros (doc mestre/campanha), então aparecem em qualquer computador do mestre. */
+const BEST = { links:{} };
+S.mv.best = { q:"", sel:"", ed:null };
+const BEST_SECOES = /^(A[çc][õo]es( Lend[áa]rias| B[ôo]nus| M[íi]ticas| de Covil)?|Rea[çc][õo]es|Caracter[íi]sticas|Informa[çc][õo]es de Interpreta[çc][ãa]o|Actions|Reactions|Bonus Actions|Legendary Actions)$/i;
+const BEST_PROPS = [["salvaguardas","Testes de resistência"],["pericias","Perícias"],["vulnerabilidades","Vulnerabilidades"],["resistencias","Resistências"],
+  ["imunidades","Imunidades a dano"],["imunidadesCond","Imunidades a condição"],["sentidos","Sentidos"],["idiomas","Idiomas"],["bp","Bônus de proficiência"]];
+const modAtr = v => Math.floor((num(v,10)-10)/2);
+const bestManuais = () => Object.values((S.camp && S.camp.monstros) || {});
+const bestPor = id => (S.camp && S.camp.monstros && S.camp.monstros[id]) || (LOCAL.bestiario||[]).find(m=>m.id===id) || null;
+
+function bestiarioHTML(){
+  const B = S.mv.best;
+  if (B.ed) return bestFormHTML(B.ed);
+  const m = B.sel && bestPor(B.sel);
+  if (m) return bestFichaHTML(m);
+  const ativa = S.camp ? S.camp.ativa : "", q = fold(B.q.trim());
+  const man = bestManuais(), livro = LOCAL.bestiario||[];
+  const linha = m => `<button class="bs-r" data-mv="bestVer" data-id="${esc(m.id)}"><span class="bs-rn">${esc(m.nome)}</span>
+      <span class="small muted">${esc(m.tipo||"")}</span><span class="spacer"></span>${m.nd!==""&&m.nd!=null?`<span class="small">ND ${esc(m.nd)}</span>`:""}
+      ${m.livro==="manual"?`<span class="tag">seu</span>`:m.livro!==ativa?`<span class="small muted bs-rl">${esc(m.livroTitulo||"")}</span>`:""}</button>`;
+  let corpo;
+  if (q){
+    const peso = m => (m.livro==="manual"?0:m.livro===ativa?1:2);
+    const r = man.concat(livro).filter(m=>fold(m.nome).includes(q) || fold(m.tipo).includes(q))
+      .sort((a,z)=>peso(a)-peso(z) || (fold(a.nome).startsWith(q)?0:1)-(fold(z.nome).startsWith(q)?0:1) || a.nome.localeCompare(z.nome,"pt"));
+    corpo = r.length ? `<div class="small muted">${r.length} encontrado${r.length===1?"":"s"}${r.length>80?", mostrando 80":""}</div>${r.slice(0,80).map(linha).join("")}`
+      : `<p class="small muted">Nenhum monstro com esse nome. Você pode cadastrar um em <b>+ Novo</b>.</p>`;
+  } else {
+    const daqui = livro.filter(m=>m.livro===ativa);
+    const nomeLivro = (LOCAL.biblioteca.find(b=>b.id===ativa)||{}).titulo;
+    corpo = (man.length ? `<h4 class="bs-g">Seus monstros</h4>${[...man].sort((a,z)=>a.nome.localeCompare(z.nome,"pt")).map(linha).join("")}` : "")
+      + (daqui.length ? `<h4 class="bs-g">Desta aventura <span class="small muted">· ${esc(nomeLivro||"")}</span></h4>${daqui.map(linha).join("")}` : "")
+      + (!livro.length ? `<p class="small muted">Os monstros dos seus livros aparecem aqui depois de carregar o compêndio local (botão <b>Compêndio local</b> no topo).</p>`
+        : `<p class="small muted">${livro.length} monstros nos seus livros. Busque pelo nome acima.</p>`);
+  }
+  return `<div class="bs-busca row"><input id="mvBq" type="search" value="${esc(B.q)}" placeholder="Buscar monstro…" autocomplete="off" aria-label="Buscar monstro" style="flex:1;min-width:0">
+    <button class="btn-ghost small" data-mv="bestNovo">+ Novo</button></div>${corpo}`;
+}
+
+function bestTexto(t, m, nomeItem){
+  const R = (label, expr, txt, d20) => `<button class="rol" data-mv="rolM" data-e="${esc(expr)}" data-l="${esc(label)}" data-d20="${d20?"1":""}" data-who="${esc(m.nome)}" title="Rolar ${esc(label)}">${txt}</button>`;
+  return esc(t).replace(/([+\-−]\s?\d+)(\s+(?:para (?:atingir|acertar)|to hit))|\((\d+d\d+(?:\s*[+\-−]\s*\d+)?)\)/gi, (all, at, resto, dado) => {
+    if (at){ const n = at.replace(/[−\s]/g, c=>c==="−"?"-":""); return R((nomeItem||"Ataque")+": ataque", "1d20"+(n.startsWith("-")?n:"+"+n.replace("+","")), at, true)+resto; }
+    return "("+R((nomeItem||"Dano")+": dano", dado.replace(/\s+/g,"").replace("−","-"), dado, false)+")";
+  });
+}
+function bestFichaHTML(m){
+  const R = (label, expr, txt, d20=true) => `<button class="rol" data-mv="rolM" data-e="${esc(expr)}" data-l="${esc(label)}" data-d20="${d20?"1":""}" data-who="${esc(m.nome)}" title="Rolar ${esc(label)}">${esc(txt)}</button>`;
+  const atr = (m.atr||[]).length===6 ? `<div class="bs-atr">${AB.map(([k,n,s],i)=>{ const v=num(m.atr[i],10), md=modAtr(v);
+      return `<div><b>${s}</b><span>${v}</span>${R("Teste de "+n,"1d20"+sg(md),sg(md))}</div>`; }).join("")}</div>` : "";
+  const props = BEST_PROPS.filter(([k])=>m.props && m.props[k]).map(([k,n])=>`<div class="bs-l"><b>${n}</b> ${bestTexto(m.props[k], m, n)}</div>`).join("");
+  const secoes = (m.secoes||[]).map(s=>`${s.titulo?`<h4>${esc(s.titulo)}</h4>`:""}${s.itens.map(it=>`<p class="bs-it">${it.nome?`<b><i>${esc(it.nome)}.</i></b> `:""}${bestTexto(it.texto, m, it.nome)}</p>`).join("")}`).join("");
+  const man = m.livro==="manual";
+  return `<div class="bs">
+    <div class="row"><button class="btn-ghost small" data-mv="bestLista">← Lista</button><span class="spacer"></span>
+      ${man?`<button class="btn-ghost small" data-mv="bestEditar" data-id="${esc(m.id)}">Editar</button><button class="btn-ghost small" data-mv="bestApagar" data-id="${esc(m.id)}">Apagar</button>`
+        :`<button class="btn-ghost small" data-mv="bestEditar" data-id="${esc(m.id)}" title="Cria uma cópia sua, que você pode mudar">Copiar e editar</button>`}</div>
+    <h3>${esc(m.nome)}</h3><div class="small muted bs-tipo">${esc(m.tipo||"")}</div>
+    <div class="fc-top">
+      <div><b>CA</b><span class="num">${esc(m.ca??"—")}</span>${m.caNota?`<small>${esc(m.caNota)}</small>`:""}</div>
+      <div><b>PV</b><span class="num">${esc(m.pv??"—")}</span>${m.pvDados?R("Pontos de vida",m.pvDados,m.pvDados,false):""}</div>
+      <div><b>ND</b><span class="num">${esc(m.nd||"—")}</span>${m.xp?`<small>${m.xp.toLocaleString("pt-BR")} XP</small>`:""}</div></div>
+    ${m.desl?`<div class="bs-l"><b>Deslocamento</b> ${esc(m.desl)}</div>`:""}
+    ${atr}${props}${secoes}
+    <div class="bs-ini row"><label class="small">Qtd. <input id="bestQtd" type="number" min="1" max="20" value="1" style="width:4em"></label>
+      <button class="btn-pri" style="flex:1" data-mv="bestIni" data-id="${esc(m.id)}">+ À iniciativa</button></div>
+    <div class="small muted">${man?"Cadastrado por você":`${esc(m.livroTitulo||"")}, p. ${esc(m.pagina)}`} · ${S.mv.secreto?"🔒 rolagens secretas":"rolagens visíveis para a mesa"}</div>
+  </div>`;
+}
+function bestAIniciativa(m, q){
+  const L = S.camp.ini.lista, dex = (m.atr||[]).length===6 ? modAtr(m.atr[1]) : 0;
+  const ja = L.filter(x=>x.ref===m.id).length;
+  for (let k=1; k<=q; k++){
+    const val = 1 + Math.floor(Math.random()*20) + dex, n = ja + k;
+    L.push({ id:rid(), tipo:"npc", ref:m.id, nome: (q>1||ja) ? `${m.nome} ${n}` : m.nome, val, pv:m.pv??null, pvMax:m.pv??null });
+  }
+}
+
+/* Nomes de monstro no texto da aventura viram links para a ficha (só fora das tags do HTML). */
+function bestLinks(html, livroId){
+  let L = BEST.links[livroId];
+  if (!L){
+    const mons = (LOCAL.bestiario||[]).filter(m=>m.livro===livroId).concat(bestManuais());
+    const mapa = {};
+    for (const m of mons){ const n = m.nome.trim(); if (n.length>=4 && !mapa[fold(n)]) mapa[fold(n)] = m.id; }
+    const nomes = Object.keys(mapa).sort((a,z)=>z.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+    L = BEST.links[livroId] = nomes.length ? { mapa, re: new RegExp(`(?<![\\p{L}\\p{N}])(${nomes.join("|")})(?![\\p{L}\\p{N}])`, "giu") } : { mapa:{}, re:null };
+  }
+  if (!L.re) return html;
+  // compara sem acento: o texto é dobrado do mesmo jeito, preservando o tamanho de cada letra
+  return html.split(/(<[^>]+>)/).map((parte, i, arr)=>{
+    if (i%2 || !parte) return parte;
+    if (/^<(button|mark)\b/i.test(arr[i-1]||"")) return parte;
+    const dobrada = parte.normalize("NFC").split("").map(ch=>fold(ch)||ch).join("");
+    if (dobrada.length !== parte.length) return parte;
+    let out = "", ult = 0; L.re.lastIndex = 0; let r;
+    while ((r = L.re.exec(dobrada))){
+      const id = L.mapa[r[1]]; if (!id) continue;
+      out += parte.slice(ult, r.index) + `<button class="mon-link" data-mv="bestVer" data-id="${esc(id)}" title="Ver a ficha no Bestiário">${parte.slice(r.index, r.index+r[1].length)}</button>`;
+      ult = r.index + r[1].length;
+    }
+    return out + parte.slice(ult);
+  }).join("");
+}
+
+/* Cadastro à mão: um formulário simples; características e ações num texto só ("Nome. descrição", uma por linha). */
+function bestFormDe(m){
+  const texto = m ? (m.secoes||[]).map(s=>(s.titulo?s.titulo+"\n":"")+s.itens.map(it=>(it.nome?it.nome+". ":"")+it.texto).join("\n")).join("\n") : "";
+  return { id: m && m.livro==="manual" ? m.id : "", nome: m ? m.nome + (m.livro==="manual"?"":"") : "", tipo: m?m.tipo:"", ca: m?m.ca:"", caNota: m?m.caNota:"",
+    pv: m?m.pv:"", pvDados: m?m.pvDados:"", desl: m?m.desl:"", atr: m&&m.atr&&m.atr.length===6 ? [...m.atr] : [10,10,10,10,10,10],
+    nd: m?m.nd:"", props: { ...(m&&m.props||{}) }, texto, origem: m && m.livro!=="manual" ? (m.livroTitulo||"") : "" };
+}
+function bestFormHTML(f){
+  const I = (id, rot, v, extra="") => `<label class="bf-c"><span>${rot}</span><input id="${id}" value="${esc(v??"")}" ${extra}></label>`;
+  return `<form id="bestForm" class="bf">
+    <div class="row"><h3>${f.id?"Editar monstro":"Novo monstro"}</h3><span class="spacer"></span><button type="button" class="btn-ghost small" data-mv="bestCancelar">Cancelar</button></div>
+    ${f.origem?`<div class="small muted">Cópia de ${esc(f.origem)}. O original do livro continua igual.</div>`:""}
+    ${I("bfNome","Nome",f.nome,'required maxlength="80" autocomplete="off"')}
+    ${I("bfTipo","Tipo e tendência",f.tipo,'placeholder="Humanoide médio, neutro e mau" maxlength="120"')}
+    <div class="bf-g3">${I("bfCa","CA",f.ca,'type="number" min="0" max="40"')}${I("bfPv","PV",f.pv,'type="number" min="0" max="2000"')}${I("bfPvD","Dados de vida",f.pvDados,'placeholder="3d8+3" maxlength="30"')}</div>
+    <div class="bf-g3">${I("bfCaN","Armadura",f.caNota,'placeholder="cota de malha" maxlength="60"')}${I("bfDesl","Deslocamento",f.desl,'placeholder="9 m" maxlength="80"')}${I("bfNd","ND",f.nd,'placeholder="1/2" maxlength="6"')}</div>
+    <div class="bs-atr bf-atr">${AB.map(([k,n,s],i)=>`<label><b>${s}</b><input id="bfA${i}" type="number" min="1" max="30" value="${num(f.atr[i],10)}" aria-label="${n}"></label>`).join("")}</div>
+    ${BEST_PROPS.map(([k,n])=>I("bfP_"+k, n, f.props[k], 'maxlength="300"')).join("")}
+    <label class="bf-c"><span>Características e ações</span><textarea id="bfTexto" rows="9" maxlength="8000" placeholder="Faro Aguçado. Tem vantagem em testes de Percepção pelo olfato.&#10;Ações&#10;Mordida. Ataque corpo a corpo com arma: +4 para atingir, alcance 1,5 m. Acerto: 7 (2d4 + 2) de dano perfurante.">${esc(f.texto)}</textarea></label>
+    <div class="hint">Uma por linha, no formato <b>Nome. descrição</b>. Escreva <b>Ações</b>, <b>Reações</b> ou <b>Ações Lendárias</b> sozinho numa linha para abrir a seção. “+4 para atingir” e “(2d4 + 2)” viram botões de rolar.</div>
+    <button class="btn-pri">Salvar monstro</button></form>`;
+}
+function bestLerForm(){
+  const v = id => ($("#"+id)?.value||"").trim();
+  const secoes = [{ titulo:"", itens:[] }];
+  for (const l of v("bfTexto").split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+    if (BEST_SECOES.test(l.replace(/[.:]$/,""))){ secoes.push({ titulo:l.replace(/[.:]$/,""), itens:[] }); continue; }
+    const m = l.match(/^([^.:]{1,70}?)\.\s+(.*)$/), it = secoes[secoes.length-1].itens;
+    if (m) it.push({ nome:m[1], texto:m[2] });
+    else if (it.length) it[it.length-1].texto += " " + l;
+    else it.push({ nome:"", texto:l });
+  }
+  const props = {}; for (const [k] of BEST_PROPS){ const x = v("bfP_"+k); if (x) props[k] = x; }
+  const ca = v("bfCa"), pv = v("bfPv");
+  return { livro:"manual", livroTitulo:"Seus monstros", nome: v("bfNome").slice(0,80), tipo: v("bfTipo"), ca: ca===""?null:num(ca,10), caNota: v("bfCaN"),
+    pv: pv===""?null:num(pv,1), pvDados: v("bfPvD").replace(/\s+/g,""), desl: v("bfDesl"), atr: [0,1,2,3,4,5].map(i=>clamp(num(v("bfA"+i),10),1,30)),
+    nd: v("bfNd"), xp:null, props, secoes: secoes.filter(s=>s.itens.length), em: Date.now() };
+}
+document.addEventListener("submit", e=>{
+  if (e.target.id!=="bestForm" || S.role!=="mestre" || !S.camp) return; e.preventDefault();
+  const m = bestLerForm(); if (!m.nome){ $("#bfNome")?.focus(); return; }
+  m.id = S.mv.best.ed.id || "manual--" + rid();
+  (S.camp.monstros ||= {})[m.id] = m; BEST.links = {};
+  S.mv.best.ed = null; S.mv.best.sel = m.id; S.mv.topo = ["mvDir"];
+  campSalvar(); setStatus(`“${m.nome}” salvo no seu bestiário.`); render();
+});
 
 function fichaMestreHTML(all){
   if (!all.length) return `<p class="small muted">Quando os jogadores criarem fichas, elas aparecem aqui.</p>`;
@@ -1671,6 +1843,18 @@ document.addEventListener("click", e=>{
       if (b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent=`Começar a sessão ${campSessao(C)+1}?`; setTimeout(()=>{ if(b.isConnected){ b.dataset.confirm=""; b.textContent="Nova sessão"; } },4000); return; }
       C.sessao = campSessao(C)+1; S.mv.notaEd = ""; campSalvar(); setStatus(`Sessão ${C.sessao} começou. As notas novas ficam nela.`); break;
     case "addMon": S.mv.addMon = !S.mv.addMon; render(); if (S.mv.addMon) $("#iniNome")?.focus(); return;
+    case "bestVer": S.mv.aba = "best"; S.mv.best.sel = b.dataset.id; S.mv.best.ed = null; S.mv.topo = ["mvDir"]; break;
+    case "bestLista": S.mv.best.sel = ""; S.mv.best.ed = null; S.mv.topo = ["mvDir"]; break;
+    case "rolM": roll(b.dataset.l, b.dataset.e, { d20:!!b.dataset.d20, char:null, who:b.dataset.who, secret:S.mv.secreto }); return;
+    case "bestIni": { const m = bestPor(b.dataset.id); if (!m || !S.camp) return;
+      const q = clamp(Math.round(num($("#bestQtd")?.value,1)),1,20); bestAIniciativa(m, q);
+      setStatus(`${q>1?q+"× ":""}${m.nome} na iniciativa (rolada em segredo).`); campSalvar(); break; }
+    case "bestNovo": S.mv.best.ed = bestFormDe(null); S.mv.topo = ["mvDir"]; render(); $("#bfNome")?.focus(); return;
+    case "bestEditar": { const m = bestPor(b.dataset.id); if (!m) return; S.mv.best.ed = bestFormDe(m); S.mv.topo = ["mvDir"]; break; }
+    case "bestCancelar": S.mv.best.ed = null; break;
+    case "bestApagar":
+      if (b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent="Confirmar?"; setTimeout(()=>{ if(b.isConnected){ b.dataset.confirm=""; b.textContent="Apagar"; } },4000); return; }
+      if (S.camp && S.camp.monstros){ delete S.camp.monstros[b.dataset.id]; campSalvar(); BEST.links = {}; } S.mv.best.sel = ""; break;
     default: return;
   }
   render();
@@ -1679,6 +1863,7 @@ let mvBuscaTimer = 0, mvNotaTimer = 0;
 document.addEventListener("input", e=>{
   if (S.role!=="mestre") return;
   const el = e.target;
+  if (el.id==="mvBq"){ S.mv.best.q = el.value; clearTimeout(mvBuscaTimer); mvBuscaTimer = setTimeout(()=>{ S.mv.topo=["mvDir"]; render(); }, 200); return; }
   if (el.id==="mvQ"){ S.mv.q = el.value; clearTimeout(mvBuscaTimer); mvBuscaTimer = setTimeout(()=>{ S.mv.topo=["mvLeitor"]; render(); }, 250); return; }
   if (el.id==="mvNota"){
     const C = campCur(); if (!C) return; const t = el.value;
@@ -1707,7 +1892,7 @@ function iniciativaHTML(all){
     return `<div class="ini-l${vez?" vez":""}${x.tipo==="npc"&&x.pv!==""&&x.pv!=null&&num(x.pv,1)<=0?" caido":""}">
       <span class="ini-m" aria-hidden="true">${vez?"▶":""}</span>
       <input type="number" class="num" value="${x.val??""}" data-ini="val" data-id="${esc(x.id)}" placeholder="—" aria-label="Iniciativa de ${esc(x.nome)}">
-      <span class="ini-n">${esc(x.nome)}${x.tipo==="pj"?` <span class="small muted">PJ</span>`:""}</span>${pv}
+      <span class="ini-n">${x.tipo==="npc"&&x.ref&&bestPor(x.ref)?`<button class="mon-link" data-mv="bestVer" data-id="${esc(x.ref)}" title="Abrir a ficha no Bestiário">${esc(x.nome)}</button>`:esc(x.nome)}${x.tipo==="pj"?` <span class="small muted">PJ</span>`:""}</span>${pv}
       <button class="btn-ghost small" data-camp="iniTirar" data-id="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} do combate">×</button></div>`; }).join("");
   return `<section class="panel mt-ini"><div class="panel-h"><h2>Iniciativa</h2>${ord.length?`<span class="small muted">Rodada ${I.rodada||1}</span>`:""}<span class="spacer"></span>
       <button class="btn-ghost small" data-camp="iniPjs" title="Traz os personagens da mesa com a última rolagem de Iniciativa de cada um">+ PJs</button>
@@ -2115,7 +2300,7 @@ document.addEventListener("click",e=>{
   if (act==="info"){ showInfo(ds.k, ds.id); return; }
   if (act==="closeInfo"){ closeInfo(); return; }
   if (act==="compLoad"){ pickCompendium(); return; }
-  if (act==="compRemove"){ idbDel("compendio").catch(()=>{}); LOCAL.loaded=false; LOCAL.byId={}; LOCAL.biblioteca=[]; LIB.idx=null; setStatus("Compêndio local removido deste navegador."); render(); refreshInfo(); return; }
+  if (act==="compRemove"){ idbDel("compendio").catch(()=>{}); LOCAL.loaded=false; LOCAL.byId={}; LOCAL.biblioteca=[]; LOCAL.bestiario=[]; BEST.links={}; LIB.idx=null; setStatus("Compêndio local removido deste navegador."); render(); refreshInfo(); return; }
   if (b.closest("#info")) return;
   if (b.closest("#ov") && act==="mFree"){
     const mv=S.masterView, p=mv && S.players.find(x=>x.uid===mv.uid); if(!p || !p.chars || !p.chars[mv.id] || !S.db) return;
