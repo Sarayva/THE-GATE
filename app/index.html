@@ -202,6 +202,16 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .resumo p{margin:0;font-size:1.02rem;line-height:1.5;max-width:68ch}
 .full > summary{cursor:pointer;color:var(--accent);font-size:.9rem}
 .full[open] > summary{margin-bottom:8px}
+.lib-res{display:flex;flex-direction:column;max-height:62vh;overflow:auto;gap:2px}
+.lib-r{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 6px;color:var(--fg)}
+.lib-r:hover,.lib-r:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.lib-t{font-weight:600}
+.lib-b{font-size:.78rem;color:var(--muted)}
+.lib-s{font-size:.88rem;line-height:1.45;color:color-mix(in srgb,var(--fg) 85%,transparent)}
+.lib-toc{display:flex;flex-direction:column;gap:4px}
+.lib-toc .lib-n1{font-family:var(--f-display);color:var(--accent);font-size:1.05rem;margin-top:8px;text-decoration:none}
+.lib-toc .lib-n2{padding-left:14px}
+.info-card mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .notice{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
 
 @media (max-width:1180px){ .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .sheet .col:last-child{grid-column:1/-1} .ident{grid-template-columns:repeat(4,minmax(0,1fr))} .ident .name{grid-column:1/-1} .mgrid{grid-template-columns:1fr} }
@@ -312,7 +322,7 @@ const bookSpeciesId = id => id==="halfling" ? "pequenino" : id;
 const BG_ALIAS = { viajante:"andarilho", animador:"artista" };
 const bookBgId = id => BG_ALIAS[id] || id;
 const BASE = { loaded:false, failed:false, byId:{}, spell:[], class:[], subclass:[], feat:[], background:[], species:[], weapon:[], armor:[] };
-const LOCAL = { loaded:false, source:"", byId:{} };
+const LOCAL = { loaded:false, source:"", byId:{}, biblioteca:[] };
 const pageRef = x => x && x.page ? `${BOOKS[x.book]||x.book}, p. ${x.page}` : "";
 
 async function loadBase(){
@@ -335,6 +345,7 @@ function indexLocal(d){
   for (const s of d.species||[]) idx["species:"+s.id] = s;
   for (const s of d.backgrounds||[]) idx["background:"+s.id] = s;
   LOCAL.byId = idx; LOCAL.loaded = true; LOCAL.source = d.source || "compendio.json";
+  LOCAL.biblioteca = Array.isArray(d.biblioteca) ? d.biblioteca : []; LIB.idx = null;
 }
 function idbOpen(){ return new Promise((res,rej)=>{ const r=indexedDB.open("grimorio",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function idbGet(k){ const db=await idbOpen(); return new Promise((res,rej)=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
@@ -833,6 +844,7 @@ function topbar(extra=""){
   return `<div class="topbar"><span class="brand">THE GATE</span>
     <span class="pill">${S.role==="mestre"?"Mestre":"Jogador"}</span>${extra}<span class="spacer"></span>
     <span id="status" class="status${S.statusErr?" err":""}">${esc(S.status)}</span>
+    ${LOCAL.biblioteca.length?`<button class="btn-ghost" data-act="info" data-k="biblioteca" data-id="-">Biblioteca</button>`:""}
     <button class="btn-ghost" data-act="info" data-k="compendium" data-id="-">${LOCAL.loaded?"Compêndio local ✓":"Carregar compêndio local"}</button>
     <button class="btn-ghost" data-act="switchRole">Trocar papel</button>
     ${S.nuvem?`<button class="btn-ghost" data-act="sair" title="${esc(S.email)}">Sair</button>`:""}</div>`;
@@ -1407,16 +1419,99 @@ function infoHTMLInner(kind, id){
   } else if (kind==="compendium"){
     title = "Compêndio local"; sub = LOCAL.loaded ? `Carregado: ${LOCAL.source}` : "Nenhum arquivo carregado neste navegador";
     body = `<div class="txt"><p>O compêndio local traz o texto completo das magias, subclasses, talentos e espécies, extraído dos seus próprios PDFs pelo <b>extract.py</b>.</p>
+      <p>Se você também rodou o <b>biblioteca.py</b>, o arquivo traz o texto de todos os seus livros, e o botão <b>Biblioteca</b> no topo busca em todos eles.</p>
       <p>Ele fica guardado só neste navegador. A mesa online recebe apenas nomes, números e páginas.</p></div>
       <div class="row"><button class="btn-pri" data-act="compLoad">${LOCAL.loaded?"Trocar arquivo":"Carregar compendio.json"}</button>${LOCAL.loaded?`<button data-act="compRemove">Remover deste navegador</button>`:""}</div>`;
+  } else if (kind==="biblioteca"){
+    const B = LOCAL.biblioteca;
+    title = "Biblioteca";
+    sub = B.length ? `${B.length} livros do seu compêndio local · só neste navegador` : "Nenhum livro carregado";
+    if (!B.length) body = `<div class="notice"><span>A biblioteca vem no <b>compendio.json</b> depois de rodar o <b>biblioteca.py</b> na pasta dos PDFs.</span>
+      <div><button class="btn-pri" data-act="compLoad">Carregar compendio.json</button></div></div>`;
+    else {
+      const grupos = [["aventura","Aventuras"],["suplemento","Livros e suplementos"],["homebrew","Homebrew"],["playtest","Playtest"],["outro-sistema","Outros sistemas"]];
+      const opts = grupos.map(([t,nome])=>{ const os=B.map((b,i)=>b.tipo===t?`<option value="${i}" ${String(i)===LIB.book?"selected":""}>${esc(b.titulo)}</option>`:"").join("");
+        return os ? `<optgroup label="${nome}">${os}</optgroup>` : ""; }).join("");
+      body = `<div class="row"><input id="libQ" type="search" placeholder="Buscar em todos os livros: magia, monstro, lugar, PdM…" value="${esc(LIB.q)}" style="flex:1;min-width:200px" autocomplete="off" aria-label="Buscar na biblioteca">
+        <select id="libBook" aria-label="Livro"><option value="">Todos os livros</option>${opts}</select></div>
+        <div id="libRes" class="lib-res">${libResultsHTML()}</div>`;
+    }
+  } else if (kind==="libsec"){
+    const [bi, si] = id.split("|").map(Number); const b = LOCAL.biblioteca[bi]; const s = b && b.secoes[si]; if (!s) return null;
+    const trilha = []; let nv = s.nivel;
+    for (let i=si-1; i>=0 && nv>1; i--){ const p=b.secoes[i]; if (p.nivel<nv){ trilha.unshift(p.titulo); nv=p.nivel; } }
+    const terms = libTerms(LIB.q);
+    title = s.titulo; sub = [b.titulo, ...trilha].join(" › ") + ` · p. ${s.pagina}`;
+    const nav = (j,txt) => b.secoes[j] ? `<button data-act="info" data-k="libsec" data-id="${bi}|${j}" title="${esc(b.secoes[j].titulo)}">${txt}</button>` : "";
+    const ps = s.texto ? s.texto.split(/\n\n+/).filter(Boolean).map(p=>`<p>${terms.length?libMark(p,terms):esc(p)}</p>`).join("") : `<p class="muted">Esta seção é só um título. O conteúdo está nas seguintes.</p>`;
+    body = `<div class="row"><button data-act="info" data-k="biblioteca" data-id="-">← ${LIB.q.trim()?"Resultados":"Biblioteca"}</button><span class="spacer"></span>${nav(si-1,"← Anterior")}${nav(si+1,"Próxima →")}</div>
+      <div class="txt">${ps}</div>
+      <div class="row"><span class="spacer"></span>${nav(si+1,"Próxima →")}</div>`;
   } else return null;
   return `<div class="info-card"><div class="row"><div style="flex:1;min-width:0"><h1>${esc(title)}</h1><div class="small muted">${esc(sub)}</div></div><button data-act="closeInfo" class="btn-pri">Fechar</button></div>${body}</div>`;
 }
 function showInfo(kind,id){
   const h = infoHTML(kind,id);
   if (!h){ setStatus(BASE.loaded?"Não encontrei esse item no compêndio.":"A lista do livro ainda está carregando.", !BASE.loaded?false:true); return; }
-  S.info = {kind,id}; const el=$("#info"); el.innerHTML=h; el.hidden=false; el.scrollTop=0; el.querySelector("[data-act=closeInfo]")?.focus();
+  S.info = {kind,id}; const el=$("#info"); el.innerHTML=h; el.hidden=false; el.scrollTop=0;
+  (el.querySelector("#libQ") || el.querySelector("[data-act=closeInfo]"))?.focus();
 }
+
+/* ============================== BIBLIOTECA ==============================
+   Texto de todos os PDFs (biblioteca.py), dentro do compendio.json local: só no navegador de quem carregou. */
+const LIB = { q:"", book:"", idx:null, tm:0 };
+const LIB_VAZIAS = new Set("de da do das dos em no na nos nas um uma com por para os as the of and".split(" "));
+const libTerms = q => { const ws = fold(q).split(/\s+/).filter(w=>w.length>=2); const ch = ws.filter(w=>!LIB_VAZIAS.has(w)); return ch.length ? ch : ws; };
+const libFrase = q => fold(q).trim().replace(/\s+/g," ");
+const libConta = (x,w) => { let n=0, i=x.indexOf(w); while (i>=0 && n<8){ n++; i=x.indexOf(w,i+w.length); } return n; };
+function libIndex(){
+  if (!LIB.idx){ LIB.idx = [];
+    LOCAL.biblioteca.forEach((b,bi)=>b.secoes.forEach((s,si)=>LIB.idx.push({ bi, si, t:fold(s.titulo), x:fold(s.texto) }))); }
+  return LIB.idx;
+}
+function libSearch(terms, book, frase){
+  const out = [], multi = frase.includes(" ");
+  for (const e of libIndex()){
+    if (book!=="" && String(e.bi)!==book) continue;
+    let score = 0, ok = true;
+    for (const w of terms){ const n = libConta(e.x,w); if (e.t.includes(w)) score += 10 + n; else if (n) score += n; else { ok=false; break; } }
+    if (!ok) continue;
+    if (e.t.trim()===frase) score += 40;               // título exatamente igual à busca vem primeiro
+    if (multi && e.t.includes(frase)) score += 25; else if (multi && e.x.includes(frase)) score += 8;
+    out.push({ ...e, score });
+  }
+  return out.sort((a,b)=>b.score-a.score || a.bi-b.bi || a.si-b.si);
+}
+// destaca os termos sem ligar para acento: em NFC, o fold mantém as posições do texto original
+function libMark(s, terms){
+  s = String(s||"").normalize("NFC"); const f = fold(s), marks = [];
+  for (const w of terms){ let i=f.indexOf(w); while (i>=0){ marks.push([i,i+w.length]); i=f.indexOf(w,i+w.length); } }
+  marks.sort((a,b)=>a[0]-b[0]); let out="", p=0;
+  for (const [a,z] of marks){ if (a<p) continue; out += esc(s.slice(p,a))+"<mark>"+esc(s.slice(a,z))+"</mark>"; p=z; }
+  return out + esc(s.slice(p));
+}
+function libSnippet(txt, terms){
+  txt = String(txt||"").normalize("NFC").replace(/\s+/g," "); const f = fold(txt); let i = -1;
+  for (const w of terms){ i = f.indexOf(w); if (i>=0) break; }
+  const a = Math.max(0, i-90), z = Math.min(txt.length, Math.max(i,0)+170);
+  return (a>0?"…":"") + libMark(txt.slice(a,z), terms) + (z<txt.length?"…":"");
+}
+function libTocHTML(bi){
+  const b = LOCAL.biblioteca[bi];
+  return `<div class="lib-toc">${b.secoes.map((s,si)=>s.nivel<=2 ? `<button class="lnk lib-n${s.nivel}" data-act="info" data-k="libsec" data-id="${bi}|${si}">${esc(s.titulo)} <span class="small muted">p. ${s.pagina}</span></button>` : "").join("")}</div>`;
+}
+function libResultsHTML(){
+  const terms = libTerms(LIB.q);
+  if (!terms.length) return LIB.book==="" ? `<div class="res-empty">Digite o que procura, ou escolha um livro para ver o sumário.</div>` : libTocHTML(+LIB.book);
+  const r = libSearch(terms, LIB.book, libFrase(LIB.q)), MAX = 60;
+  if (!r.length) return `<div class="res-empty">Nada encontrado${LIB.book!==""?" neste livro":""}.</div>`;
+  return `<div class="small muted">${r.length} ${r.length===1?"trecho":"trechos"}${r.length>MAX?`, mostrando os ${MAX} mais relevantes`:""}</div>`
+    + r.slice(0,MAX).map(e=>{ const b=LOCAL.biblioteca[e.bi], s=b.secoes[e.si];
+      return `<button class="lib-r" data-act="info" data-k="libsec" data-id="${e.bi}|${e.si}"><span class="lib-t">${libMark(s.titulo,terms)}</span><span class="lib-b">${esc(b.titulo)} · p. ${s.pagina}</span>${s.texto?`<span class="lib-s">${libSnippet(s.texto,terms)}</span>`:""}</button>`; }).join("");
+}
+function libRefresh(){ const r=$("#libRes"); if (r){ r.innerHTML=libResultsHTML(); r.scrollTop=0; } }
+$("#info").addEventListener("input", e=>{ if (e.target.id==="libQ"){ LIB.q=e.target.value; clearTimeout(LIB.tm); LIB.tm=setTimeout(libRefresh, 200); } });
+$("#info").addEventListener("change", e=>{ if (e.target.id==="libBook"){ LIB.book=e.target.value; libRefresh(); } });
 function refreshInfo(){ if (S.info && !$("#info").hidden) showInfo(S.info.kind, S.info.id); }
 function closeInfo(){ const el=$("#info"); el.hidden=true; el.replaceChildren(); S.info=null; }
 document.addEventListener("toggle",e=>{ if (e.target && e.target.matches && e.target.matches("details[data-act-toggle=abOpen]")) S.abOpen=e.target.open; }, true);
@@ -1525,7 +1620,7 @@ document.addEventListener("click",e=>{
   if (act==="info"){ showInfo(ds.k, ds.id); return; }
   if (act==="closeInfo"){ closeInfo(); return; }
   if (act==="compLoad"){ pickCompendium(); return; }
-  if (act==="compRemove"){ idbDel("compendio").catch(()=>{}); LOCAL.loaded=false; LOCAL.byId={}; setStatus("Compêndio local removido deste navegador."); render(); refreshInfo(); return; }
+  if (act==="compRemove"){ idbDel("compendio").catch(()=>{}); LOCAL.loaded=false; LOCAL.byId={}; LOCAL.biblioteca=[]; LIB.idx=null; setStatus("Compêndio local removido deste navegador."); render(); refreshInfo(); return; }
   if (b.closest("#info")) return;
   if (b.closest("#ov") && act==="mFree"){
     const mv=S.masterView, p=mv && S.players.find(x=>x.uid===mv.uid); if(!p || !p.chars || !p.chars[mv.id] || !S.db) return;
