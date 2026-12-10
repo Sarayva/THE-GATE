@@ -52,6 +52,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Campanha do mestre (capítulos, onde parou, anotações de sessão, iniciativa).
+    // Só os mestres leem e gravam: os jogadores não veem as anotações.
+    match /mestre/{doc} {
+      allow read, write: if mestre();
+    }
+
     // Rolagens ao vivo: qualquer um da mesa cria a sua; ninguém edita; o mestre pode limpar.
     match /rolagens/{id} {
       allow read: if logado();

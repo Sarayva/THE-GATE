@@ -211,7 +211,124 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .lib-toc{display:flex;flex-direction:column;gap:4px}
 .lib-toc .lib-n1{font-family:var(--f-display);color:var(--accent);font-size:1.05rem;margin-top:8px;text-decoration:none}
 .lib-toc .lib-n2{padding-left:14px}
-.info-card mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.lib-txt .lib-caixa{background:color-mix(in srgb,var(--accent) 7%,var(--panel2));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:8px;padding:10px 14px;margin:.4em 0 1em}
+.lib-txt .lib-caixa h4{font-family:var(--f-display);color:var(--accent);font-size:1rem;margin:0 0 .4em}
+.lib-txt .lib-caixa p{font-size:.94rem}
+.lib-txt .lib-caixa p:last-child{margin-bottom:0}
+.lib-txt .lib-item{position:relative;padding-left:1.1em;margin-bottom:.35em}
+.lib-txt .lib-item::before{content:"•";position:absolute;left:.2em;color:var(--accent)}
+.info-card .txt p{line-height:1.6}
+.info-card mark,.mt-ler mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+/* ===== tela do mestre: tudo fixo na janela, cada coluna rola sozinha ===== */
+body.mt-on{padding:0;overflow:hidden}
+.mt{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.mt > .topbar{flex:none;padding:8px max(16px, env(safe-area-inset-right,0px)) 8px max(16px, env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:nowrap}
+.mt-trilha{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;font-size:.92rem}
+.mt-trilha b{color:var(--fg);font-weight:600}
+.mt-rod{flex:none;background:color-mix(in srgb,var(--accent) 15%,transparent);border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.mt-grid{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr) 370px;gap:12px;padding:12px}
+.mt-col{min-height:0;display:flex;flex-direction:column;gap:12px}
+.mt .panel{min-height:0}
+.mt-scroll{overflow:auto;min-height:0}
+.mt-ini{flex:none;max-height:48%}
+.mt-ini .ini{flex:0 1 auto}
+.mt-mesa{flex:1}
+.mt-cards{display:flex;flex-direction:column;gap:8px;flex:1}
+.mt-pj{padding:9px 11px;gap:5px;background:var(--panel2)}
+.mt-pj.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mt-mestres > summary{cursor:pointer;color:var(--muted);padding:4px 0}
+.mt-hist{padding:0;gap:0;overflow:hidden}
+.mt-pad{padding:18px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.mt-h{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex:none}
+.mt-h input{flex:1;max-width:300px}
+.mt-h .on{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent);color:var(--accent)}
+.mt-ler-wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.mt-ler-wrap.com-margem{grid-template-columns:minmax(0,calc(72ch + 70px)) minmax(320px,1fr)}
+.mt-ler{overflow:auto;min-height:0;padding:18px 34px 40px}
+.mt-ler h1{font-size:1.7rem;color:var(--accent)}
+.mt-sub{color:var(--muted);font-size:.85rem;margin:2px 0 14px}
+.mt-ler p{line-height:1.65;max-width:72ch;margin:0 0 .8em}
+.mt-ler .lib-caixa{max-width:72ch}
+.mt-aqui{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);margin-top:18px;padding-top:12px;max-width:72ch}
+.camp-tag{color:var(--accent);font-weight:600}
+.camp-st{width:14px;flex:none;text-align:center}
+.mt-sum{display:flex;flex-direction:column;gap:2px;max-width:72ch}
+.mt-cap > summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;padding:6px 0;font-weight:600}
+.mt-cap > summary::-webkit-details-marker{display:none}
+.mt-cap.feito > summary{color:var(--muted);font-weight:500}
+.mt-cap.agora > summary{color:var(--accent)}
+.mt-sum-i{display:flex;gap:6px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:3px 8px 3px 22px}
+.mt-sum-i.n1{font-style:italic;color:var(--muted)}
+.mt-sum-i.n2{padding-left:30px}
+.mt-sum-i.n3{padding-left:46px;font-size:.92rem}
+.mt-sum-i:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.mt-sum-i.lendo{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--fg)}
+.mt-margem{overflow:auto;min-height:0;padding:14px 14px 24px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 55%,var(--panel))}
+.mt-notas{display:flex;flex-direction:column;gap:9px}
+.mt-notas > *{flex:none}
+.mt-notas textarea{min-height:96px;border-color:var(--accent);border-radius:8px}
+.nt-onde{font-size:.88rem;border-left:3px solid var(--accent);padding:4px 10px;background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 6px 6px 0}
+.tag{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.74rem;color:var(--muted);background:transparent}
+.tag.on{border-color:color-mix(in srgb,var(--info) 60%,transparent);color:var(--info);background:color-mix(in srgb,var(--info) 12%,transparent)}
+.mt-notas .seg button{font-size:.8rem;padding:5px 0}
+.nt-i{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel2)}
+.nt-h{display:flex;gap:6px;align-items:center;font-size:.8rem;margin-bottom:3px}
+.nt-t p{margin:0 0 .3em;font-size:.92rem;line-height:1.45;white-space:pre-wrap}
+.mt-dir{flex:1;padding:0;gap:0;overflow:hidden}
+.mt-dir > .mt-scroll{padding:12px 14px 18px;flex:1}
+.mt-abas{display:flex;border-bottom:1px solid var(--line);flex:none}
+.mt-abas button{border:0;border-radius:0;background:transparent;flex:1;padding:9px 0;color:var(--muted)}
+.mt-abas button.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);font-weight:700}
+.mt-rol{flex:none;height:260px}
+.mt-rol .log{max-height:none;flex:1}
+.mt-dados{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mt-dados button{padding:3px 0;font-size:.82rem;font-weight:700}
+/* ficha compacta (aba Ficha) */
+.fc{display:flex;flex-direction:column;gap:6px}
+.fc h3{font-size:1.35rem;color:var(--accent)}
+.fc h4{font-family:var(--f-display);color:var(--accent);font-size:.95rem;margin:8px 0 2px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.fc h4 .small{font-family:var(--f-body)}
+.fc-top{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.fc-top div{background:var(--panel2);border-radius:6px;padding:4px 8px;display:flex;flex-direction:column;align-items:flex-start}
+.fc-top b{font-size:.68rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.fc-top span{font-size:1.15rem;font-weight:700}.fc-top small{font-size:.8rem;color:var(--muted)}
+.rol{background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:5px;padding:0 6px;font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums;line-height:1.5}
+.rol:hover{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.rol.sv{background:var(--accent);color:var(--accent-ink)}
+.fc-ab{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}
+.fc-ab > div{background:var(--panel2);border-radius:6px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.fc-ab > div.on{outline:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.fc-ab b{font-size:.68rem;color:var(--muted)}.fc-ab > div > span{font-weight:700}
+.fc-sk{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:.86rem}
+.fc-sk > span{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:2px}
+.fc-sk i{font-style:normal;color:var(--accent);font-size:.62rem}
+.fc-sk > span:not(.on){color:var(--muted)}
+.fc-at{display:grid;grid-template-columns:1fr auto auto;gap:2px 6px;align-items:center;font-size:.9rem;padding:3px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
+.fc-at .small{grid-column:1/-1}
+.fc-rs{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.88rem;align-items:center}
+.fc p{margin:0}.fc-txt p{margin:0 0 .4em}
+.fc-pe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+/* tela estreita: as colunas empilham e a página rola normalmente */
+@media (max-width:1100px){
+  body.mt-on{overflow:auto}
+  .mt{position:static}
+  .mt-grid{grid-template-columns:1fr}
+  .mt-ini,.mt-rol{max-height:none;height:auto}
+  .mt-hist{min-height:70vh}
+  .mt-ler-wrap{min-height:60vh}
+  .mt-dir{min-height:60vh}
+}
+.ini{display:flex;flex-direction:column;gap:3px}
+.ini-l{display:grid;grid-template-columns:14px 54px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:3px 4px;border-radius:6px}
+.ini-l input{width:54px;padding:3px 5px}
+.ini-l.vez{background:color-mix(in srgb,var(--accent) 16%,transparent);outline:1px solid var(--accent)}
+.ini-l.caido .ini-n{text-decoration:line-through;color:var(--muted)}
+.ini-m{color:var(--accent)}
+.ini-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ini-add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:end}
+.ini-add #iniNome{grid-column:1/-1}
+.ini-add label{display:flex;flex-direction:column;gap:2px;font-size:.75rem;color:var(--muted)}
+.ini-add label input{width:100%}
 .notice{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
 
 @media (max-width:1180px){ .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .sheet .col:last-child{grid-column:1/-1} .ident{grid-template-columns:repeat(4,minmax(0,1fr))} .ident .name{grid-column:1/-1} .mgrid{grid-template-columns:1fr} }
@@ -785,7 +902,7 @@ function roll(label, expr, opt={}){
   const r = rollExpr(e, !!opt.d20);
   if (!r){ setStatus("Expressão de dados inválida. Use algo como 2d6+3.",true); return; }
   const crit = opt.d20 && r.nat===20, fumble = opt.d20 && r.nat===1;
-  const entry = { who: c ? c.name : "Mestre", label, total:r.total, detail:r.detail, crit, fumble, mine:true, t:Date.now() };
+  const entry = { who: c ? (c.name||"Sem nome") : "Mestre", label, total:r.total, detail:r.detail, crit, fumble, mine:true, secret:!!opt.secret, t:Date.now() };
   pushLog(entry);
   showToast(entry);
   if (S.room && !opt.secret){ S.room.emit("roll",{who:entry.who.slice(0,80),label:String(label).slice(0,80),total:r.total,detail:r.detail.slice(0,300),crit,fumble}).catch(()=>{}); }
@@ -803,6 +920,7 @@ function showToast(e){
 function renderTray(){
   const tr=$("#tray");
   if (S.role===null){ tr.replaceChildren(); return; }
+  if (S.role==="mestre" && S.mestreOk){ tr.replaceChildren(); renderLog(); return; }
   tr.innerHTML = `
    ${S.tray?`<div class="tray-p" role="dialog" aria-label="Bandeja de dados">
      <div class="row"><h2>Dados</h2><span class="spacer"></span><span class="small muted">${S.room?"Rolagens visíveis para a mesa":"Rolagens só nesta tela"}</span></div>
@@ -830,15 +948,24 @@ function renderLog(){
 }
 
 /* ============================== RENDER: TELAS ============================== */
+const SCROLL = {};                                        // rolagem de cada painel da tela do mestre, entre um desenho e outro
 function render(){
   const y=window.scrollY;
   const app=$("#app");
+  // no painel do mestre a tela redesenha quando um jogador mexe na ficha: devolve o foco a quem estava digitando
+  const a=document.activeElement, fid = S.role==="mestre" && a && a.id && app.contains(a) ? a.id : null;
+  let sel=null; try{ if (fid && a.selectionStart!=null) sel=[a.selectionStart,a.selectionEnd]; }catch(e){}
+  app.querySelectorAll("[data-scroll]").forEach(el=>{ SCROLL[el.dataset.scroll]=el.scrollTop; });
+  if (S.mv && S.mv.topo){ for (const k of S.mv.topo) SCROLL[k]=0; S.mv.topo=null; }
+  document.body.classList.toggle("mt-on", S.role==="mestre" && !!S.mestreOk);
   if (S.role===null) app.innerHTML = gateHTML();
   else if (S.role==="mestre" && !S.mestreOk) app.innerHTML = gateHTML("mestre");
   else if (S.role==="mestre") app.innerHTML = masterHTML();
   else app.innerHTML = playerHTML();
   renderTray();
+  app.querySelectorAll("[data-scroll]").forEach(el=>{ if (SCROLL[el.dataset.scroll]) el.scrollTop=SCROLL[el.dataset.scroll]; });
   window.scrollTo(0,y);
+  if (fid){ const n=document.getElementById(fid); if (n){ n.focus({preventScroll:true}); try{ if(sel) n.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
 }
 function topbar(extra=""){
   return `<div class="topbar"><span class="brand">THE GATE</span>
@@ -1252,26 +1379,6 @@ function invHTML(c,D){
 /* ============================== MESTRE ============================== */
 function charName(c){ return c.name || "Sem nome"; }
 function classLine(c){ const C=cls(c); const cn = c.classId==="custom" ? (c.className||"Classe homebrew") : C.n; const sp = c.speciesId==="custom" ? (c.speciesName||"") : (SPECIES[c.speciesId]||{}).n||""; return `${cn}${c.subclass?" ("+c.subclass+")":""} nv ${lvl(c)} · ${sp}`; }
-function masterHTML(){
-  const all=[]; for (const p of S.players){ for (const id of (p.order||Object.keys(p.chars||{}))){ const c=p.chars&&p.chars[id]; if(c) all.push({uid:p.uid,c:normalize(JSON.parse(JSON.stringify(c)))}); } }
-  const cards = all.length ? all.map(({uid,c})=>{
-    const mx=hpMaxOf(c), hp=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0), pc=Math.round(100*hp/Math.max(1,mx+tmp)), pt=Math.round(100*tmp/Math.max(1,mx+tmp));
-    const pname = (S.profiles[uid]&&S.profiles[uid].name)||"Jogador";
-    const caster = castTypeOf(c)!=="none";
-    return `<button class="card" data-act="viewChar" data-uid="${esc(uid)}" data-id="${esc(c.id)}">
-      <div class="row"><strong>${esc(charName(c))}</strong><span class="spacer"></span><span class="small muted">${esc(pname)}</span></div>
-      <span class="small muted">${esc(classLine(c))}</span>
-      <div class="hpbar ${hp<=mx/4?"low":""}" aria-hidden="true"><i style="width:${pc}%"></i><i class="t" style="width:${pt}%"></i></div>
-      <div class="kv small"><span>PV<b class="num">${hp}/${mx}${tmp?" +"+tmp:""}</b></span><span>CA<b class="num">${num(c.ac,10)}</b></span><span>Perc.<b class="num">${10+skillB(c,"percepcao")}</b></span>${caster?`<span>CD<b class="num">${8+prof(c)+mod(c.ab[castAbOf(c)])}</b></span>`:""}</div>
-      ${c.cond.length||num(c.exh,0)?`<div class="chips">${c.cond.map(n=>`<span class="chip on">${esc(n)}</span>`).join("")}${num(c.exh,0)?`<span class="chip on">Exaustão ${num(c.exh,0)}</span>`:""}</div>`:""}
-    </button>`; }).join("") : `<p class="muted">Nenhum jogador criou ficha ainda. Compartilhe o link com seus amigos e peça para eles entrarem como Jogador.</p>`;
-  return topbar() + `<div class="mgrid"><section class="col"><div class="panel-h"><h2 style="font-size:1.4rem">A mesa</h2><span class="small muted">${all.length} personage${all.length===1?"m":"ns"} · atualiza ao vivo</span>
-      <span class="spacer"></span>${S.canEdit&&!S.nuvem?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
-    <div class="cards">${cards}</div>
-    ${S.dono ? mestresHTML() : ""}</section>
-    <section class="panel"><div class="panel-h"><h2>Rolagens da mesa</h2></div><div class="log" id="mlog"></div>
-      <div class="hint">As rolagens aparecem aqui enquanto os jogadores estão com a página aberta.</div></section></div>`;
-}
 /* Mestres da mesa: só o dono vê. Lista quem já entrou no site, com uma caixa "Mestre" para cada um. */
 function mestresHTML(){
   if (!S.pessoas){ carregarMestres(); return `<section class="panel"><h2>Mestres da mesa</h2><p class="small muted">Carregando quem já entrou…</p></section>`; }
@@ -1291,13 +1398,387 @@ async function carregarMestres(){
   S._carregandoMestres = false;
   if (S.role==="mestre") render();
 }
+/* ============================== CAMPANHA E INICIATIVA (MESTRE) ==============================
+   Um documento só dos mestres (mestre/campanha): os jogadores não leem as anotações.
+   { ativa: id do livro, camps: { [id]: { titulo, atual:{titulo,pagina}, sessao, notas:[{id,sessao,em,sec:{titulo,pagina},tag,texto}] } },
+     ini: { lista:[{id,nome,val,tipo:"pj"|"npc",ref,pv,pvMax}], vez:id, rodada } }
+   Capítulos e texto vêm da biblioteca local (compendio.json) de quem está olhando. */
+const CAMP_DOC = "mestre/campanha";
+const campVazia = () => ({ ativa:"", camps:{}, ini:{ lista:[], vez:"", rodada:1 } });
+let campUnsub = null, campTimer = null;
+function startCampanha(){
+  if (campUnsub || S.camp) return;
+  if (!S.db){ try{ S.camp = { ...campVazia(), ...JSON.parse(ls.get("gate.campanha")||"{}") }; }catch(e){ S.camp = campVazia(); } return; }
+  campUnsub = S.db.doc(CAMP_DOC).onSnapshot(s=>{
+    if (s.metadata && s.metadata.hasPendingWrites) return;
+    if (S.campDirty) return;                                  // minha alteração ainda não foi gravada
+    S.camp = { ...campVazia(), ...(s.exists ? s.data() : {}) }; S.campErr = false;
+    if (S.role==="mestre" && S.mestreOk) render();
+  }, ()=>{ S.camp = S.camp || campVazia(); S.campErr = true; if (S.role==="mestre") render(); });
+}
+function campSalvar(pronto){
+  S.campDirty = true; clearTimeout(campTimer);
+  campTimer = setTimeout(async ()=>{
+    const dados = JSON.parse(JSON.stringify(S.camp));
+    if (!S.db){ ls.set("gate.campanha", JSON.stringify(dados)); S.campDirty=false; if (pronto) pronto(); return; }
+    try{ await S.db.doc(CAMP_DOC).set(dados); S.campErr=false; if (pronto) pronto(); }
+    catch(e){ S.campErr = true; setStatus("Não consegui salvar a campanha na mesa. As regras novas do Firestore já foram publicadas?", true); }
+    S.campDirty = false;
+  }, 500);
+}
+const campCur = () => S.camp && S.camp.ativa ? (S.camp.camps[S.camp.ativa] ||= { titulo:"", atual:null, notas:[] }) : null;
+const campLivroIdx = () => S.camp && S.camp.ativa ? LOCAL.biblioteca.findIndex(b=>b.id===S.camp.ativa) : -1;
+function campSecIdx(b, ref){
+  if (!b || !ref) return -1;
+  const i = b.secoes.findIndex(s=>s.titulo===ref.titulo && s.pagina===ref.pagina);
+  return i>=0 ? i : b.secoes.findIndex(s=>s.titulo===ref.titulo);
+}
+const dataBR = t => new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+
+/* ============================== TELA DO MESTRE ==============================
+   Tudo fixo na janela: esquerda iniciativa + mesa; centro a história (com a margem de notas em tela larga);
+   direita Bestiário | Ficha (| Notas em tela estreita) + rolagens. Cada coluna rola sozinha. */
+S.mv = { aba:"ficha", sel:"", secreto:true, sumario:false, q:"", marca:[], filtro:"trecho", notaEd:"", tag:"", addMon:false, largo:true, topo:null };
+const MV_LARGO = 1500;                                    // a partir daqui as notas ficam na margem do texto
+function mvPJs(){
+  const all=[]; for (const p of S.players){ for (const id of (p.order||Object.keys(p.chars||{}))){ const c=p.chars&&p.chars[id]; if(c) all.push({uid:p.uid,c:normalize(JSON.parse(JSON.stringify(c)))}); } }
+  return all;
+}
+function mvCharSel(){ const x = mvPJs().find(({uid,c})=>uid+"|"+c.id===S.mv.sel); return x ? x.c : null; }
+function mvLendo(b){
+  if (!b) return -1;
+  let ref=null; try{ ref = JSON.parse(ls.get("gate.lendo."+S.camp.ativa)||"null"); }catch(e){}
+  let i = campSecIdx(b, ref); if (i<0) i = campSecIdx(b, campCur().atual);
+  return i<0 ? 0 : i;
+}
+function mvIr(i, marca){
+  const b = LOCAL.biblioteca[campLivroIdx()], s = b && b.secoes[i]; if (!s) return;
+  ls.set("gate.lendo."+S.camp.ativa, JSON.stringify({ titulo:s.titulo, pagina:s.pagina }));
+  S.mv.marca = marca || []; S.mv.q = ""; S.mv.sumario = false; S.mv.notaEd = ""; S.mv.topo = ["mvLeitor","mvMargem"];
+  render();
+}
+function mvTrilha(b, si){
+  const t=[]; let nv=b.secoes[si].nivel;
+  for (let i=si-1; i>=0 && nv>1; i--){ const p=b.secoes[i]; if (p.nivel<nv){ t.unshift(p.titulo); nv=p.nivel; } }
+  return t;
+}
+function mvSecAtual(){
+  const C=campCur(), b=LOCAL.biblioteca[campLivroIdx()];
+  if (b){ const s=b.secoes[mvLendo(b)]; if (s) return { titulo:s.titulo, pagina:s.pagina }; }
+  return C && C.atual ? { ...C.atual } : null;
+}
+const campSessao = C => C.sessao || Math.max(1, ...(C.notas||[]).map(n=>n.sessao||0));
+const notaDoTrecho = (n, sec) => !!sec && (n.sec ? n.sec.titulo===sec.titulo && (n.sec.pagina==null || n.sec.pagina===sec.pagina) : n.onde===sec.titulo);
+
+function masterHTML(){
+  startCampanha();
+  S.mv.largo = innerWidth >= MV_LARGO;
+  if (S.mv.largo && S.mv.aba==="notas") S.mv.aba = "ficha";
+  const all = mvPJs(), C = campCur(), bi = campLivroIdx(), b = LOCAL.biblioteca[bi];
+  const si = C && b ? mvLendo(b) : -1, s = si>=0 ? b.secoes[si] : null;
+  const trilha = C ? `<span class="mt-trilha" title="${esc([C.titulo, ...(s?[...mvTrilha(b,si), s.titulo]:[])].join(" › "))}">${esc(C.titulo)}${s?` › ${mvTrilha(b,si).map(esc).join(" › ")}${mvTrilha(b,si).length?" › ":""}<b>${esc(s.titulo)}</b>`:""}</span>` : "";
+  const I = S.camp && S.camp.ini;
+  const combate = I && I.vez ? `<span class="mt-rod">Combate · Rodada ${I.rodada||1}</span>` : "";
+  return `<div class="mt">${topbar(trilha+combate)}
+    <div class="mt-grid">
+      <div class="mt-col">${iniciativaHTML(all)}${mesaHTML(all)}</div>
+      <section class="panel mt-hist">${historiaHTML(C,b,bi,si)}</section>
+      <div class="mt-col">${direitaHTML(all)}${rolagensHTML()}</div>
+    </div></div>`;
+}
+
+function campEscolherHTML(){
+  const aventuras = LOCAL.biblioteca.filter(b=>b.tipo==="aventura");
+  const anteriores = Object.entries(S.camp.camps||{});
+  return `<h2 style="font-size:1.4rem">Escolha a campanha</h2>
+    <p class="small muted">A história fica aberta aqui no centro, com as suas notas ao lado. Só os mestres veem.</p>
+    ${anteriores.length ? `<div class="row"><span class="muted">Continuar:</span>${anteriores.map(([id,c])=>`<button data-camp="abrir" data-id="${esc(id)}">${esc(c.titulo||id)}</button>`).join("")}</div>` : ""}
+    ${aventuras.length ? `<div class="row"><select id="campLivro" style="flex:1;max-width:420px" aria-label="Aventura">${aventuras.map(x=>`<option value="${esc(x.id)}">${esc(x.titulo)}</option>`).join("")}</select><button class="btn-pri" data-camp="comecar">Começar campanha</button></div>`
+      : `<div class="notice"><span>Para escolher uma aventura, carregue o seu <b>compendio.json</b> com a biblioteca.</span><div><button class="btn-pri" data-act="compLoad">Carregar compêndio local</button></div></div>`}`;
+}
+
+function historiaHTML(C,b,bi,si){
+  if (!S.camp) return `<div class="mt-pad"><p class="muted">Carregando a campanha…</p></div>`;
+  const aviso = S.campErr ? `<div class="notice" style="margin:12px"><span>A mesa não deixou ler ou gravar a campanha. Publique as regras novas do Firestore (arquivo <b>firestore.rules</b>) no console do Firebase.</span></div>` : "";
+  if (!C) return `${aviso}<div class="mt-pad">${campEscolherHTML()}</div>`;
+  const margem = S.mv.largo ? `<aside class="mt-margem" data-scroll="mvMargem">${notasHTML(C,b,si)}</aside>` : "";
+  if (!b) return `${aviso}<div class="mt-ler-wrap ${margem?"com-margem":""}"><div class="mt-ler"><h1>${esc(C.titulo)}</h1>
+    <div class="notice"><span>Carregue neste navegador o <b>compendio.json</b> com a biblioteca para ler a história aqui.</span><div class="row"><button class="btn-pri" data-act="compLoad">Carregar compêndio local</button><button class="btn-ghost" data-camp="trocar">Trocar aventura</button></div></div></div>${margem}</div>`;
+  const terms = libTerms(S.mv.q);
+  const head = `<div class="mt-h"><button class="btn-ghost small${S.mv.sumario?" on":""}" data-mv="sumario" aria-pressed="${S.mv.sumario}">☰ Sumário</button>
+    <input id="mvQ" type="search" placeholder="Buscar neste livro…" value="${esc(S.mv.q)}" autocomplete="off" aria-label="Buscar no livro">
+    <span class="spacer"></span>
+    <button class="btn-ghost small" data-mv="ir" data-si="${si-1}" ${si<=0?"disabled":""}>← Anterior</button>
+    <button class="btn-ghost small" data-mv="ir" data-si="${si+1}" ${si+1>=b.secoes.length?"disabled":""}>Próxima →</button></div>`;
+  const corpo = terms.length ? mvBuscaHTML(b,bi,terms) : S.mv.sumario ? mvSumarioHTML(b,si,C) : mvTrechoHTML(b,si,C);
+  return `${aviso}${head}<div class="mt-ler-wrap ${margem?"com-margem":""}"><div class="mt-ler lib-txt" data-scroll="mvLeitor">${corpo}</div>${margem}</div>`;
+}
+function mvTrechoHTML(b,si,C){
+  const s = b.secoes[si], ai = campSecIdx(b, C.atual), tr = mvTrilha(b,si);
+  const texto = s.texto ? libParas(s.texto, S.mv.marca) : `<p class="muted">Esta seção é só um título. O conteúdo está nas seguintes.</p>`;
+  const aqui = ai===si ? `<span class="camp-tag">📍 Vocês pararam aqui</span>`
+    : `<button class="btn-pri" data-camp="aqui" data-si="${si}">📍 Paramos aqui</button>${C.atual?`<span class="small muted">Última marcação: “${esc(C.atual.titulo)}” (p. ${C.atual.pagina})</span>`:""}`;
+  return `<h1>${esc(s.titulo)}</h1><div class="mt-sub">${tr.length?esc(tr.join(" › "))+" · ":""}p. ${s.pagina}</div>${texto}
+    <div class="mt-aqui">${aqui}<span class="spacer"></span>${si+1<b.secoes.length?`<button class="btn-ghost small" data-mv="ir" data-si="${si+1}">Próxima: ${esc(b.secoes[si+1].titulo)} →</button>`:""}</div>`;
+}
+function mvSumarioHTML(b,si,C){
+  const ai = campSecIdx(b, C.atual), notas = (C.notas||[]).filter(n=>n.texto && n.texto.trim());
+  const n1 = b.secoes.map((s,i)=>({s,i})).filter(x=>x.s.nivel===1);
+  const capDe = i => { let k=-1; for (const x of n1) if (x.i<=i) k=x.i; return k; };
+  const capAqui = ai>=0 ? capDe(ai) : -1, capLendo = capDe(si);
+  const temNota = s => notas.some(n=>notaDoTrecho(n,s));
+  return `<h1>Sumário</h1><div class="mt-sub">${esc(b.titulo)} · 📍 onde vocês pararam · 📝 tem notas suas</div><div class="mt-sum">${n1.map((x,k)=>{
+    const fim = k+1<n1.length ? n1[k+1].i : b.secoes.length;
+    const filhos = b.secoes.slice(x.i+1, fim).map((s,j)=>({s,i:x.i+1+j})).filter(y=>y.s.nivel<=3);
+    const est = capAqui<0 ? "" : x.i<capAqui ? "feito" : x.i===capAqui ? "agora" : "";
+    const notaCap = b.secoes.slice(x.i, fim).some(temNota);
+    const linha = (s,i,cls) => `<button class="mt-sum-i ${cls}${i===si?" lendo":""}" data-mv="ir" data-si="${i}"><span>${esc(s.titulo)}</span>${i===ai?" 📍":""}${temNota(s)?" 📝":""}<span class="spacer"></span><span class="small muted">p. ${s.pagina}</span></button>`;
+    return `<details class="mt-cap ${est}" ${x.i===capLendo||x.i===capAqui?"open":""}><summary><span class="camp-st" aria-hidden="true">${est==="feito"?"✓":est==="agora"?"▶":"·"}</span>${esc(x.s.titulo)}${notaCap?" 📝":""}<span class="spacer"></span><span class="small muted">p. ${x.s.pagina}</span></summary>
+      ${linha(x.s,x.i,"n1")}${filhos.map(y=>linha(y.s,y.i,"n"+y.s.nivel)).join("")}</details>`; }).join("")}</div>`;
+}
+function mvBuscaHTML(b,bi,terms){
+  const r = libSearch(terms, String(bi), libFrase(S.mv.q)), MAX=80;
+  if (!r.length) return `<h1>Busca</h1><p class="muted">Nada encontrado neste livro.</p>`;
+  return `<h1>Busca</h1><div class="mt-sub">${r.length} ${r.length===1?"trecho":"trechos"} em ${esc(b.titulo)}${r.length>MAX?`, mostrando os ${MAX} mais relevantes`:""}</div>`
+    + r.slice(0,MAX).map(e=>{ const s=b.secoes[e.si];
+      return `<button class="lib-r" data-mv="ir" data-si="${e.si}" data-marca="1"><span class="lib-t">${libMark(s.titulo,terms)}</span><span class="lib-b">p. ${s.pagina}</span>${s.texto?`<span class="lib-s">${libSnippet(s.texto,terms)}</span>`:""}</button>`; }).join("");
+}
+
+const NOTA_TAGS = ["PdM","Pista","Tesouro","Gancho","Resumo"];
+function notasHTML(C,b,si){
+  const s = b && si>=0 ? b.secoes[si] : null;
+  const sec = s ? { titulo:s.titulo, pagina:s.pagina } : (C.atual || null);
+  const sessao = campSessao(C);
+  const ed = S.mv.notaEd ? (C.notas||[]).find(n=>n.id===S.mv.notaEd) : null;
+  const todas = (C.notas||[]).filter(n=>n.texto && n.texto.trim() && n.id!==S.mv.notaEd);
+  const grupos = { trecho: todas.filter(n=>notaDoTrecho(n,sec)), sessao: todas.filter(n=>n.sessao===sessao), tudo: todas };
+  const lista = [...(grupos[S.mv.filtro]||grupos.trecho)].sort((a,z)=>(z.em||0)-(a.em||0));
+  const onde = ed ? (ed.sec || (ed.onde?{titulo:ed.onde}:null)) : sec;
+  const tagAtual = ed ? (ed.tag||"") : S.mv.tag;
+  return `<div class="mt-notas">
+    <div class="row"><h2>📝 Notas</h2><span class="spacer"></span><span class="small muted">Sessão ${sessao}</span><button class="btn-ghost small" data-mv="novaSessao" title="Começar a sessão ${sessao+1}">Nova sessão</button></div>
+    <div class="nt-onde">${ed?"Editando nota de":"Anotando em"} <b>📍 ${esc(onde?onde.titulo:"campanha")}</b>${onde&&onde.pagina!=null?` <span class="muted">p. ${onde.pagina}</span>`:""}${ed?` <span class="muted">· sessão ${ed.sessao}</span>`:` <span class="muted">· sessão ${sessao}</span>`}</div>
+    <textarea id="mvNota" placeholder="Escreva aqui… salva sozinho.">${esc(ed?ed.texto:"")}</textarea>
+    <div class="row small"><span class="muted" id="mvNotaSt">${ed?"✓ salvo":""}</span><span class="spacer"></span>${NOTA_TAGS.map(t=>`<button class="tag${tagAtual===t?" on":""}" data-mv="tag" data-v="${t}" aria-pressed="${tagAtual===t}">${t}</button>`).join("")}</div>
+    ${ed?`<div class="row"><button class="btn-ghost small" data-mv="novaNota">+ Nova nota</button><span class="spacer"></span><button class="btn-ghost small" data-mv="apagarNota" data-id="${esc(ed.id)}">Apagar esta nota</button></div>`:""}
+    <div class="seg">${[["trecho","Este trecho"],["sessao","Esta sessão"],["tudo","Campanha toda"]].map(([k,n])=>`<button class="${S.mv.filtro===k?"on":""}" data-mv="filtro" data-v="${k}">${n} (${grupos[k].length})</button>`).join("")}</div>
+    ${lista.length ? lista.map(n=>`<div class="nt-i"><div class="nt-h">${n.tag?`<span class="tag on">${esc(n.tag)}</span>`:""}<span class="muted">Sessão ${n.sessao||"?"}${n.em?" · "+dataBR(n.em):""}</span><span class="spacer"></span><button class="btn-ghost small" data-mv="editarNota" data-id="${esc(n.id)}">editar</button></div>
+      ${S.mv.filtro!=="trecho"&&(n.sec||n.onde)?`<div class="small muted">📍 ${esc(n.sec?n.sec.titulo:n.onde)}</div>`:""}<div class="nt-t">${paras(n.texto)}</div></div>`).join("")
+      : `<p class="small muted">${S.mv.filtro==="trecho"?"Nenhuma nota neste trecho ainda.":S.mv.filtro==="sessao"?"Nenhuma nota nesta sessão ainda.":"Nenhuma nota na campanha ainda."}</p>`}
+  </div>`;
+}
+
+function mesaHTML(all){
+  const cards = all.length ? all.map(({uid,c})=>{
+    const ref=uid+"|"+c.id, mx=hpMaxOf(c), hp=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0), pc=Math.round(100*hp/Math.max(1,mx+tmp)), pt=Math.round(100*tmp/Math.max(1,mx+tmp));
+    const pname = (S.profiles[uid]&&S.profiles[uid].name)||"Jogador";
+    return `<button class="card mt-pj${S.mv.sel===ref&&S.mv.aba==="ficha"?" sel":""}" data-mv="pj" data-ref="${esc(ref)}">
+      <div class="row"><strong>${esc(charName(c))}</strong><span class="spacer"></span><span class="small muted">${esc(pname)}</span></div>
+      <span class="small muted">${esc(classLine(c))}</span>
+      <div class="hpbar ${hp<=mx/4?"low":""}" aria-hidden="true"><i style="width:${pc}%"></i><i class="t" style="width:${pt}%"></i></div>
+      <div class="kv small"><span>PV<b class="num">${hp}/${mx}${tmp?" +"+tmp:""}</b></span><span>CA<b class="num">${num(c.ac,10)}</b></span><span>Perc.<b class="num">${10+skillB(c,"percepcao")}</b></span>${castTypeOf(c)!=="none"?`<span>CD<b class="num">${8+prof(c)+mod(c.ab[castAbOf(c)])}</b></span>`:""}</div>
+      ${c.cond.length||num(c.exh,0)?`<div class="chips">${c.cond.map(n=>`<span class="chip on">${esc(n)}</span>`).join("")}${num(c.exh,0)?`<span class="chip on">Exaustão ${num(c.exh,0)}</span>`:""}</div>`:""}
+    </button>`; }).join("") : `<p class="small muted">Nenhum jogador criou ficha ainda. Compartilhe o link e peça para eles entrarem como Jogador.</p>`;
+  return `<section class="panel mt-mesa"><div class="panel-h"><h2>A mesa</h2><span class="small muted">${all.length} personage${all.length===1?"m":"ns"} · ao vivo</span>
+      <span class="spacer"></span>${S.canEdit&&!S.nuvem?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
+    <div class="mt-scroll mt-cards" data-scroll="mvMesa">${cards}${S.dono?`<details class="mt-mestres"><summary class="small">Mestres da mesa</summary>${mestresHTML()}</details>`:""}</div></section>`;
+}
+
+function direitaHTML(all){
+  const C = campCur();
+  const abas = [["best","Bestiário"],["ficha","Ficha"], ...(!S.mv.largo && C ? [["notas","Notas"]] : [])];
+  let corpo;
+  if (S.mv.aba==="best") corpo = `<div class="notice"><b>Bestiário</b><span>Em construção. O próximo passo é ler as fichas de monstros dos seus livros e permitir cadastrar monstros à mão.</span><span class="muted">Enquanto isso, adicione monstros pelo botão <b>+ Monstro</b> da Iniciativa.</span></div>`;
+  else if (S.mv.aba==="notas" && C){ const b = LOCAL.biblioteca[campLivroIdx()]; corpo = notasHTML(C, b, b ? mvLendo(b) : -1); }
+  else corpo = fichaMestreHTML(all);
+  return `<section class="panel mt-dir"><div class="mt-abas" role="tablist">${abas.map(([k,n])=>`<button class="${S.mv.aba===k?"on":""}" role="tab" aria-selected="${S.mv.aba===k}" data-mv="aba" data-v="${k}">${n}</button>`).join("")}</div>
+    <div class="mt-scroll" data-scroll="mvDir">${corpo}</div></section>`;
+}
+
+function fichaMestreHTML(all){
+  if (!all.length) return `<p class="small muted">Quando os jogadores criarem fichas, elas aparecem aqui.</p>`;
+  const x = all.find(({uid,c})=>uid+"|"+c.id===S.mv.sel) || all[0]; const {uid,c} = x; S.mv.sel = uid+"|"+c.id;
+  const D=derive(c), L=lvl(c), mx=hpMaxOf(c), hp=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0);
+  const pname=(S.profiles[uid]&&S.profiles[uid].name)||"Jogador";
+  const R = (label, expr, txt, d20=true, cls="") => `<button class="rol ${cls}" data-mv="rol" data-e="${esc(expr)}" data-l="${esc(label)}" data-d20="${d20?"1":""}" title="Rolar ${esc(label)}">${esc(txt)}</button>`;
+  const top = [["PV",`${hp}<small>/${mx}${tmp?" +"+tmp:""}</small>`],["CA",esc(D.ac)],["Inic.",R("Iniciativa",`1d20${D.init}`,D.init)],["Desl.",esc(D.speed)],["Perc. passiva",esc(D.pp)],["Prof.",esc(D.prof)]];
+  const pc=Math.round(100*hp/Math.max(1,mx+tmp));
+  const ab = AB.map(([k,n,s])=>`<div class="${saveProf(c,k)?"on":""}"><b>${s}</b><span>${num(c.ab[k],10)}</span>${R("Teste de "+n,"1d20"+D["mod."+k],D["mod."+k])}${R("Salvaguarda de "+n,"1d20"+D["save."+k],D["save."+k],true,saveProf(c,k)?"sv":"")}</div>`).join("");
+  const sk = SK.map(([k,n])=>{ const v=skillLevel(c,k); return `<span class="${v?"on":""}"><i>${v===2?"◆":v===1?"●":""}</i>${n}${R(n,"1d20"+D["sk."+k],D["sk."+k])}</span>`; }).join("");
+  const atk = c.attacks.map(a=>{ const m=mod(c.ab[a.ab])+num(a.bonus,0), dado=(atkDice(c,a)||"1").trim();
+    return `<div class="fc-at"><span>${esc(a.name)}</span>${R("Ataque: "+a.name,"1d20"+D["atk."+a.id],D["atk."+a.id])}${R("Dano: "+a.name,dado+(m?sg(m):""),D["dmg."+a.id],false)}${a.type?`<span class="small muted">${esc(a.type)}</span>`:""}</div>`; }).join("");
+  const t = castTypeOf(c);
+  let mag = "";
+  if (t!=="none"){
+    const slots = t==="pact" ? `Pacto: ${PACT_N[L-1]-num(c.pactUsed,0)}/${PACT_N[L-1]} (${PACT_L[L-1]}º círculo)`
+      : slotsOf(c).map((n,i)=>n?`${i+1}º ${n-num(c.slotsUsed[i],0)}/${n}`:"").filter(Boolean).join(" · ");
+    const byLv={}; for (const s of c.spells) (byLv[num(s.lvl,0)] ||= []).push(s.name);
+    mag = `<h4>Magia</h4><div class="fc-rs"><span>CD de resistência</span><b class="num">${esc(D.dc)}</b><span>Ataque mágico</span>${R("Ataque mágico","1d20"+D.satk,D.satk)}</div>
+      ${slots?`<div class="small" style="margin-top:4px">Espaços: ${esc(slots)}</div>`:""}
+      ${Object.keys(byLv).sort((a,b)=>a-b).map(lv=>`<div class="small"><span class="muted">${lv==="0"?"Truques":lv+"º"}:</span> ${byLv[lv].map(esc).join(", ")}</div>`).join("")}`;
+  }
+  const res = resources(c).map(r=> r.max ? `<span>${esc(r.name)}</span><b class="num">${r.max-clamp(num(c.resUsed[r.key],0),0,r.max)}/${r.max}</b>` : `<span>${esc(r.name)}</span><span class="small">${esc(r.note)}</span>`)
+    .concat(c.custRes.map(r=>{ const mx2=clamp(num(r.max,1),1,20); return `<span>${esc(r.name)}</span><b class="num">${mx2-clamp(num(r.used,0),0,mx2)}/${mx2}</b>`; }))
+    .concat([`<span>Dados de vida</span><b class="num">${esc(D.hd)}</b>`]).join("");
+  const inv = c.inv.map(i=>`${esc(i.name)}${num(i.qty,1)>1?` ×${num(i.qty,1)}`:""}`).join(", ");
+  const feats = (c.feats||[]).map(f=>esc(f.name)).join(", ");
+  return `<div class="fc">
+    <div class="row"><h3>${esc(charName(c))}</h3><span class="spacer"></span><span class="small muted">jogador: ${esc(pname)}</span></div>
+    <div class="small muted">${esc(classLine(c))}</div>
+    <div class="fc-top">${top.map(([k,v])=>`<div><b>${k}</b><span class="num">${v}</span></div>`).join("")}</div>
+    <div class="hpbar ${hp<=mx/4?"low":""}" aria-hidden="true"><i style="width:${pc}%"></i></div>
+    ${c.cond.length||num(c.exh,0)?`<div class="chips">${c.cond.map(n=>`<span class="chip on">${esc(n)}</span>`).join("")}${num(c.exh,0)?`<span class="chip on">Exaustão ${num(c.exh,0)}</span>`:""}</div>`:""}
+    <h4>Atributos <span class="small muted">· teste / salvaguarda</span></h4><div class="fc-ab">${ab}</div>
+    <h4>Perícias</h4><div class="fc-sk">${sk}</div>
+    ${atk?`<h4>Ataques</h4>${atk}`:""}
+    ${mag}
+    <h4>Recursos</h4><div class="fc-rs">${res}</div>
+    ${feats?`<h4>Talentos</h4><p class="small">${feats}</p>`:""}
+    ${inv?`<h4>Inventário</h4><p class="small">${inv}</p>`:""}
+    ${c.features?`<h4>Características</h4><div class="small fc-txt">${paras(c.features)}</div>`:""}
+    <div class="fc-pe"><span class="small muted">${S.mv.secreto?"🔒 Rolagens secretas: só você vê":"Rolagens visíveis para a mesa"} (mude em Rolagens)</span><span class="spacer"></span><button class="btn-ghost small" data-act="viewChar" data-uid="${esc(uid)}" data-id="${esc(c.id)}">Ficha inteira</button></div>
+  </div>`;
+}
+
+function rolagensHTML(){
+  return `<section class="panel mt-rol"><div class="panel-h"><h2>Rolagens</h2><span class="small muted">ao vivo</span><span class="spacer"></span>
+      <label class="row small" title="Rolagens secretas aparecem só para você"><input type="checkbox" data-mv-secreto ${S.mv.secreto?"checked":""}> 🔒 secreta</label></div>
+    <div class="mt-dados">${[4,6,8,10,12,20,100].map(f=>`<button data-act="die" data-f="${f}">d${f}</button>`).join("")}</div>
+    <form class="row" id="exprForm"><input id="expr" placeholder="ex.: 2d6+3" style="flex:1;min-width:0" autocomplete="off" aria-label="Expressão de dados"><button class="btn-pri">Rolar</button></form>
+    <div class="log mt-scroll" id="mlog"></div></section>`;
+}
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-mv]"); if (!b || S.role!=="mestre" || b.disabled) return;
+  const a = b.dataset.mv, C = campCur();
+  switch(a){
+    case "aba": S.mv.aba = b.dataset.v; S.mv.topo = ["mvDir"]; break;
+    case "pj": S.mv.sel = b.dataset.ref; S.mv.aba = "ficha"; S.mv.topo = ["mvDir"]; break;
+    case "sumario": S.mv.sumario = !S.mv.sumario; S.mv.q = ""; S.mv.topo = ["mvLeitor"]; break;
+    case "ir": mvIr(num(b.dataset.si,-1), b.dataset.marca ? libTerms(S.mv.q) : []); return;
+    case "rol": { const c = mvCharSel(); roll(b.dataset.l, b.dataset.e, { d20:!!b.dataset.d20, char:c, secret:S.mv.secreto }); return; }
+    case "filtro": S.mv.filtro = b.dataset.v; break;
+    case "tag": { const v=b.dataset.v, n = C && S.mv.notaEd && (C.notas||[]).find(x=>x.id===S.mv.notaEd);
+      if (n){ n.tag = n.tag===v ? "" : v; campSalvar(); } else S.mv.tag = S.mv.tag===v ? "" : v; break; }
+    case "novaNota": if (C){ C.notas = (C.notas||[]).filter(n=>n.id!==S.mv.notaEd || (n.texto||"").trim()); campSalvar(); }
+      S.mv.notaEd = ""; S.mv.tag = ""; render(); $("#mvNota")?.focus(); return;
+    case "editarNota": S.mv.notaEd = b.dataset.id; render(); $("#mvNota")?.focus(); return;
+    case "apagarNota":
+      if (b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent="Confirmar?"; setTimeout(()=>{ if(b.isConnected){ b.dataset.confirm=""; b.textContent="Apagar esta nota"; } },4000); return; }
+      if (C){ C.notas = (C.notas||[]).filter(n=>n.id!==b.dataset.id); campSalvar(); } S.mv.notaEd = ""; break;
+    case "novaSessao":
+      if (!C) return;
+      if (b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent=`Começar a sessão ${campSessao(C)+1}?`; setTimeout(()=>{ if(b.isConnected){ b.dataset.confirm=""; b.textContent="Nova sessão"; } },4000); return; }
+      C.sessao = campSessao(C)+1; S.mv.notaEd = ""; campSalvar(); setStatus(`Sessão ${C.sessao} começou. As notas novas ficam nela.`); break;
+    case "addMon": S.mv.addMon = !S.mv.addMon; render(); if (S.mv.addMon) $("#iniNome")?.focus(); return;
+    default: return;
+  }
+  render();
+});
+let mvBuscaTimer = 0, mvNotaTimer = 0;
+document.addEventListener("input", e=>{
+  if (S.role!=="mestre") return;
+  const el = e.target;
+  if (el.id==="mvQ"){ S.mv.q = el.value; clearTimeout(mvBuscaTimer); mvBuscaTimer = setTimeout(()=>{ S.mv.topo=["mvLeitor"]; render(); }, 250); return; }
+  if (el.id==="mvNota"){
+    const C = campCur(); if (!C) return; const t = el.value;
+    let n = S.mv.notaEd && (C.notas||[]).find(x=>x.id===S.mv.notaEd);
+    if (!n){ if (!t.trim()) return;
+      n = { id:rid(), em:Date.now(), sessao:campSessao(C), sec:mvSecAtual(), tag:S.mv.tag||"", texto:"" };
+      (C.notas ||= []).push(n); S.mv.notaEd = n.id; S.mv.tag = ""; }
+    n.texto = t.slice(0,20000);
+    const st = $("#mvNotaSt"); if (st) st.textContent = "salvando…";
+    campSalvar(()=>{ const s2=$("#mvNotaSt"); if (s2) s2.textContent = "✓ salvo"; });
+  }
+});
+document.addEventListener("change", e=>{ if (e.target.matches && e.target.matches("[data-mv-secreto]")){ S.mv.secreto = e.target.checked; render(); } });
+let mvResizeTimer = 0;
+window.addEventListener("resize", ()=>{ clearTimeout(mvResizeTimer); mvResizeTimer = setTimeout(()=>{ if (S.role==="mestre" && S.mestreOk && (innerWidth>=MV_LARGO)!==S.mv.largo) render(); }, 150); });
+
+const iniOrdem = () => [...S.camp.ini.lista].sort((a,b)=>(b.val??-99)-(a.val??-99) || a.nome.localeCompare(b.nome,"pt"));
+function iniciativaHTML(all){
+  if (!S.camp) return `<section class="panel mt-ini"><h2>Iniciativa</h2><p class="small muted">Carregando…</p></section>`;
+  const I = S.camp.ini, ord = iniOrdem();
+  const pjAtual = id => { const x = all.find(({uid,c})=>uid+"|"+c.id===id); return x && x.c; };
+  const linhas = ord.map(x=>{
+    const pj = x.tipo==="pj" ? pjAtual(x.ref) : null, vez = x.id===I.vez;
+    const pv = pj ? `<span class="small num" title="PV da ficha">${clamp(num(pj.hpCur,0),0,hpMaxOf(pj))}/${hpMaxOf(pj)}</span>`
+      : x.tipo==="npc" ? `<input type="number" class="num" value="${x.pv??""}" data-ini="pv" data-id="${esc(x.id)}" placeholder="PV" aria-label="PV de ${esc(x.nome)}">` : "";
+    return `<div class="ini-l${vez?" vez":""}${x.tipo==="npc"&&x.pv!==""&&x.pv!=null&&num(x.pv,1)<=0?" caido":""}">
+      <span class="ini-m" aria-hidden="true">${vez?"▶":""}</span>
+      <input type="number" class="num" value="${x.val??""}" data-ini="val" data-id="${esc(x.id)}" placeholder="—" aria-label="Iniciativa de ${esc(x.nome)}">
+      <span class="ini-n">${esc(x.nome)}${x.tipo==="pj"?` <span class="small muted">PJ</span>`:""}</span>${pv}
+      <button class="btn-ghost small" data-camp="iniTirar" data-id="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} do combate">×</button></div>`; }).join("");
+  return `<section class="panel mt-ini"><div class="panel-h"><h2>Iniciativa</h2>${ord.length?`<span class="small muted">Rodada ${I.rodada||1}</span>`:""}<span class="spacer"></span>
+      <button class="btn-ghost small" data-camp="iniPjs" title="Traz os personagens da mesa com a última rolagem de Iniciativa de cada um">+ PJs</button>
+      <button class="btn-ghost small${S.mv.addMon?" on":""}" data-mv="addMon" aria-expanded="${S.mv.addMon}">+ Monstro</button></div>
+    ${S.mv.addMon?`<form id="iniForm" class="ini-add"><input id="iniNome" placeholder="Monstro ou PdM (ex.: Goblin)" autocomplete="off" aria-label="Nome">
+      <label>Bônus<input id="iniBonus" type="number" placeholder="+0"></label><label>PV<input id="iniPv" type="number" placeholder="—"></label>
+      <label>Qtd.<input id="iniQtd" type="number" min="1" max="20" value="1"></label><button class="btn-pri">Adicionar</button></form>
+      <div class="hint">Rolado aqui, em segredo: d20 + bônus.</div>`:""}
+    ${ord.length ? `<div class="ini mt-scroll" data-scroll="mvIni">${linhas}</div>
+      <div class="row"><button class="btn-pri" style="flex:1" data-camp="iniProx">${I.vez?"Próximo turno":"Começar combate"}</button><button class="btn-ghost small" data-camp="iniFim">Encerrar</button></div>`
+      : `<p class="small muted">Nenhum combate. Use <b>+ PJs</b> e <b>+ Monstro</b>.</p>`}
+  </section>`;
+}
+function iniTrazerPjs(){
+  const L = S.camp.ini.lista;
+  for (const p of S.players) for (const id of (p.order||Object.keys(p.chars||{}))){
+    const c = p.chars && p.chars[id]; if (!c) continue;
+    const ref = p.uid+"|"+id, r = S.log.find(e=>e.label==="Iniciativa" && e.who===c.name);
+    const x = L.find(y=>y.ref===ref);
+    if (x){ x.nome = charName(c); if (r) x.val = r.total; }
+    else L.push({ id:rid(), tipo:"pj", ref, nome:charName(c), val: r ? r.total : null });
+  }
+}
+function iniProximo(){
+  const I = S.camp.ini, ord = iniOrdem(); if (!ord.length) return;
+  const k = ord.findIndex(x=>x.id===I.vez);
+  if (k<0){ I.vez = ord[0].id; I.rodada = I.rodada||1; return; }
+  if (k+1>=ord.length){ I.vez = ord[0].id; I.rodada = (I.rodada||1)+1; } else I.vez = ord[k+1].id;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-camp]"); if (!b || S.role!=="mestre" || !S.camp) return;
+  const a = b.dataset.camp, C = campCur(), I = S.camp.ini;
+  if (a==="comecar"){ const sel=$("#campLivro"); if(!sel||!sel.value) return; const bk=LOCAL.biblioteca.find(x=>x.id===sel.value);
+    S.camp.ativa = sel.value; S.camp.camps[sel.value] ||= { titulo: bk?bk.titulo:sel.value, atual:null, notas:[] }; }
+  else if (a==="abrir"){ S.camp.ativa = b.dataset.id; }
+  else if (a==="trocar"){ S.camp.ativa = ""; }
+  else if (a==="aqui" && C){ const bk=LOCAL.biblioteca[campLivroIdx()], s=bk&&bk.secoes[num(b.dataset.si,-1)]; if(!s) return;
+    C.atual = { titulo:s.titulo, pagina:s.pagina }; setStatus(`Marcado: paramos em “${s.titulo}”.`);
+    if (S.info && S.info.kind==="libsec") refreshInfo(); }
+  else if (a==="iniPjs"){ iniTrazerPjs(); }
+  else if (a==="iniProx"){ iniProximo(); }
+  else if (a==="iniTirar"){ if (I.vez===b.dataset.id) iniProximo(); I.lista = I.lista.filter(x=>x.id!==b.dataset.id); if (!I.lista.length){ I.vez=""; I.rodada=1; } }
+  else if (a==="iniFim"){ S.camp.ini = { lista:[], vez:"", rodada:1 }; }
+  else return;
+  campSalvar(); render();
+});
+document.addEventListener("change", e=>{
+  const el = e.target; if (!el.dataset.ini || S.role!=="mestre" || !S.camp) return;
+  const x = S.camp.ini.lista.find(y=>y.id===el.dataset.id); if (!x) return;
+  const v = el.value==="" ? null : num(el.value,0);
+  if (el.dataset.ini==="val") x.val = v; else x.pv = v;
+  campSalvar(); render();
+});
+document.addEventListener("submit", e=>{
+  if (e.target.id!=="iniForm" || S.role!=="mestre" || !S.camp) return; e.preventDefault();
+  const nome = $("#iniNome").value.trim(); if (!nome){ $("#iniNome").focus(); return; }
+  const bonus = num($("#iniBonus").value,0), pv = $("#iniPv").value==="" ? null : num($("#iniPv").value,0), qtd = clamp(Math.round(num($("#iniQtd").value,1)),1,20);
+  for (let k=1; k<=qtd; k++){
+    const val = 1 + Math.floor(Math.random()*20) + bonus;
+    S.camp.ini.lista.push({ id:rid(), tipo:"npc", nome: qtd>1 ? `${nome} ${k}` : nome, val, pv, pvMax:pv });
+  }
+  campSalvar(); render(); $("#iniNome")?.focus();
+});
+
 function renderMasterLog(){
   const el=$("#mlog"); if(!el) return; el.replaceChildren();
   if(!S.log.length){ const p=document.createElement("div"); p.className="small muted"; p.textContent="Nenhuma rolagem ainda."; el.append(p); return; }
   for (const e of S.log){ const row=document.createElement("div"); row.className="lg";
-    const a=document.createElement("div"); const b=document.createElement("b"); b.textContent=e.who; a.append(b, document.createTextNode(" · "+e.label));
+    const a=document.createElement("div"); const b=document.createElement("b"); b.textContent=(e.secret?"🔒 ":"")+e.who; a.append(b, document.createTextNode(" · "+e.label));
     const t=document.createElement("div"); t.className="t"+(e.crit?" crit":e.fumble?" fumble":""); t.textContent=e.total;
-    const dd=document.createElement("div"); dd.className="d"; dd.textContent=e.detail; row.append(a,t,dd); el.append(row); }
+    const dd=document.createElement("div"); dd.className="d"; dd.textContent=e.detail+(e.secret?" · só você viu":""); row.append(a,t,dd); el.append(row); }
 }
 const _renderLog = renderLog;
 renderLog = function(){ _renderLog(); renderMasterLog(); };
@@ -1443,9 +1924,11 @@ function infoHTMLInner(kind, id){
     const terms = libTerms(LIB.q);
     title = s.titulo; sub = [b.titulo, ...trilha].join(" › ") + ` · p. ${s.pagina}`;
     const nav = (j,txt) => b.secoes[j] ? `<button data-act="info" data-k="libsec" data-id="${bi}|${j}" title="${esc(b.secoes[j].titulo)}">${txt}</button>` : "";
-    const ps = s.texto ? s.texto.split(/\n\n+/).filter(Boolean).map(p=>`<p>${terms.length?libMark(p,terms):esc(p)}</p>`).join("") : `<p class="muted">Esta seção é só um título. O conteúdo está nas seguintes.</p>`;
-    body = `<div class="row"><button data-act="info" data-k="biblioteca" data-id="-">← ${LIB.q.trim()?"Resultados":"Biblioteca"}</button><span class="spacer"></span>${nav(si-1,"← Anterior")}${nav(si+1,"Próxima →")}</div>
-      <div class="txt">${ps}</div>
+    const ps = s.texto ? libParas(s.texto, terms) : `<p class="muted">Esta seção é só um título. O conteúdo está nas seguintes.</p>`;
+    const C = S.role==="mestre" && S.camp && S.camp.ativa===b.id ? campCur() : null;
+    const aqui = !C ? "" : campSecIdx(b, C.atual)===si ? `<span class="small camp-tag">Vocês pararam aqui</span>` : `<button data-camp="aqui" data-si="${si}">Paramos aqui</button>`;
+    body = `<div class="row"><button data-act="info" data-k="biblioteca" data-id="-">← ${LIB.q.trim()?"Resultados":"Biblioteca"}</button>${aqui}<span class="spacer"></span>${nav(si-1,"← Anterior")}${nav(si+1,"Próxima →")}</div>
+      <div class="txt lib-txt">${ps}</div>
       <div class="row"><span class="spacer"></span>${nav(si+1,"Próxima →")}</div>`;
   } else return null;
   return `<div class="info-card"><div class="row"><div style="flex:1;min-width:0"><h1>${esc(title)}</h1><div class="small muted">${esc(sub)}</div></div><button data-act="closeInfo" class="btn-pri">Fechar</button></div>${body}</div>`;
@@ -1490,8 +1973,20 @@ function libMark(s, terms){
   for (const [a,z] of marks){ if (a<p) continue; out += esc(s.slice(p,a))+"<mark>"+esc(s.slice(a,z))+"</mark>"; p=z; }
   return out + esc(s.slice(p));
 }
+// Parágrafos de uma seção. "▌" marca caixa lateral (vizinhas viram um quadro só); "▌# " é o título da caixa.
+function libParas(texto, terms){
+  const fmt = p => terms.length ? libMark(p,terms) : esc(p);
+  let out = "", caixa = [];
+  const fechar = () => { if (caixa.length){ out += `<aside class="lib-caixa">${caixa.join("")}</aside>`; caixa = []; } };
+  for (const p of String(texto).split(/\n\n+/).filter(Boolean)){
+    if (p.startsWith("▌")){ const q = p.slice(1);
+      if (q.startsWith("# ")){ fechar(); caixa.push(`<h4>${fmt(q.slice(2))}</h4>`); } else caixa.push(`<p>${fmt(q)}</p>`); }
+    else { fechar(); out += p.startsWith("• ") ? `<p class="lib-item">${fmt(p.slice(2))}</p>` : `<p>${fmt(p)}</p>`; }
+  }
+  fechar(); return out;
+}
 function libSnippet(txt, terms){
-  txt = String(txt||"").normalize("NFC").replace(/\s+/g," "); const f = fold(txt); let i = -1;
+  txt = String(txt||"").normalize("NFC").replace(/▌(# )?/g,"").replace(/\s+/g," "); const f = fold(txt); let i = -1;
   for (const w of terms){ i = f.indexOf(w); if (i>=0) break; }
   const a = Math.max(0, i-90), z = Math.min(txt.length, Math.max(i,0)+170);
   return (a>0?"…":"") + libMark(txt.slice(a,z), terms) + (z<txt.length?"…":"");
@@ -1613,7 +2108,7 @@ app.addEventListener("submit",async e=>{
   if (f.id==="pwIn"){ const msg=$("#pwMsg"); const h=await hashPw(S.pwCfg.salt,$("#pw").value);
     if (h===S.pwCfg.hash){ S.mestreOk=true; ss.set("grimorio.mestre","1"); startMaster(); render(); } else { msg.textContent="Senha incorreta."; } }
 });
-document.addEventListener("submit",e=>{ if(e.target.id==="exprForm"){ e.preventDefault(); const v=$("#expr").value.trim(); if(v) roll("Rolagem livre", v, {d20:/^1?d20/i.test(v), char: S.role==="mestre"?null:undefined}); } });
+document.addEventListener("submit",e=>{ if(e.target.id==="exprForm"){ e.preventDefault(); const v=$("#expr").value.trim(); if(v) roll("Rolagem livre", v, {d20:/^1?d20/i.test(v), char: S.role==="mestre"?null:undefined, secret: S.role==="mestre" && S.mv.secreto}); $("#expr").value=""; } });
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b) return;
   const act=b.dataset.act, c=cur(), ds=b.dataset;
@@ -1640,7 +2135,7 @@ document.addEventListener("click",e=>{
     case "switchRole": S.role=null; ss.del("grimorio.role"); render(); return;
     case "tray": S.tray=!S.tray; renderTray(); if(S.tray) $("#expr")?.focus(); return;
     case "adv": S.adv=ds.v; renderTray(); return;
-    case "die": roll(ds.f==="2"?"Moeda (1 cara · 2 coroa)":"d"+ds.f, "1d"+ds.f, {d20:ds.f==="20", char: asMaster?null:undefined}); return;
+    case "die": roll(ds.f==="2"?"Moeda (1 cara · 2 coroa)":"d"+ds.f, "1d"+ds.f, {d20:ds.f==="20", char: asMaster?null:undefined, secret: asMaster && S.mv.secreto}); return;
     case "closeView": $("#ov").hidden=true; $("#ov").replaceChildren(); S.masterView=null; return;
     case "viewChar": openMasterView(ds.uid, ds.id); return;
     case "resetPw": S.pwCfg=null; S.mestreOk=false; ss.del("grimorio.mestre"); render(); return;
