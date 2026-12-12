@@ -1717,15 +1717,52 @@ function bestAIniciativa(m, q){
   }
 }
 
+/* Plurais de uma palavra já dobrada (sem acento, minúscula). Os livros misturam português e
+   inglês, então entram as regras dos dois; sobrar uma forma que não existe não atrapalha. */
+function pluraisPalavra(w){
+  const out = new Set([w]);
+  if (w.length<2 || /\d/.test(w)) return [...out];
+  if (w.endsWith("ao")){ const r=w.slice(0,-2); out.add(r+"oes"); out.add(r+"aes"); out.add(r+"aos"); }   // dragão, capitão, irmão
+  else if (/[aeiou]$/.test(w)) out.add(w+"s");                                                               // zumbi, gigante
+  else if (/[rz]$/.test(w)){ out.add(w+"es"); out.add(w+"s"); }                                              // superior, hunter
+  else if (w.endsWith("m")){ out.add(w.slice(0,-1)+"ns"); out.add(w+"s"); }                                  // homem
+  else if (/[aeou]l$/.test(w)){ out.add(w.slice(0,-1)+"is"); out.add(w+"s"); }                               // animal, elemental
+  else if (w.endsWith("il")){ out.add(w.slice(0,-2)+"is"); out.add(w.slice(0,-2)+"eis"); out.add(w+"s"); }  // fuzil, réptil
+  else if (/(s|x|ch|sh)$/.test(w)) out.add(w+"es");                                                          // inglês, witch
+  else if (/[^aeiou]y$/.test(w)) out.add(w.slice(0,-1)+"ies");                                               // fairy
+  else out.add(w+"s");
+  if (w.endsWith("man")) out.add(w.slice(0,-3)+"men");                                                       // swordsman
+  if (/[^f]f$/.test(w)) out.add(w.slice(0,-1)+"ves");                                                        // wolf
+  if (w.endsWith("fe")) out.add(w.slice(0,-2)+"ves");                                                        // knife
+  if (/[^aeiou]o$/.test(w)) out.add(w+"es");                                                                 // hero
+  return [...out];
+}
+/* Padrão de busca de um nome de monstro: cada palavra antes de "de/do/of…" aceita singular ou
+   plural ("Zumbis Superiores", "Sapos Gigantes do Gelo", "Prismari Apprentices"); o resto fica fixo. */
+const LIGA_NOME = new Set(["de","do","da","dos","das","d","of","von","van"]), FIXA_NOME = new Set(["o","a","os","as","the","e","and"]);
+function padraoNome(nome){
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  let cabeca = true;
+  return fold(nome.trim()).split(/(\s+|-)/).map(p=>{
+    if (/^\s+$/.test(p)) return "\\s+";
+    if (p==="-" || !p) return esc(p);
+    if (LIGA_NOME.has(p)) cabeca = false;
+    if (!cabeca || FIXA_NOME.has(p)) return esc(p);
+    const vs = pluraisPalavra(p).sort((a,z)=>z.length-a.length).map(esc);
+    return vs.length>1 ? `(?:${vs.join("|")})` : vs[0];
+  }).join("");
+}
 /* Nomes de monstro no texto da aventura viram links para a ficha (só fora das tags do HTML). */
 function bestLinks(html, livroId){
   let L = BEST.links[livroId];
   if (!L){
     const mons = (LOCAL.bestiario||[]).filter(m=>m.livro===livroId).concat(bestManuais());
-    const mapa = {};
-    for (const m of mons){ const n = m.nome.trim(); if (n.length>=4 && !mapa[fold(n)]) mapa[fold(n)] = m.id; }
-    const nomes = Object.keys(mapa).sort((a,z)=>z.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-    L = BEST.links[livroId] = nomes.length ? { mapa, re: new RegExp(`(?<![\\p{L}\\p{N}])(${nomes.join("|")})(?![\\p{L}\\p{N}])`, "giu") } : { mapa:{}, re:null };
+    const vistos = new Set(), lista = [];
+    for (const m of mons){ const n = m.nome.trim(); if (n.length>=4 && !vistos.has(fold(n))){ vistos.add(fold(n)); lista.push({ n, id:m.id }); } }
+    lista.sort((a,z)=>z.n.length-a.n.length);   // nomes mais longos primeiro: "Ixitxachitl Vampírica" antes de "Ixitxachitl"
+    L = BEST.links[livroId] = lista.length
+      ? { ids: lista.map(x=>x.id), re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${lista.map(x=>`(${padraoNome(x.n)})`).join("|")})(?![\\p{L}\\p{N}])`, "giu") }
+      : { ids:[], re:null };
   }
   if (!L.re) return html;
   // compara sem acento: o texto é dobrado do mesmo jeito, preservando o tamanho de cada letra
@@ -1736,9 +1773,9 @@ function bestLinks(html, livroId){
     if (dobrada.length !== parte.length) return parte;
     let out = "", ult = 0; L.re.lastIndex = 0; let r;
     while ((r = L.re.exec(dobrada))){
-      const id = L.mapa[r[1]]; if (!id) continue;
-      out += parte.slice(ult, r.index) + `<button class="mon-link" data-mv="bestVer" data-id="${esc(id)}" title="Ver a ficha no Bestiário">${parte.slice(r.index, r.index+r[1].length)}</button>`;
-      ult = r.index + r[1].length;
+      const g = r.findIndex((x,k)=>k>0 && x!==undefined), id = g>0 ? L.ids[g-1] : null; if (!id) continue;
+      out += parte.slice(ult, r.index) + `<button class="mon-link" data-mv="bestVer" data-id="${esc(id)}" title="Ver a ficha no Bestiário">${parte.slice(r.index, r.index+r[0].length)}</button>`;
+      ult = r.index + r[0].length;
     }
     return out + parte.slice(ult);
   }).join("");
