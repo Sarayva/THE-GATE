@@ -31,6 +31,10 @@ compendio/
   resumos/*.txt      resumos escritos à mão, um por linha: CHAVE :: texto
 ```
 
+## Opções dos outros livros
+
+`compendio/opcoes.py` tira subclasses, espécies, talentos e magias dos outros livros (Unearthed Arcana, Raças e Talentos, Valda's Spire…). O `app/extras.json` publicado leva só nomes, números e páginas; o texto vai para o `compendio.json` local. O conteúdo de 2014 é adaptado às regras de 2024 (subclasse no nível 3, espécie sem aumento de atributo) e o que já existe no Livro do Jogador 2024 fica de fora. No painel do Mestre, **Livros da mesa** liga e desliga cada livro para os jogadores.
+
 ## Conteúdo dos livros
 
 Os PDFs e o `compendio/compendio.json` (texto completo extraído) **não vão para o repositório**: ficam só no computador de quem tem os livros. Na ficha, o botão **Carregar compêndio local** lê esse arquivo direto do PC, e o texto nunca é enviado para a mesa.
@@ -41,4 +45,5 @@ Os PDFs e o `compendio/compendio.json` (texto completo extraído) **não vão pa
 python -I compendio/extract.py        # depois de trocar/atualizar o PDF
 python -I compendio/build_resumos.py  # depois de editar compendio/resumos/*.txt
 cp compendio/base.json compendio/resumos.json app/
+python -I compendio/opcoes.py        # opções dos outros livros → app/extras.json (depois do biblioteca.py)
 ```

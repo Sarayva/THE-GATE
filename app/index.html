@@ -459,13 +459,43 @@ const BASE = { loaded:false, failed:false, byId:{}, spell:[], class:[], subclass
 const LOCAL = { loaded:false, source:"", byId:{}, biblioteca:[], bestiario:[] };
 const pageRef = x => x && x.page ? `${BOOKS[x.book]||x.book}, p. ${x.page}` : "";
 
+/* Opções dos outros livros (extras.json, gerado por compendio/opcoes.py): subclasses, espécies,
+   talentos e magias. O mestre liga e desliga cada livro (doc mesa/livros); só os livros ligados
+   aparecem nas listas, mas tudo fica em BASE.byId, para uma ficha antiga não perder o que já escolheu. */
+const EXTRA = { livros:[], itens:[] };
+const TIPOS_EXTRA = ["spell","subclass","feat","species"];
+const livroCurto = code => (EXTRA.livros.find(l=>l.code===code)||{}).curto || code;
+const ehExtra = x => !!x && !!x.book && x.book!=="LdJ24";
+const livrosLigados = () => S.livrosOn || new Set(EXTRA.livros.filter(l=>l.padrao).map(l=>l.code));
+function aplicarLivros(){
+  if (!BASE.loaded) return;
+  const on = livrosLigados();
+  for (const t of TIPOS_EXTRA) BASE[t] = BASE["_"+t].concat(EXTRA.itens.filter(x=>x.t===t && on.has(x.book)));
+  BASE.spell.sort((a,b)=>a.name.localeCompare(b.name,"pt"));
+}
+async function loadExtras(){
+  try{
+    const r = await fetch("extras.json"); if (!r.ok) return;
+    const d = await r.json();
+    EXTRA.livros = d.livros||[]; EXTRA.itens = d.itens||[];
+    for (const l of EXTRA.livros) BOOKS[l.code] = l.titulo;
+    for (const x of EXTRA.itens) BASE.byId[x.t+":"+x.id] = x;
+  }catch(e){}
+}
+
 async function loadBase(){
   try{
     const r = await fetch("base.json"); if (!r.ok) throw new Error(r.status);
     const arr = await r.json();
-    for (const x of arr){ (BASE[x.t] ||= []).push(x); BASE.byId[x.t+":"+x.id] = x; }
-    BASE.spell.sort((a,b)=>a.name.localeCompare(b.name,"pt"));
+    for (const x of arr){
+      // nomes de classe hifenizados na extração do PDF ("Feiti- ceiro") somem do filtro da classe
+      if (x.t==="spell") x.classes = x.classes.map(n=>n.replace(/-\s+/g,""));
+      (BASE[x.t] ||= []).push(x); BASE.byId[x.t+":"+x.id] = x;
+    }
+    for (const t of TIPOS_EXTRA) BASE["_"+t] = BASE[t].slice();
+    await loadExtras();
     BASE.loaded = true;
+    aplicarLivros();
     for (const c of Object.values(S.chars)) if (c.armorId && c.armorId!=="manual") c.ac = acOf(c);
   }catch(e){ BASE.failed = true; }
   render(); if (S.masterView) openMasterView(S.masterView.uid, S.masterView.id);
@@ -478,6 +508,7 @@ function indexLocal(d){
   for (const s of d.feats||[]) idx["feat:"+s.id] = s;
   for (const s of d.species||[]) idx["species:"+s.id] = s;
   for (const s of d.backgrounds||[]) idx["background:"+s.id] = s;
+  for (const s of d.extras||[]) idx[s.t+":"+s.id] = s;   // texto das opções dos outros livros (opcoes.py)
   LOCAL.byId = idx; LOCAL.loaded = true; LOCAL.source = d.source || "compendio.json";
   LOCAL.biblioteca = Array.isArray(d.biblioteca) ? d.biblioteca : []; LIB.idx = null;
   LOCAL.bestiario = Array.isArray(d.bestiario) ? d.bestiario : []; BEST.links = {};
@@ -504,7 +535,24 @@ function pickCompendium(){
   inp.onchange = () => { if (inp.files && inp.files[0]) importCompendium(inp.files[0]); };
   inp.click();
 }
-const subclassesOf = classId => BASE.subclass.filter(s=>s.class===bookClassId(classId));
+// a subclasse que o personagem já tem continua na lista, mesmo se o mestre desligou o livro dela
+const subclassesOf = (classId, manter) => { const L = BASE.subclass.filter(s=>s.class===bookClassId(classId)); const x = manter && BASE.byId["subclass:"+manter];
+  return x && x.class===bookClassId(classId) && !L.includes(x) ? L.concat(x) : L; };
+/* Espécie do personagem: do Livro do Jogador (tabela SPECIES) ou de outro livro (extras.json). */
+function spInfo(c){
+  if (SPECIES[c.speciesId]) return SPECIES[c.speciesId];
+  const x = BASE.byId["species:"+c.speciesId];
+  return x ? { n:x.name, sp:x.speed, t:x.traits.map(t=>t.name).join(" · ") } : { n:"", sp:9, t:"" };
+}
+function speciesOpts(c){
+  const ldj = Object.entries(SPECIES).filter(([k])=>k!=="custom").map(([k,o])=>`<option value="${k}" ${k===c.speciesId?"selected":""}>${esc(o.n)}</option>`).join("");
+  const on = livrosLigados(), atual = BASE.byId["species:"+c.speciesId];
+  const ext = EXTRA.itens.filter(x=>x.t==="species" && (on.has(x.book) || x===atual));
+  const grupos = [...new Set(ext.map(x=>x.book))].map(b=>`<optgroup label="${esc(livroCurto(b))}">${ext.filter(x=>x.book===b).sort((a,z)=>a.name.localeCompare(z.name,"pt"))
+    .map(x=>`<option value="${esc(x.id)}" ${x.id===c.speciesId?"selected":""}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("");
+  const outra = `<option value="custom" ${c.speciesId==="custom"?"selected":""}>${esc(SPECIES.custom.n)}</option>`;
+  return grupos ? `<optgroup label="Livro do Jogador">${ldj}</optgroup>${grupos}${outra}` : ldj + outra;
+}
 const maxSpellLv = c => { const t=castTypeOf(c); if (t==="pact") return PACT_L[lvl(c)-1]; return slotsOf(c).length; };
 
 /* ============================== MODELO ============================== */
@@ -583,7 +631,7 @@ function saveProf(c,a){
 }
 const saveB = (c,a) => mod(c.ab[a]) + (saveProf(c,a)?prof(c):0);
 const initB = c => mod(c.ab.des) + num(c.initBonus,0);
-const speedOf = c => { if (c.speedOverride!=="" && c.speedOverride!=null) return num(c.speedOverride,9); const s = c.speciesId==="custom"? num(c.speciesSpeed,9) : (SPECIES[c.speciesId]||SPECIES.humano).sp; return Math.max(0, s - 1.5*num(c.exh,0)); };
+const speedOf = c => { if (c.speedOverride!=="" && c.speedOverride!=null) return num(c.speedOverride,9); const s = c.speciesId==="custom"? num(c.speciesSpeed,9) : spInfo(c).sp; return Math.max(0, s - 1.5*num(c.exh,0)); };
 const castTypeOf = c => (c.castType==="auto" || rulesOn(c)) ? (cls(c).cast || (THIRD_SUBS[c.subclassId] && lvl(c)>=3 ? "third" : "none")) : c.castType;
 const castAbOf = c => c.castAb==="auto" ? (cls(c).cab || "int") : c.castAb;
 function slotsOf(c){
@@ -849,7 +897,8 @@ const S = {
   chars:{}, order:[], curId: ls.get("grimorio.cur"), loaded:false,
   dirty:false, saving:false, again:false, saveTimer:null, status:"", statusErr:false,
   spQ:"", spSrc:"", info:null, abOpen:false, unlockFor:null,
-  tab:"magias", tray:false, adv:"n", expr:"", log:[], pwCfg:undefined, players:[], masterView:null, profiles:{}
+  tab:"magias", tray:false, adv:"n", expr:"", log:[], pwCfg:undefined, players:[], masterView:null, profiles:{},
+  livrosOn:null   // Set dos livros extras ligados pelo mestre; null = o padrão de cada livro
 };
 const cur = () => S.chars[S.curId] || null;
 
@@ -1061,12 +1110,12 @@ function playerHTML(){
 function subclassField(c){
   const txt = `<input data-b="subclass" value="${esc(c.subclass)}" placeholder="ex.: Campeão" id="f-sub">`;
   if (!BASE.loaded || c.classId==="custom") return txt;
-  const subs = subclassesOf(c.classId);
+  const subs = subclassesOf(c.classId, c.subclassId);
   const known = subs.some(s=>s.id===c.subclassId);
   const custom = c.subclassId==="__other" || (!known && c.subclass);
   const early = rulesOn(c) && lvl(c)<3 && !known;
   return `<div class="row" style="gap:4px;flex-wrap:nowrap"><select data-act-change="subPick" id="f-subsel" style="flex:1;min-width:0" ${early?"disabled":""}>
-      <option value="">${early?"a partir do nível 3":"— escolher —"}</option>${subs.map(s=>`<option value="${esc(s.id)}" ${known&&c.subclassId===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}
+      <option value="">${early?"a partir do nível 3":"— escolher —"}</option>${subs.map(s=>`<option value="${esc(s.id)}" ${known&&c.subclassId===s.id?"selected":""}>${esc(s.name)}${ehExtra(s)?" · "+esc(livroCurto(s.book)):""}</option>`).join("")}
       ${!rulesOn(c)||custom?`<option value="__other" ${custom?"selected":""}>Outra (digitar)…</option>`:""}</select>
       ${known?`<button class="ib" data-act="info" data-k="subclass" data-id="${esc(c.subclassId)}" aria-label="Detalhes da subclasse">ⓘ</button>`:""}</div>
     ${custom?txt:""}`;
@@ -1125,7 +1174,7 @@ function spellResultsHTML(c){
   const hits = pool.filter(s=>fold(s.name).includes(q)).slice(0,15);
   if (!hits.length) return `<div class="res-empty">Nenhuma magia com esse nome na lista permitida.</div>`;
   return hits.map(s=>{ const full = s.level===0 ? fullT : fullP;
-    return `<div class="res-i"><div style="min-width:0"><div>${esc(s.name)}</div><div class="s">${s.level?s.level+"º círculo":"Truque"} · ${esc(s.school)} · ${esc(s.time)} · ${esc(s.range)}${s.conc?" · C":""}${s.ritual?" · R":""}</div></div>
+    return `<div class="res-i"><div style="min-width:0"><div>${esc(s.name)}</div><div class="s">${s.level?s.level+"º círculo":"Truque"} · ${esc(s.school)} · ${esc(s.time)} · ${esc(s.range)}${s.conc?" · C":""}${s.ritual?" · R":""}${ehExtra(s)?" · "+esc(livroCurto(s.book)):""}</div></div>
      <button class="ib" data-act="info" data-k="spell" data-id="${esc(s.id)}" aria-label="Detalhes de ${esc(s.name)}">ⓘ</button>
      ${have.has(s.id)?`<span class="small muted">na ficha</span>`: full?`<span class="small muted">limite atingido</span>`:`<button data-act="addSpell" data-id="${esc(s.id)}">+ Adicionar</button>`}</div>`; }).join("");
 }
@@ -1151,7 +1200,7 @@ function featsPanelHTML(c){
     out.push(`<div class="sub-h">Talentos extras (liberados pelo mestre)</div>
       ${c.feats.length?`<div class="feat-l">${c.feats.map(f=>`<div class="fi">${BASE.byId["feat:"+f.id]?`<button class="lnk" data-act="info" data-k="feat" data-id="${esc(f.id)}">${esc(f.name)}</button>`:esc(f.name)}<span class="spacer"></span>${!rulesOn(c)?`<button class="x" data-act="delFeat" data-id="${esc(f.id)}" aria-label="Remover ${esc(f.name)}">×</button>`:""}</div>`).join("")}</div>`:""}
       ${!rulesOn(c)?`<select data-act-change="addFeat" id="f-addfeat" aria-label="Adicionar talento extra"><option value="">+ Talento extra…</option>
-        ${kinds.map(([k,n])=>`<optgroup label="${n}">${BASE.feat.filter(f=>f.kind===k).map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}</optgroup>`).join("")}</select>`:""}`);
+        ${kinds.map(([k,n])=>`<optgroup label="${n}">${BASE.feat.filter(f=>f.kind===k).map(f=>`<option value="${esc(f.id)}">${esc(f.name)}${ehExtra(f)?" · "+esc(livroCurto(f.book)):""}</option>`).join("")}</optgroup>`).join("")}</select>`:""}`);
   }
   return out.join("");
 }
@@ -1165,7 +1214,7 @@ function featSlotHTML(c,s){
   const kindN = {origem:"Origem",geral:"Gerais",estilo:"Estilos de Luta",epico:"Dádivas Épicas"};
   const opts = s.kinds.map(k=>`<optgroup label="${kindN[k]}">${BASE.feat.filter(f=>f.kind===k).map(f=>{
       const ok = featPrereqOk(c,f) && (!taken.has(f.id) || REPEATABLE.has(f.id));
-      return `<option value="${esc(f.id)}" ${p.id===f.id?"selected":""} ${ok||p.id===f.id?"":"disabled"}>${esc(f.name)}${f.prereq&&f.kind!=="estilo"?" — "+esc(f.prereq):""}${ok?"":" ✕"}</option>`; }).join("")}</optgroup>`).join("");
+      return `<option value="${esc(f.id)}" ${p.id===f.id?"selected":""} ${ok||p.id===f.id?"":"disabled"}>${esc(f.name)}${ehExtra(f)?" · "+esc(livroCurto(f.book)):""}${f.prereq&&f.kind!=="estilo"?" — "+esc(f.prereq):""}${ok?"":" ✕"}</option>`; }).join("")}</optgroup>`).join("");
   const f = p.id && BASE.byId["feat:"+p.id];
   let extra = "";
   if (p.id===ASI_FEAT) extra = `<select data-act-change="featPick" data-slot="${s.key}" data-f="a" aria-label="Atributo">${abOpts(null,p.a,"atributo")}</select>
@@ -1235,7 +1284,7 @@ function opt(map, v){ return Object.entries(map).map(([k,o])=>`<option value="${
 
 function sheetHTML(c, readonly){
   const C=cls(c), D=derive(c), P=prof(c), L=lvl(c);
-  const bg = BACKGROUNDS[c.bgId]||BACKGROUNDS.custom, sp=SPECIES[c.speciesId]||SPECIES.custom;
+  const bg = BACKGROUNDS[c.bgId]||BACKGROUNDS.custom, sp=spInfo(c);
   const mx=hpMaxOf(c), hpC=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0);
   const pc = Math.round(100*hpC/Math.max(1,mx+tmp)), pt=Math.round(100*tmp/Math.max(1,mx+tmp));
   const res = resources(c);
@@ -1244,7 +1293,7 @@ function sheetHTML(c, readonly){
     <div class="f"><span class="label">Classe</span><select data-b="classId" data-act-change="classChange" id="f-class">${opt(CLASSES,c.classId)}</select></div>
     <div class="f"><span class="label">Subclasse</span>${subclassField(c)}</div>
     <div class="f"><span class="label">Nível</span><input type="number" min="1" max="20" data-b="level" data-t="n" data-rr="1" value="${L}" id="f-lvl"></div>
-    <div class="f"><span class="label">Espécie</span><select data-act-change="speciesChange" id="f-sp">${opt(SPECIES,c.speciesId)}</select></div>
+    <div class="f"><span class="label">Espécie</span><select data-act-change="speciesChange" id="f-sp">${speciesOpts(c)}</select></div>
     <div class="f"><span class="label">Antecedente</span><select data-b="bgId" data-act-change="bgChange" id="f-bg">${opt(BACKGROUNDS,c.bgId)}</select></div>
     <div class="f"><span class="label">Tendência</span><select data-b="align" id="f-al">${ALIGN.map(a=>`<option ${a===c.align?"selected":""} value="${esc(a)}">${a||"—"}</option>`).join("")}</select></div>
   </div>
@@ -1377,7 +1426,7 @@ function spellsHTML(c,D){
     <div class="slots">${slotRows||`<span class="small muted" style="grid-column:1/-1">Sem espaços de magia neste nível.</span>`}</div>`}
     ${counters?`<div class="hint">${counters}</div>`:""}
     ${RL && srcs.length>1?`<label class="row small">Adicionar magias de <select id="spSrc">${srcs.map(s=>`<option value="${esc(s.key)}" ${S.spSrc===s.key?"selected":""}>${esc(s.label)}</option>`).join("")}</select></label>`:""}
-    ${!RL || srcs.length?`<div class="row"><input id="spQ" placeholder="Buscar magia do Livro do Jogador…" value="${esc(S.spQ)}" autocomplete="off" style="flex:1;min-width:160px" aria-label="Buscar magia"></div>
+    ${!RL || srcs.length?`<div class="row"><input id="spQ" placeholder="Buscar magia…" value="${esc(S.spQ)}" autocomplete="off" style="flex:1;min-width:160px" aria-label="Buscar magia"></div>
     <div class="results" id="spRes">${spellResultsHTML(c)}</div>`:""}
     ${RL?"":`<details class="small"><summary>Adicionar magia que não está na lista (homebrew, outros livros)</summary>
       <form class="row" id="spellForm" style="margin-top:6px"><input id="spName" placeholder="Nome da magia" style="flex:1;min-width:140px"><select id="spLv" aria-label="Círculo">${Array.from({length:10},(_,i)=>`<option value="${i}">${i?i+"º":"Truque"}</option>`).join("")}</select><button>+ Magia</button></form></details>`}
@@ -1420,7 +1469,7 @@ function invHTML(c,D){
 
 /* ============================== MESTRE ============================== */
 function charName(c){ return c.name || "Sem nome"; }
-function classLine(c){ const C=cls(c); const cn = c.classId==="custom" ? (c.className||"Classe homebrew") : C.n; const sp = c.speciesId==="custom" ? (c.speciesName||"") : (SPECIES[c.speciesId]||{}).n||""; return `${cn}${c.subclass?" ("+c.subclass+")":""} nv ${lvl(c)} · ${sp}`; }
+function classLine(c){ const C=cls(c); const cn = c.classId==="custom" ? (c.className||"Classe homebrew") : C.n; const sp = c.speciesId==="custom" ? (c.speciesName||"") : spInfo(c).n; return `${cn}${c.subclass?" ("+c.subclass+")":""} nv ${lvl(c)} · ${sp}`; }
 /* Mestres da mesa: só o dono vê. Lista quem já entrou no site, com uma caixa "Mestre" para cada um. */
 function mestresHTML(){
   if (!S.pessoas){ carregarMestres(); return `<section class="panel"><h2>Mestres da mesa</h2><p class="small muted">Carregando quem já entrou…</p></section>`; }
@@ -1610,6 +1659,30 @@ function notasHTML(C,b,si){
   </div>`;
 }
 
+/* Livros da mesa: o mestre liga e desliga os livros extras (doc mesa/livros, que todos da mesa leem). */
+const TIPO_LIVRO = { playtest:"Unearthed Arcana (material de teste)", suplemento:"Suplemento", terceiros:"De terceiros", homebrew:"Homebrew" };
+function livrosHTML(){
+  if (!EXTRA.livros.length) return `<p class="small muted">Nenhum livro extra foi publicado com a ficha.</p>`;
+  const on = livrosLigados();
+  const conta = code => { const n={}; for (const x of EXTRA.itens) if (x.book===code) n[x.t]=(n[x.t]||0)+1;
+    return [["subclass","subclasse","subclasses"],["species","espécie","espécies"],["feat","talento","talentos"],["spell","magia","magias"]]
+      .filter(([t])=>n[t]).map(([t,um,v])=>`${n[t]} ${n[t]===1?um:v}`).join(" · "); };
+  return `<div class="list">${EXTRA.livros.map(l=>`<label class="li" style="grid-template-columns:22px 1fr;cursor:pointer">
+      <input type="checkbox" data-act-change="livroToggle" data-code="${esc(l.code)}" ${on.has(l.code)?"checked":""} aria-label="${esc(l.titulo)}">
+      <span><span class="n">${esc(l.titulo)}</span><br><span class="small muted">${esc(TIPO_LIVRO[l.tipo]||l.tipo)}${l.edicao==="2014"?" · adaptado às regras de 2024":""} · ${conta(l.code)}</span></span></label>`).join("")}</div>
+    <div class="hint">Só os livros marcados aparecem para os jogadores. Quem já escolheu algo de um livro desligado continua com a escolha.</div>`;
+}
+function salvarLivros(novo){
+  const antes = S.livrosOn; S.livrosOn = novo; aplicarLivros(); render();
+  const lista = [...novo];
+  if (S.db && S.uid) S.db.doc("mesa/livros").set({ on: lista, atualizado: Date.now() })
+    .then(()=>setStatus("Livros da mesa atualizados. Os jogadores já veem a mudança."))
+    .catch(()=>{ S.livrosOn = antes; aplicarLivros(); render(); setStatus("Não consegui salvar os livros da mesa. Só mestres podem mudar isso.", true); });
+  else { ls.set("grimorio.livros", JSON.stringify(lista)); setStatus("Livros da mesa atualizados neste navegador."); }
+}
+function livrosLocais(){ try{ const v = JSON.parse(ls.get("grimorio.livros")||"null"); S.livrosOn = Array.isArray(v) ? new Set(v) : null; }catch(e){ S.livrosOn = null; } }
+document.addEventListener("toggle", e=>{ if (e.target.dataset && e.target.dataset.det==="livros") S.mv.livrosAberto = e.target.open; }, true);
+
 function mesaHTML(all){
   const cards = all.length ? all.map(({uid,c})=>{
     const ref=uid+"|"+c.id, mx=hpMaxOf(c), hp=clamp(num(c.hpCur,0),0,mx), tmp=num(c.hpTemp,0), pc=Math.round(100*hp/Math.max(1,mx+tmp)), pt=Math.round(100*tmp/Math.max(1,mx+tmp));
@@ -1623,7 +1696,7 @@ function mesaHTML(all){
     </button>`; }).join("") : `<p class="small muted">Nenhum jogador criou ficha ainda. Compartilhe o link e peça para eles entrarem como Jogador.</p>`;
   return `<section class="panel mt-mesa"><div class="panel-h"><h2>A mesa</h2><span class="small muted">${all.length} personage${all.length===1?"m":"ns"} · ao vivo</span>
       <span class="spacer"></span>${S.canEdit&&!S.nuvem?`<button class="btn-ghost small" data-act="resetPw">Alterar senha</button>`:""}</div>
-    <div class="mt-scroll mt-cards" data-scroll="mvMesa">${cards}${S.dono?`<details class="mt-mestres"><summary class="small">Mestres da mesa</summary>${mestresHTML()}</details>`:""}</div></section>`;
+    <div class="mt-scroll mt-cards" data-scroll="mvMesa">${cards}<details class="mt-mestres" data-det="livros" ${S.mv.livrosAberto?"open":""}><summary class="small">Livros da mesa</summary>${livrosHTML()}</details>${S.dono?`<details class="mt-mestres"><summary class="small">Mestres da mesa</summary>${mestresHTML()}</details>`:""}</div></section>`;
 }
 
 function direitaHTML(all){
@@ -2301,6 +2374,9 @@ app.addEventListener("change",e=>{
       .then(()=>{ S.mestresUids=novo; setStatus(el.checked?"Mestre adicionado. A pessoa precisa recarregar a página.":"Mestre removido."); render(); })
       .catch(()=>{ el.checked=!el.checked; el.disabled=false; setStatus("Não consegui alterar os mestres. Só o dono da mesa pode fazer isso.", true); });
     return; }
+  if (el.dataset.actChange==="livroToggle" && S.role==="mestre" && S.mestreOk){
+    const novo = new Set(livrosLigados()); if (el.checked) novo.add(el.dataset.code); else novo.delete(el.dataset.code);
+    salvarLivros(novo); return; }
   if (!c || S.role!=="jogador") return;
   if (el.dataset.b && el.tagName==="SELECT") setPath(c, el.dataset.b, readVal(el));
   if (el.id==="spSrc"){ S.spSrc=el.value; const r=$("#spRes"); if(r) r.innerHTML=spellResultsHTML(c); return; }
@@ -2478,6 +2554,7 @@ function startMaster(){
   }, err=>{ setStatus("Não consegui ler as fichas da mesa.",true); });
 }
 async function connect(){
+  livrosLocais();
   if (!window.claude || !window.claude.use){ S.mode="local"; loadLocal(); if(!S.chars[S.curId]) S.curId=S.order[0]||null; render(); return; }
   const [db,user,room] = await Promise.all([claude.use("db"),claude.use("user"),claude.use("room")].map(p=>p.catch(()=>null)));
   S.db=db; S.user=user; S.room=room;
@@ -2491,6 +2568,13 @@ async function connect(){
   if (!db || !S.uid){ S.mode="local"; loadLocal(); if(!S.chars[S.curId]) S.curId=S.order[0]||null; setStatus(db?"Entre com sua conta para salvar na mesa. Salvando neste navegador.":"Salvando neste navegador."); render(); return; }
   // senha do mestre (só no claude.ai; no Firebase o mestre vem da conta)
   if (!S.nuvem) db.doc("config/mestre").onSnapshot(s=>{ if (s.metadata.fromCache && !s.exists) return; S.pwCfg = s.exists ? s.data() : null; if (S.role==="mestre" && !S.mestreOk) render(); }, ()=>{ S.pwCfg=null; });
+  // livros extras ligados pelo mestre (todos da mesa leem)
+  db.doc("mesa/livros").onSnapshot(s=>{
+    if (s.metadata && s.metadata.fromCache && !s.exists) return;
+    const d = s.exists ? (s.data()||{}) : {};
+    S.livrosOn = Array.isArray(d.on) ? new Set(d.on) : null; aplicarLivros();
+    if (!document.activeElement?.closest?.("#app input,#app textarea")) render();
+  }, ()=>{});
   // minhas fichas
   let first=true; const tmo=setTimeout(()=>{ if(first){ setStatus("A mesa está demorando para responder. Suas alterações serão salvas quando a conexão voltar.",true); if(S.mode==="loading"){ S.mode="cloud"; render(); } } },10000);
   db.doc("players/"+S.uid).onSnapshot(s=>{
