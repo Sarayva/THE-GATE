@@ -16,10 +16,10 @@ service cloud.firestore {
         && request.auth.uid in get(/databases/$(database)/documents/config/mestres).data.uids;
     }
 
-    // Fichas: todos da mesa leem; cada jogador grava só as próprias; o mestre pode ajustar
+    // Fichas: cada jogador lê e grava só as próprias; o mestre lê todas e pode ajustar
     // qualquer uma (ex.: liberar a edição livre de uma ficha).
     match /players/{uid} {
-      allow read: if logado();
+      allow read: if logado() && (request.auth.uid == uid || mestre());
       allow write: if logado() && (request.auth.uid == uid || mestre())
                    && request.resource.size() < 900000;
     }
