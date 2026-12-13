@@ -33,7 +33,7 @@ compendio/
 
 ## Opções dos outros livros
 
-`compendio/opcoes.py` tira subclasses, espécies, talentos e magias dos outros livros (Unearthed Arcana, Raças e Talentos, Valda's Spire…). O `app/extras.json` publicado leva só nomes, números e páginas; o texto vai para o `compendio.json` local. O conteúdo de 2014 é adaptado às regras de 2024 (subclasse no nível 3, espécie sem aumento de atributo) e o que já existe no Livro do Jogador 2024 fica de fora. No painel do Mestre, **Livros da mesa** liga e desliga cada livro para os jogadores.
+`compendio/opcoes.py` tira subclasses, espécies, talentos e magias dos outros livros (Unearthed Arcana, Raças e Talentos, Guia de Xanathar, Valda's Spire 2024 e 2014). O `app/extras.json` publicado leva só nomes, números e páginas; o texto vai para o `compendio.json` local. O conteúdo de 2014 é adaptado às regras de 2024 (subclasse no nível 3, espécie sem aumento de atributo) e o que já existe no Livro do Jogador 2024 fica de fora (quando dois livros trazem o mesmo nome, vale o que vem antes na lista). O Xanathar (PDF escaneado) e o Valda 2014 são lidos direto do PDF, que precisa estar na pasta. No painel do Mestre, **Livros da mesa** liga e desliga cada livro para os jogadores.
 
 ## Conteúdo dos livros
 
